@@ -1,6 +1,6 @@
 # Airic Site
 
-Product and research site for [Airic](https://www.airic.dev), centered on Airic Work: background agent execution, decision-centered operating models, and collaboration with domain applications.
+Product and research site for [Airic](https://www.airic.dev), organized around two complementary pillars—Airic Work (background operational execution guided by decision-centered operating models) and Airic Agent (a methodology runtime turning static written knowledge into living ways of thinking and working)—backed by shared research.
 
 Built with [Astro 7](https://astro.build/) and [Starlight](https://starlight.astro.build/).
 
@@ -11,13 +11,14 @@ npm install
 npm run dev
 ```
 
-- `/` — Airic Work product page
-- `/airic-agent/` — original Airic Agent concept and update list
-- `/research/` — research hub with three distinct directions
-- `/research/reflective-bootstrapping/` — RB overview and its connection to Airic Work
-- `/research/attention-cycle/` — Attention Cycle overview and its connection to Airic Work
-- `/research/judgment-reuse/` — Judgment Reuse draft overview and its connection to Airic Work
-- `/docs/` — original Airic Agent concept documentation (Starlight)
+- `/` — Airic Work product page (including OME & Worker skills at `/#skills`)
+- `/skills/` — redirects to `/#skills`
+- `/airic-agent/` — Airic Agent methodology runtime product page and update list
+- `/research/` — shared research hub with three lines of inquiry
+- `/research/reflective-bootstrapping/` — Reflective Bootstrapping overview
+- `/research/attention-cycle/` — The Attention Cycle overview
+- `/research/judgment-reuse/` — Judgment Reuse draft overview
+- `/docs/` — Starlight documentation
 
 Content boundaries and review notes: [Site content direction](docs/site-content-direction.md).
 
