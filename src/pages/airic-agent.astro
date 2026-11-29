@@ -1,0 +1,322 @@
+---
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import Nav from '@/components/landing/Nav.astro';
+import Footer from '@/components/landing/Footer.astro';
+
+const problems = [
+  ['Text does not run itself', 'Written principles, playbooks, and frameworks are easy to admire and hard to hold in mind during real work. Under time pressure, critical framing steps, checks, and distinctions get skipped.'],
+  ['Ad-hoc chat dissolves method', 'Ordinary AI sessions optimize for the immediate reply. They quietly mix policy choices with implementation mechanics instead of surfacing forks—and start from zero on the next task.'],
+  ['Practice leaks away', 'Real work always exposes unstated prerequisites, edge cases, and sharper distinctions. When only the final deliverable survives, lessons stay buried in chat history instead of improving future work.'],
+];
+
+const capabilities = [
+  ['01', 'Make prose operative', 'Turn text-described methodologies—framing questions, modes, procedures, standards, and tool guidance—into active structure during coding, research, design, and writing.'],
+  ['02', 'Surface intent at forks', 'Move at the human’s cognitive pace. Ask the right questions before implementation hardens, keeping policy, taste, and trade-offs explicit rather than letting the agent decide silently.'],
+  ['03', 'Keep one shared representation', 'Express methods in plain, inspectable text rather than hidden prompts or silent memory—so people and agents read, question, and revise the same living guidance.'],
+];
+
+const rbSteps = [
+  ['01', 'Practice & friction', 'Act with your current method. Retries, corrections, repeated searches, and breakthroughs mark where reality diverged from what was written.'],
+  ['02', 'Lenses & Knowledge Delta', 'Examine informative episodes from multiple perspectives and capture a scoped, evidence-grounded statement of what was learned.'],
+  ['03', 'Attribution & proposal', 'Trace the lesson to the right part of the method—a missing step, a context path, or a boundary—and draft a concrete revision.'],
+  ['04', 'Human review & sync', 'Review governs what enters the method and brings discoveries back to you—leaving behind both a better method and a sharper thinker.'],
+];
+
+const pillars = [
+  ['Core mission', 'Turn static written knowledge into living ways of thinking and working; surface intent and evolve methods through practice.', 'Make established professional judgment explicit, versioned, and reusable across many cases.'],
+  ['Execution shape', 'Foreground, interactive methodology runtime moving at the human’s cognitive pace.', 'Background execution running a fixed operating model, escalating only at boundaries.'],
+  ['Where people sit', 'At the center of thinking and building—steering forks and synchronizing discoveries through review.', 'At boundaries and exceptions (Decision Requests) and during method maintenance (OME).'],
+  ['Typical work', 'Software engineering, product & technical exploration, deep research, and writing.', 'Compliance assessment, customer exceptions, risk triage, claims, and repeatable operations.'],
+];
+---
+
+<MarketingLayout
+  title="Airic Agent — A methodology runtime for living methods"
+  description="Airic Agent is a methodology runtime grounded in Reflective Bootstrapping—turning static written knowledge into living ways of thinking and working that evolve through real practice."
+  ogImagePath="/og-learning.png"
+>
+  <Nav />
+  <main id="main-content" class="site-page">
+    <section class="agent-hero">
+      <div class="site-wrap hero-grid">
+        <div>
+          <p class="site-kicker">Airic Agent · Methodology runtime</p>
+          <h1 class="site-title mt-7">Turn written knowledge<br /><span class="hero-muted">into living methods.</span></h1>
+          <p class="site-lead mt-7 max-w-xl">A methodology runtime for creative and exploratory work. Bring books, engineering practices, design principles, and research frameworks into live thinking and building—then let real practice evolve both the method and the person.</p>
+          <div class="site-actions mt-9">
+            <a href="#problem" class="site-button">Explore the problem <span aria-hidden="true">↓</span></a>
+            <a href="#foundation" class="site-link">Reflective Bootstrapping <span aria-hidden="true">↓</span></a>
+            <a href="#updates" class="site-link">Follow progress <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure class="runtime-map" aria-labelledby="runtime-caption">
+          <div class="map-header"><span class="site-index">METHODOLOGY RUNTIME</span><span class="map-mark" aria-hidden="true">↗</span></div>
+          <div class="map-box">
+            <span class="map-label">Written knowledge</span>
+            <p>Books · engineering practices · design principles · research frameworks</p>
+          </div>
+          <div class="map-connector"><span>Made operative in real work</span><span aria-hidden="true">↓</span></div>
+          <div class="map-core">
+            <div class="flex items-center justify-between gap-3"><span>Airic Agent</span><span class="site-index" style="color: inherit">LIVE COLLABORATION</span></div>
+            <p>Guides coding, thinking, and discussion—framing problems, surfacing forks, and checking work.</p>
+            <div class="map-core-foot"><span aria-hidden="true">↳</span> Readable, editable, versioned methods</div>
+          </div>
+          <div class="map-connector"><span>Friction &amp; discovery</span><span aria-hidden="true">↑ &nbsp; ↓</span><span>Reviewed evolution</span></div>
+          <div class="map-box">
+            <span class="map-label">Reflective Bootstrapping</span>
+            <p>Practice feeds back into both the method and your own understanding.</p>
+          </div>
+          <figcaption id="runtime-caption">Static prose becomes an active way of thinking and working.</figcaption>
+        </figure>
+      </div>
+      <div class="site-wrap hero-foot"><span>Knowledge made operative.</span><span>Practice feeds back into method.</span><span>Review synchronizes human &amp; agent.</span></div>
+    </section>
+
+    <section id="problem" class="site-section">
+      <div class="site-wrap site-split">
+        <div>
+          <p class="site-kicker">01 · The problem it solves</p>
+          <h2 class="site-heading mt-5">Good methods stay<br />trapped in static text.</h2>
+          <p class="site-copy mt-6">Some of our best thinking lives in prose—architecture principles, engineering playbooks, research frameworks, design methods, and books. Yet written instructions only capture the world as their authors understood it. Once live coding, designing, or investigating begins, static text sits on the shelf while real work improvises.</p>
+          <p class="site-copy mt-4">Ordinary AI chat does not bridge that gap. It answers prompts smoothly without holding onto a disciplined way of thinking, and whatever practice teaches along the way disappears when the session ends.</p>
+          <p class="agent-note mt-8">Reading a method is not the same<br />as working inside it.</p>
+        </div>
+        <div class="problem-list">
+          <div class="problem-heading"><p class="site-index">WHY WRITTEN KNOWLEDGE STAYS INERT</p><span aria-hidden="true">↘</span></div>
+          {problems.map(([title, body], i) => (
+            <div class="problem-row">
+              <span class="site-index">0{i + 1}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="site-section alt-section">
+      <div class="site-wrap">
+        <div class="max-w-3xl">
+          <p class="site-kicker">02 · Living ways of working</p>
+          <h2 class="site-heading mt-5">From dead text to an<br />active way of thinking.</h2>
+          <p class="site-lead mt-6">A methodology runtime brings written methods directly into live collaboration—whether you start from an external framework you want to internalize or grow a method out of your own practice.</p>
+        </div>
+        <div class="focus-grid mt-12">
+          {capabilities.map(([num, title, body]) => (
+            <article>
+              <span class="site-index">{num}</span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
+        <p class="site-caption mt-10 max-w-3xl">Designed for open-ended knowledge work—software engineering, product and technical exploration, deep research, and writing—where the problem space keeps evolving as you think.</p>
+      </div>
+    </section>
+
+    <section id="foundation" class="site-section">
+      <div class="site-wrap">
+        <div class="site-split">
+          <div>
+            <p class="site-kicker">03 · Theoretical foundation</p>
+            <h2 class="site-heading mt-5">Evolving through<br />Reflective Bootstrapping.</h2>
+          </div>
+          <div>
+            <p class="site-lead">A living method cannot stay frozen on the day it was written. Airic Agent is grounded in Reflective Bootstrapping—turning real practice into reviewed improvements to both the method and the person.</p>
+            <p class="site-copy mt-5">Doing the work reveals what written instructions left unsaid or got wrong. Instead of letting those discoveries evaporate or letting an agent rewrite its own memory silently, Reflective Bootstrapping makes learning explicit, evidence-grounded, and governed by human review.</p>
+            <a class="site-link mt-6" href="/research/reflective-bootstrapping/">Read Reflective Bootstrapping <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <ol class="rb-loop mt-12">
+          {rbSteps.map(([num, title, body], i) => (
+            <li>
+              <div class="rb-step-top"><span class="site-index">{num}</span><span class="loop-arrow" aria-hidden="true">{i === rbSteps.length - 1 ? '↺' : '→'}</span></div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <p class="rb-note mt-10">Human review works in two directions: it governs what gains authority over future work, and it synchronizes what practice revealed back into human understanding—even evolving the reflection method itself over time.</p>
+      </div>
+    </section>
+
+    <section id="two-pillars" class="site-section alt-section">
+      <div class="site-wrap">
+        <div class="site-split">
+          <div>
+            <p class="site-kicker">04 · Alongside Airic Work</p>
+            <h2 class="site-heading mt-5">Two kinds of knowledge work.<br />Two focused products.</h2>
+          </div>
+          <div>
+            <p class="site-lead">Airic Agent and Airic Work share the same commitment to explicit methods, accountable judgment, and learning from practice—while separating two fundamentally different jobs so neither product distorts its design.</p>
+            <p class="site-copy mt-4">Airic Agent focuses on foreground creation and exploration, where forming new intent and sharpening how you think is the point. Airic Work focuses on operational and adjudicative work, where established judgment is reused at scale.</p>
+          </div>
+        </div>
+
+        <div class="pillar-table mt-12" role="region" aria-label="Comparison between Airic Agent and Airic Work">
+          <div class="pillar-row pillar-head">
+            <span class="site-index">DIMENSION</span>
+            <span class="site-index pillar-highlight">AIRIC AGENT · METHODOLOGY RUNTIME</span>
+            <span class="site-index">AIRIC WORK · OPERATIONAL EXECUTION</span>
+          </div>
+          {pillars.map(([dim, agent, work]) => (
+            <div class="pillar-row">
+              <div class="pillar-dim">{dim}</div>
+              <div class="pillar-cell pillar-cell-agent"><span class="mobile-label">Airic Agent</span>{agent}</div>
+              <div class="pillar-cell"><span class="mobile-label">Airic Work</span>{work}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-8">
+          <a class="site-link" href="/">Explore Airic Work for operational delegation <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="stage" class="site-section">
+      <div class="site-wrap site-split">
+        <div>
+          <p class="site-kicker">05 · Current stage</p>
+          <h2 class="site-heading mt-5">The problem is clear.<br />The form is taking shape.</h2>
+        </div>
+        <div>
+          <p class="site-lead">Airic Agent is an active product pillar alongside Airic Work—grounded in Reflective Bootstrapping, with its exact product surface still evolving.</p>
+          <p class="site-copy mt-5">Right now, the focus is testing how written methodologies become live guidance, how forks stay explicit, and how reflective evolution works in real software engineering, product exploration, and research workflows before locking into a single interface or packaging.</p>
+          <div class="site-actions mt-7">
+            <a class="site-link" href="/research/reflective-bootstrapping/">Explore Reflective Bootstrapping <span aria-hidden="true">↗</span></a>
+            <a class="site-link" href="/">See Airic Work <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates" class="updates-band">
+      <div class="site-wrap updates-inner">
+        <div>
+          <p class="updates-kicker">Airic Agent updates</p>
+          <h2 class="site-heading mt-5">Follow Airic Agent<br />as it takes shape.</h2>
+          <p class="updates-lead mt-5">Interested in turning static methodologies into living ways of thinking and working? Leave your email for occasional updates.</p>
+        </div>
+        <div>
+          <form id="waitlist-form" class="updates-form">
+            <label for="email" class="sr-only">Email address</label>
+            <input id="email" name="email" type="email" required maxlength="255" autocomplete="email" placeholder="you@domain.com" />
+            <label class="sr-only" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+            <button type="submit">Join the list</button>
+          </form>
+          <p id="waitlist-status" class="updates-status" aria-live="polite"></p>
+          <p class="updates-note">Occasional updates on Airic Agent. No spam.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</MarketingLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#waitlist-form');
+  const status = document.querySelector<HTMLParagraphElement>('#waitlist-status');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity() || !status || !button) return;
+
+    const formData = new FormData(form);
+    button.disabled = true;
+    button.textContent = 'Joining…';
+    status.textContent = '';
+
+    try {
+      const response = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: formData.get('email'), website: formData.get('website') }),
+      });
+      const result = await response.json() as { ok?: boolean; alreadyJoined?: boolean; error?: string };
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Unable to join the list.');
+
+      form.reset();
+      status.textContent = result.alreadyJoined ? 'You are already on the list.' : "You're on the list — thank you.";
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : 'Unable to join the list. Please try again.';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Join the list';
+    }
+  });
+</script>
+
+<style>
+  .agent-hero { padding-top: clamp(3.5rem, 6vw, 6rem); border-bottom: 1px solid var(--color-border); }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3.5rem; align-items: center; }
+  .hero-muted { color: var(--color-muted-foreground); }
+  .hero-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-block: 1.5rem; border-top: 1px solid var(--color-border); font-family: var(--font-mono); font-size: .65rem; color: var(--color-muted-foreground); }
+  .runtime-map { background: var(--color-secondary); padding: 1.7rem; border: 1px solid var(--color-border); border-radius: .4rem; }
+  .map-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .map-mark { color: var(--color-accent); font-size: 1.7rem; line-height: 1; }
+  .map-box { padding: 1.05rem 1.2rem; border: 1px solid var(--color-border-strong); background: var(--color-background); }
+  .map-label { font-size: 1.05rem; font-weight: 500; }
+  .map-box p { margin-top: .35rem; font-size: .75rem; color: var(--color-muted-foreground); line-height: 1.5; }
+  .map-connector { display: flex; justify-content: center; align-items: center; gap: .8rem; padding-block: .75rem; font-family: var(--font-mono); font-size: .5625rem; color: var(--color-muted-foreground); }
+  .map-connector > :nth-child(2) { font-size: 1rem; }
+  .map-core { background: var(--color-foreground); color: var(--color-background); padding: 1.25rem 1.2rem 0; border-top: 3px solid var(--color-accent); }
+  .map-core > div:first-child > span:first-child { font-size: 1.35rem; font-weight: 500; }
+  .map-core > p { font-size: .8rem; margin-top: .5rem; opacity: .75; line-height: 1.55; }
+  .map-core-foot { border-top: 1px solid #ffffff30; margin-top: 1rem; padding-block: .85rem; font-size: .6875rem; display: flex; gap: .5rem; }
+  .map-core-foot > span { color: var(--color-accent); }
+  .runtime-map figcaption { font-size: .6875rem; color: var(--color-muted-foreground); margin-top: 1.25rem; }
+  .agent-note { border-left: 2px solid var(--color-accent); padding-left: 1.25rem; font-size: 1.2rem; line-height: 1.5; letter-spacing: -.015em; }
+  .problem-list { border: 1px solid var(--color-border-strong); background: var(--color-card); }
+  .problem-heading { display: flex; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.6rem; background: var(--color-secondary); }
+  .problem-row { padding: 1.4rem 1.6rem; border-top: 1px solid var(--color-border); display: grid; grid-template-columns: 1.5rem 1fr; gap: 1rem; }
+  .problem-row h3 { font-size: 1rem; font-weight: 500; }
+  .problem-row p { font-size: .875rem; line-height: 1.65; margin-top: .35rem; color: var(--color-muted-foreground); }
+  .alt-section { background: var(--color-secondary); }
+  .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .focus-grid article { border-top: 1px solid var(--color-border-strong); padding-top: 1.5rem; }
+  .focus-grid h3 { margin-top: 1rem; font-size: 1.35rem; font-weight: 500; letter-spacing: -.025em; line-height: 1.25; }
+  .focus-grid p { margin-top: .85rem; font-size: .9375rem; line-height: 1.8; color: var(--color-muted-foreground); }
+  .rb-loop { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem; border-top: 1px solid var(--color-border-strong); border-bottom: 1px solid var(--color-border-strong); padding-block: 1.75rem; }
+  .rb-step-top { display: flex; align-items: center; justify-content: space-between; }
+  .loop-arrow { color: var(--color-muted-foreground); }
+  .rb-loop h3 { margin-top: .9rem; font-size: 1.1rem; font-weight: 500; letter-spacing: -.02em; }
+  .rb-loop p { margin-top: .65rem; font-size: .875rem; line-height: 1.7; color: var(--color-muted-foreground); }
+  .rb-note { max-width: 48rem; border-left: 2px solid var(--color-accent); padding-left: 1.25rem; font-size: 1rem; line-height: 1.75; color: var(--color-foreground); }
+  .pillar-table { border-top: 1px solid var(--color-border-strong); border-bottom: 1px solid var(--color-border-strong); }
+  .pillar-row { display: grid; grid-template-columns: .65fr 1fr 1fr; gap: 2rem; padding-block: 1.4rem; border-top: 1px solid var(--color-border); align-items: start; }
+  .pillar-head { border-top: 0; padding-block: 1rem; background: var(--color-background); padding-inline: 1rem; }
+  .pillar-row:not(.pillar-head) { padding-inline: 1rem; }
+  .pillar-highlight { color: var(--color-foreground); }
+  .pillar-dim { font-weight: 500; font-size: .95rem; }
+  .pillar-cell { font-size: .9rem; line-height: 1.7; color: var(--color-muted-foreground); }
+  .pillar-cell-agent { color: var(--color-foreground); }
+  .mobile-label { display: none; font-family: var(--font-mono); font-size: .625rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-muted-foreground); margin-bottom: .3rem; }
+  .updates-band { background: var(--color-foreground); color: var(--color-background); padding-block: clamp(4rem, 7vw, 6rem); }
+  .updates-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .updates-kicker { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in oklab, var(--color-background) 65%, transparent); }
+  .updates-kicker::before { content: ''; display: inline-block; width: .45rem; height: .45rem; margin-right: .65rem; background: var(--color-accent); vertical-align: .05em; }
+  .updates-lead { font-size: 1.05rem; line-height: 1.7; color: color-mix(in oklab, var(--color-background) 75%, transparent); max-width: 32rem; }
+  .updates-form { display: flex; gap: .6rem; }
+  .updates-form input { flex: 1; min-width: 0; border: 1px solid color-mix(in oklab, var(--color-background) 25%, transparent); border-radius: .3rem; background: color-mix(in oklab, var(--color-background) 7%, transparent); padding: .85rem 1rem; font-size: .875rem; color: var(--color-background); }
+  .updates-form input::placeholder { color: color-mix(in oklab, var(--color-background) 45%, transparent); }
+  .updates-form input:focus { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .updates-form button { border-radius: .3rem; background: var(--color-background); color: var(--color-foreground); padding: .85rem 1.3rem; font-size: .875rem; font-weight: 500; white-space: nowrap; transition: opacity .15s; cursor: pointer; }
+  .updates-form button:hover { opacity: .9; }
+  .updates-status { margin-top: .75rem; min-height: 1.25rem; font-size: .875rem; color: color-mix(in oklab, var(--color-background) 85%, transparent); }
+  .updates-note { margin-top: .35rem; font-family: var(--font-mono); font-size: .6875rem; color: color-mix(in oklab, var(--color-background) 55%, transparent); }
+  @media (max-width: 1023px) { .hero-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } .runtime-map { padding: 1.2rem; } .map-core .site-index { display: none; } .rb-loop { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 767px) {
+    .hero-grid, .focus-grid, .updates-inner, .rb-loop { grid-template-columns: 1fr; gap: 2.25rem; }
+    .hero-foot { flex-direction: column; gap: .6rem; margin-top: 2.5rem; }
+    .pillar-head { display: none; }
+    .pillar-row { grid-template-columns: 1fr; gap: .9rem; padding-inline: 0; }
+    .mobile-label { display: block; }
+    .updates-form { flex-direction: column; }
+  }
+</style>

@@ -78,7 +78,8 @@ export default defineConfig({
         },
       ],
       sidebar: [
-        { label: 'Home', link: '/' },
+        { label: 'Airic Work', link: '/' },
+        { label: 'Airic Agent concept', link: '/airic-agent/' },
         { label: 'Introduction', link: '/docs/' },
         {
           label: 'Guides',

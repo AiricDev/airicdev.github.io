@@ -48,4 +48,4 @@ This is the opposite of silent memory updates:
 | Automatic behavior change | Explicit approval step |
 | Opaque learning | Auditable precedent library |
 
-See the [reflection section on the landing page](/#demo) for a live mock session, or compare approaches in [vs Traditional agents](/docs/concepts/comparison/).
+See the [learning section of the Airic Agent concept](/airic-agent/#how-it-learns) for a live mock session, or compare approaches in [vs Traditional agents](/docs/concepts/comparison/).

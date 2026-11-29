@@ -112,9 +112,10 @@ export const heroSessionSteps = [
 ] as const;
 
 export const siteMeta = {
-  title: 'Airic — An agent that learns from practice',
+  title: 'Airic Work — Agent work, human judgment, business systems',
   description:
-    'Airic is a methodology runtime that puts your methods to work, discovers knowledge through practice, and turns reviewed lessons into better methods for you and your team.',
-  ogDescription: 'Put your methods to work. Learn from practice. Improve together.',
+    'Airic Work runs background agents guided by decision-centered operating models, brings people into the judgments that need them, and connects to domain applications that own business rules and records.',
+  ogDescription: 'Put agents to work. Bring judgment into focus.',
   githubUrl: 'https://github.com/airicdev',
+  workGithubUrl: 'https://github.com/AiricDev/airic-work',
 } as const;

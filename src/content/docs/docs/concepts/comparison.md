@@ -34,4 +34,4 @@ Airic is not optimized for:
 - Fully autonomous agents with no human review loop
 - Tool-only automation with no structured process
 
-For the full product story, visit the [landing page](/) or read the [Introduction](/docs/).
+For the full product story, visit the [Airic Agent concept](/airic-agent/) or read the [Introduction](/docs/).

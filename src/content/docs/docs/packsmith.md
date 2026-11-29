@@ -46,7 +46,7 @@ my-method-pack/
 
 ## Founder Playbook demo
 
-The landing page [demo section](/#demo) walks through converting an AI-native startup playbook into a **Founder Demo Pack** with seven guided stages:
+The landing page [Airic Agent methodology section](/airic-agent/#methodology) walks through converting an AI-native startup playbook into a **Founder Demo Pack** with seven guided stages:
 
 1. Idea validation
 2. Problem hypothesis

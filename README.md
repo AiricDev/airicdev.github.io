@@ -1,6 +1,6 @@
 # Airic Site
 
-Marketing site and documentation for [Airic](https://www.airic.dev) — an open-source methodology runtime for document-defined agents.
+Product and research site for [Airic](https://www.airic.dev), centered on Airic Work: background agent execution, decision-centered operating models, and collaboration with domain applications.
 
 Built with [Astro 7](https://astro.build/) and [Starlight](https://starlight.astro.build/).
 
@@ -11,8 +11,15 @@ npm install
 npm run dev
 ```
 
-- `/` — marketing landing page (ported from the Lovable prototype)
-- `/docs/` — Starlight documentation
+- `/` — Airic Work product page
+- `/airic-agent/` — original Airic Agent concept and update list
+- `/research/` — research hub with three distinct directions
+- `/research/reflective-bootstrapping/` — RB overview and its connection to Airic Work
+- `/research/attention-cycle/` — Attention Cycle overview and its connection to Airic Work
+- `/research/judgment-reuse/` — Judgment Reuse draft overview and its connection to Airic Work
+- `/docs/` — original Airic Agent concept documentation (Starlight)
+
+Content boundaries and review notes: [Site content direction](docs/site-content-direction.md).
 
 ## Build
 

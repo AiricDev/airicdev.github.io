@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#faf9f5"/>
+  <path d="M72 94h12v12H72z" fill="#df9140"/>
+  <g fill="#292620" font-family="Arial, sans-serif">
+    <text x="102" y="107" font-size="22" letter-spacing="3">AIRIC WORK</text>
+    <text x="68" y="263" font-size="76" letter-spacing="-3">Put agents to work.</text>
+    <text x="68" y="354" font-size="76" letter-spacing="-3" fill="#79746d">Bring judgment into focus.</text>
+    <path d="M72 452h1056" stroke="#d6d2ca"/>
+    <text x="72" y="499" font-size="20">Decision-centered methods</text>
+    <text x="477" y="499" font-size="20">Human judgment</text>
+    <text x="824" y="499" font-size="20">Domain applications</text>
+    <text x="72" y="578" font-size="19" fill="#79746d">airic.dev</text>
+  </g>
+</svg>

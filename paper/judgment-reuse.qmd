@@ -1,0 +1,532 @@
+---
+title: "Judgment Reuse: Scaling Human Direction of AI Agents through Decision-Centered Operating Models"
+author:
+  - name: Lianghui Zhang
+    email: leric.zhang@gmail.com
+abstract: |
+  AI agents can produce more work than people can review. Scaling human direction therefore requires making professional judgment reusable. A central reason to organize judgment reuse and the operating model around Decisions is that decision points are the most knowledge-intensive parts of professional work: domain knowledge, situational facts, standards, and experience must be brought together to determine what can be concluded or done next. A Decision Model brings that basis together with the context dependencies, precedents, and limits needed to use it. The same judgment can guide planning, execution, and review even when the agent chooses a different way to produce the result. Decision discovery takes the verifier's perspective: what would support or challenge a judgment, which distinctions change it, and how could an expert assess it? This applies to creative work as well as explicit approval points, without requiring a binary answer or a numerical score. Method engineering elicits and validates the judgment knowledge; the execution agent uses it to proceed where it has a sufficient basis and asks a person about a specific unresolved question. Mandatory process and business permissions remain binding. We distinguish the Decision Model, actual case records, interpreted precedents, and the judgment deposit that preserves accountable adoption of reusable guidance. Reflective Bootstrapping supplies lessons and proposals from practice; validation, routing, review, and revision determine what later work may inherit. Airic Work illustrates this division of responsibilities and the boundary between uncertain agent reasoning and deterministic domain applications. This is a position paper. The benefits of decision-centered organization and the fidelity with which agents use the resulting guidance remain hypotheses, with proposed comparisons that control for added knowledge, stronger models, and improved tools.
+keywords:
+  - judgment reuse
+  - operating model
+  - human oversight
+  - delegation
+  - precedent
+  - judgment deposit
+  - decision models
+  - context routing
+  - human-AI collaboration
+  - agent governance
+bibliography: references.bib
+format:
+  pdf:
+    keep-tex: true
+  html:
+    toc: true
+    toc-depth: 3
+execute:
+  echo: false
+  warning: false
+---
+
+# The Attention Bottleneck {#sec-introduction}
+
+Delegating work to AI agents keeps getting easier. One person can start several agents on different tasks, let each run for hours, and come back to code, documents, customer replies, and decisions. What does not grow is that person's attention. Every output that needs review takes time, and every question an agent asks waits until someone answers it. Past a certain point, the person directing the agents becomes the bottleneck.
+
+There are two easy responses, and both fail. The first is to keep reviewing everything, which caps the amount of delegated work at the speed of one person's reading. The second is to review with less and less care. People who work with automation that is usually right tend to stop checking it [@parasuraman2010complacency]. Approval then becomes a formality: the person is still responsible on paper, but no longer directs the work.
+
+Organizations met this problem long before agents. In a young company, the founder decides almost everything: which customer gets an exception, what quality is good enough, which risk is acceptable. Decisions are fast and consistent because one person makes them all. As the company grows, this stops working. Companies that grow successfully do not solve the problem by having the founder decide faster. They make the founder's judgment available without the founder, through principles, playbooks, decision rights, and people who have learned from past cases how those principles apply. Eventually the company no longer depends on the founder for details, and the founder's attention moves to new problems.
+
+The common law handled a similar problem. Courts cannot reconsider every value question in every dispute, and people need to know in advance how their case will be treated. A court's decision in one case therefore becomes precedent. Later courts apply its reasoning to cases with the same material facts, distinguish cases whose facts differ, and occasionally overrule a precedent whose reasons no longer hold.
+
+Both are forms of *judgment reuse*: professional knowledge about what to accept, how to compare alternatives, and when to act becomes available to later cases without its author being asked each time. A previous decision supplies reasons and boundaries; applying them can yield a different conclusion when the context changes. This paper proposes a decision-centered operating model as the means of organizing that knowledge. Decision points concentrate the knowledge demands of the work: facts, domain principles, standards, experience, and local priorities have to be interpreted together to justify a conclusion or action. This concentration is a central reason to make the recurring judgment problem the organizing unit for reuse, bringing its criteria, context dependencies, reasoning, and precedents together.
+
+The distinction matters in work without obvious approval points. A writing agent may know how to draft and revise, yet lack the organization's judgment of whether an argument is sufficiently supported, whether a comparison is useful to this audience, or whether another revision is worth doing. The reusable contribution is the basis for making these distinctions. A more capable agent may need less instruction on how to produce the result while still needing domain-specific guidance about what makes it acceptable. We treat that shift as a design hypothesis, not a claim that execution methods have become unimportant.
+
+This is a position paper. Its contributions are:
+
+1. a definition of judgment reuse as the transfer of scoped evaluation and decision knowledge, grounded in how organizations and precedent preserve reasons (@sec-judgment, @sec-organizations);
+2. an argument for organizing the operating model around Decisions as the points where professional knowledge is most concentrated, with discovery approached from the verifier's perspective and knowledge used by the execution agent (@sec-decision-centered);
+3. a distinction between evaluating work under adopted criteria and deciding which criteria should govern, together with a conditional semantic-fidelity premise (@sec-agents, @sec-fidelity);
+4. a separation of Decision Models, actual case records, interpreted precedents, and judgment deposits, with mechanisms for routing, application, review, and revision (@sec-mechanism);
+5. an Airic Work design illustration and testable comparisons that distinguish knowledge organization from added knowledge or stronger execution machinery (@sec-airic-work, @sec-hypotheses).
+
+Two companion pieces cover parts of this picture in more detail. Reflective Bootstrapping describes how the operating model improves continuously from agent practice: agents turn the surprises they encounter during their work into proposals that people review [@zhang2026rb]. Here it supplies the cases that call for new judgments and keeps existing ones up to date. The Context Minimization Principle describes how to make the right context reachable from natural entry points [@zhang2026cmp]; here it informs how judgments reach the situations they govern.
+
+# Judgment and Its Reuse {#sec-judgment}
+
+## What we mean by judgment {#sec-what-judgment}
+
+By *judgment* we mean a context-sensitive assessment that guides acceptance, comparison, diagnosis, priority, or action. It may concern whether evidence supports a conclusion, which of several defensible alternatives best serves a purpose, or when the result is good enough to use. A visible branch in a workflow is one place judgment appears; evaluating a draft repeatedly is another.
+
+Professional judgment combines factual knowledge, methods of reasoning about it, and commitments about acceptable outcomes. These components have different grounds. Evidence can establish a tool prerequisite or challenge a technical diagnosis. An accountable person may set a risk tolerance or an editorial standard. Adopting that standard does not make a factual claim true, and holding authority over one case does not establish that a proposed method generalizes.
+
+For example, "the export tool requires an explicit destination" is a factual claim. "Ask before overwriting an existing export" expresses a commitment about risk and interruption. Determining whether the selected destination contains work that would be lost is a case-specific assessment. An operating model needs these distinctions so that a missing fact leads to investigation, a method gap leads to knowledge work or expert judgment, and an authorization gap leads to the person entitled to grant it.
+
+Judgment can be reasoned about and challenged even when several conclusions are defensible. Reuse should preserve the basis for that reasoning and the range of permitted conclusions.
+
+## What reuse means {#sec-what-reuse}
+
+Consider an illustrative running example. A small online shop uses agents to answer customer requests. Its policy allows refunds within 30 days of purchase. A customer asks for a refund on day 45 because the product stopped working under normal use. The agent cannot settle this from the policy, so it asks the owner. The owner approves the refund, because the product failed well within its expected life and the customer has bought from the shop for years without asking for a refund.
+
+An approval record can advance this case while leaving the next one unsettled. Suppose the owner also adopts the following guidance for future requests, after examining the reasons and the scope that can be supported:
+
+> Refund after the 30-day window when the product failed under normal use within its expected life and the customer has not received a refund in the past year. Reason: we stand behind what we sell, and first requests from established customers carry little risk of abuse.
+
+The one-year condition is part of the proposed policy in this illustration; it cannot be inferred solely from one approved refund. Once the scoped guidance is adopted, an agent can assess a later request against its conditions. A reseller requesting refunds for fifty units may differ in a material fact and need a new judgment.
+
+Reuse is therefore not copying an outcome. It is applying a reason within its scope. The value of reuse can be described as *leverage*: the number of later cases a judgment settles for each unit of attention spent on making and maintaining it. Leverage depends on precision as much as on reach. A judgment that is applied to cases it was never meant for does harm, and a judgment that does not reach the cases it was meant for saves nothing.
+
+## The operating model {#sec-operating-model}
+
+The judgments an organization reuses live in its *operating model*: the persistent knowledge and judgment that govern how the organization works, including its procedures, quality standards, priorities, decision rights, and precedents. The term comes from management, where it describes how an organization turns its strategy into everyday work. We use it in a narrower sense that focuses on this governing knowledge and judgment.
+
+The same operating model has several carriers. Part of it lives in the heads of founders and experienced employees. Part lives in written policies, playbooks, and records of past decisions. For agents, it takes the form of instructions, skills, and other text files. These are different projections of the same thing. People absorb the operating model slowly, through example, conversation, and correction. Agents can use only what has been written down and brought into their context.
+
+Judgment reuse, in these terms, is the work of externalizing and maintaining the knowledge needed to judge new situations. A case can reveal that knowledge, but reuse can also begin with expert elicitation, an existing standard, or comparisons between acceptable and unacceptable results. Later cases test the proposed scope. An account of reuse therefore needs both a knowledge organization and a way to govern its revision.
+
+# Decision-Centered Operating Models {#sec-decision-centered}
+
+## Why organize around a judgment problem? {#sec-decision-model}
+
+A central reason for choosing the Decision as the core of judgment reuse and the operating model is that **decisions are the points of greatest knowledge density in professional work**. To decide whether evidence is sufficient, which explanation is credible, which alternative to prefer, or whether a result is good enough, the worker has to connect facts about the case with domain principles, applicable standards, organizational priorities, prior cases, and expert experience. Their relationships become consequential at the judgment: which fact matters, which rule applies, what an exception changes, and how far the available evidence supports a conclusion.
+
+This is where much professional expertise becomes visible. An expert can recognize that an apparently relevant report concerns a different configuration, that a fluent argument omits a decisive uncertainty, or that an otherwise useful result still lacks a required review. The knowledge in these judgments includes both the grounds for accepting a conclusion and the conditions that would change it. Capturing those grounds can make a substantial body of expertise reusable across later cases. The recurring judgment problem is therefore a useful focus for eliciting tacit knowledge and connecting knowledge that originates in different sources.
+
+A capable agent already has general ways to investigate, plan, draft, revise, and use tools. It still needs the professional basis for deciding what the resulting information or artifact warrants in this setting. A description of the expert's successful action sequence can help, but may leave those grounds implicit. Organizing the relevant knowledge around the Decision makes the distinctions available while leaving the agent room to choose its execution path within the applicable constraints. The following reasons explain how that concentration can become useful in practice.
+
+The judgment problem gives the knowledge a purpose. It connects a criterion to the reason it matters, the context required to apply it, the cases that show its boundaries, and the uncertainty that remains. A standard, a project fact, and an expert precedent may originate in different places; the Decision Model states how each bears on the current question. This is why context dependencies belong with judgment knowledge: the agent needs to know which information could change its conclusion, not merely which documents are available. Shared source material can stay separately maintained while the model explains its use.
+
+The same purpose also gives the knowledge a reusable scope. A judgment such as "what recommendation does this evidence support?" can guide information gathering, drafting, and review. Its basis remains relevant when the agent changes the order of those activities or chooses another drafting method. Organizing only by workflow step can repeat or scatter that basis across stages; organizing only by source can leave the agent to reconstruct its implications each time. A Decision Model makes the recurring question and its supporting knowledge available together. Necessary sequences, handoffs, and tool instructions still belong in the work method.
+
+The judgment problem provides a point of contact for expert feedback as well. When the method is insufficient, the agent can identify the particular conclusion or choice that remains unresolved, assemble the context needed to answer it, and continue independent work. A later correction can be examined against the judgment it affected: was a criterion missing, a required fact unavailable, an example applied too broadly, or adequate guidance simply not used? This gives method improvement a specific target and makes a person's intervention more useful to later work.
+
+A *Decision Model* is the maintained knowledge for such a recurring judgment problem. It brings together purpose and applicability, criteria and reasoning, context dependencies, possible outcomes, precedents, knowledge gaps, and feedback and validation arrangements. It can support acceptance, rejection, comparison, diagnosis, priority, qualified conclusions, or escalation. It need not produce a single answer: when a material fact changes, faithful reuse may require a different conclusion.
+
+This is a proposed organization of judgment knowledge, not a claim that every task is primarily a judgment problem. Tool limitations, information access, work recovery, or mandatory execution methods may be the main bottleneck. Nor does a Decision Model define a task, an approval, or a database object. One workflow stage can use several models, and one model can be useful across stages. Closely related distinctions can remain together when they share their professional basis and context; separate them when their scope, reasoning, and use need to evolve independently.
+
+A root operating model supplies scope, shared constraints, application boundaries, and routes to the relevant methods. Work-type guidance preserves necessary dependencies and handoffs. Subject knowledge supplies versioned standards and concepts. Decision-centered organization describes where judgment knowledge is brought together; it does not require every part of the operating model to become a Decision.
+
+## Discovering Decisions {#sec-decision-discovery}
+
+Operating Model Engineering (OME) approaches discovery from the verifier's perspective: *what would allow an expert to tell whether the work or judgment is acceptable, and what would show that it is not?* The aim is to uncover the distinctions the expert uses. A verifier here is a perspective for examining and testing judgment, not necessarily a deterministic program, a scalar reward, or a separate agent. The relevant assessment might compare alternatives, diagnose an inadequacy, identify unsupported conclusions, or explain why the result is good enough for a limited use.
+
+Begin with a defined kind of work, its intended use, representative cases, available source material, and actual trajectories where possible. Ask which results an expert would accept or reject, why one option would be preferred over another, what evidence is sufficient, and when further work should stop. Inspect places where experts correct an agent, recognize exceptions, disagree, or ask for information that changes the answer. These reveal candidate Decisions. A long procedure or an expensive tool call alone does not establish a judgment problem; a mechanical check may be better handled directly by a tool.
+
+Use specific comparisons to elicit the knowledge. Present an acceptable result and a plausible but unacceptable one; change a consequential fact in an otherwise similar case; ask what difference would reverse the judgment or leave it undetermined. Start from existing material and candidate explanations that the expert can correct. Preserve which grounds come from a standard, a user preference, a professional account, or an unvalidated inference. The target is an explicit basis for judging new cases, with limits, rather than a reconstruction of every step the expert happened to take.
+
+Consider an illustrative internal brief comparing two suppliers. One has faster delivery, but its favorable performance evidence comes from the supplier itself; a cost item is missing for the other. The brief is meant to support the next investigation, not authorize a purchase. An expert's assessment can reveal the following distinctions:
+
+| Question to examine | Judgment knowledge to elicit | Context that could change the answer |
+|---|---|---|
+| Is the argument supported? | Distinguish observed facts, supplier claims, and inference; identify missing links that could reverse the recommendation. | Independent evidence becomes available, or a claim becomes more consequential. |
+| Does the comparison support the next decision? | Compare delivery, cost uncertainty, and evidential strength against the reader's purpose; preserve important tradeoffs. | The reader needs an exploratory next step versus a purchase commitment. |
+| Which defect should be fixed first? | Correct consequential factual misrepresentation before stylistic polish; weigh remaining issues by their effect on use. | A minor omission becomes material to the intended decision. |
+| Is the brief good enough to hand over? | State a defensible scope, unresolved questions, required review, and whether another revision is worth its cost. | The purpose, risk, time available, or mandatory review status changes. |
+
+: Illustrative questions for discovering the judgment knowledge needed in writing. These are proposed distinctions, not expert-validation results. {#tbl-writing-decisions}
+
+These can be related aspects of one Decision Model: "What recommendation can this brief support, and with what limits?" They need not become four independent models. Split them only when their professional basis, context, or reuse warrants it. Different structures and writing methods can satisfy the same judgment criteria. Positive, negative, and boundary examples help calibrate subjective standards without forcing fixed weights or a unique preferred wording.
+
+The method engineer and the execution agent have different responsibilities. The engineer works with experts to discover and express this knowledge, examine cases, validate its use, and maintain adopted guidance. The execution agent selects the relevant model, obtains the context it calls for, and applies it to the work. It can investigate and revise within its delegated scope; it asks a person only when facts, professional judgment, or authority remain insufficient. The OME Skill and Worker Skill in Airic Work make this division concrete (@sec-airic-work). Discovery does not prescribe a fixed sequence for every execution.
+
+## Context dependencies are part of judgment knowledge {#sec-context-dependencies}
+
+A list of inputs does not say enough. Each dependency should state which distinction it affects, when it is required, what counts as sufficient support, the relevant source authority and version, how to obtain it, and what follows if it is missing, conflicting, or changed. In the brief, intended use changes the evidential standard; the source of a performance claim limits what may be asserted; a missing cost item can block a final ranking while leaving a limited trial recommendation supportable.
+
+Support can come from documents, business records, a person's observation, or a professional conclusion. Its sufficiency depends on the judgment and any mandatory evidence requirements. An absent digital attachment does not by itself invalidate a scoped observation, and an attached document does not by itself establish coverage. Preserve the actual provider, source, version or time, scope, and limitations. Unknown reasons remain unknown; an agent's later explanation must be labeled as an interpretation.
+
+Distinguish a missing fact in the current case, missing reusable judgment knowledge, and missing tool capability or authorization. They call for different remedies. A rule about how much evidential uncertainty is acceptable cannot be repaired by repeatedly asking for the same missing file; a missing quotation cannot be repaired by adding a broader decision policy. When a dependency changes, reconsider the judgments it affected rather than silently applying the earlier conclusion to the new situation.
+
+Design the feedback path with the judgment: who can evaluate it, which signals would support or challenge it, when those signals become available, and what should trigger reconsideration. An immediate professional assessment, an independent review, and an observed downstream outcome can support different claims. Preserving that difference helps later reflection distinguish an unsupported method, unavailable context, and a failure to use guidance that was already adequate.
+
+## Good enough, further work, and mandatory process {#sec-good-enough}
+
+Acceptance and stopping are related judgments with different conditions. A result is acceptable for a specified use when its essential criteria are met and its remaining uncertainty is tolerable within that scope. Stopping asks whether further work is worthwhile, given the expected improvement, risk, and cost. Running out of time can justify ending an attempt or handing over a limited result; it cannot make an unsupported conclusion acceptable.
+
+In the writing example, a scoped recommendation for further investigation may be good enough while a purchase recommendation remains unsupported. Once the exploratory brief is useful, another round of cosmetic editing may add little. If the purpose changes to purchase authorization, the agent must reconsider evidence and review requirements. "Good enough" is consequently a reusable judgment about conditions, not a permanent label on an artifact.
+
+Separate *discretionary how*, which a capable agent may explore, from *mandatory how*, which remains a constraint on acceptable work. Drafting an outline first may be optional. Preserving source provenance or obtaining an applicable independent review may be mandatory. A good-looking result does not prove that required process occurred. Mandatory requirements retain their source, scope, and fulfillment evidence; the operating model does not create authority to waive them.
+
+This leaves the agent room to generate, evaluate, and improve results. Depending on its assessment, it can accept within scope, revise, compare alternatives, gather more context, or ask a person to resolve a specific uncertainty. These are behavioral possibilities, not a required linear runtime or a new platform state machine.
+
+## Evaluation uses criteria; governance establishes them {#sec-evaluation-authority}
+
+From this perspective, judgment reuse gives agents a domain-specific basis for evaluation. An evaluator may return an assessment, reasons, uncertainty, and a useful next action. It need not be a deterministic test or an independent service. A comparison or diagnosis can support a decision without forcing a single ranking or binary answer.
+
+This does not contradict the limits of verifiers discussed in @sec-verifiers. Evaluating a candidate under adopted criteria and deciding which criteria should govern are different activities. An agent can assess a brief against an authorized evidential standard; its self-assigned quality score does not authorize relaxing that standard. Tests can help check whether the standard is followed, while evidence and accountable judgment establish what it should require. Generation and evaluation can also share blind spots. Independent review, held-out cases, and downstream feedback remain necessary to support claims that the method works (@sec-evaluation-design).
+
+# How Organizations Reuse Judgment {#sec-organizations}
+
+## From founder to operating model {#sec-founder}
+
+In an early company, coordination works mainly through what Mintzberg calls direct supervision: one person tells others what to do and checks the result [@mintzberg1979structuring]. This is fast and consistent, but it cannot grow beyond one person's attention. Greiner describes growing firms passing through a crisis of leadership and then a crisis of autonomy, as the founder's direct control stops working and decisions must move to others [@greiner1972evolution]. Wasserman observes that founders who keep tight control often do so at the cost of the company's growth [@wasserman2008founder].
+
+Simon offers the clearest account of how delegation can work without losing direction. In his view, authority in an organization works mainly by setting the premises of other people's decisions, such as goals, criteria, constraints, and priorities, rather than by making each decision [@simon1947administrative]. A founder who scales well does exactly this. She states principles ("customer trust comes before this quarter's margin"). She writes down rules for situations that recur. She assigns decision rights, deciding who may approve what. She tells stories of past cases, which show how the principles apply when they pull in different directions. New employees learn the reasons along with the rules, so they can handle cases that no rule anticipated.
+
+When this works, the company stops depending on the founder for details. Her attention moves to new kinds of problems, high-stakes decisions, and the operating model itself. This is what an operating model means for a company: it is the founder's judgment, made independent of the founder. It is one of the company's most valuable assets, and one that competitors find hard to copy, because it was built from many concrete cases.
+
+The process also fails in familiar ways. Rules outlive their reasons and turn into red tape, which Greiner describes as a later crisis of its own. Routines that worked become hard to change even when conditions shift [@levitt1988organizational; @nelson1982evolutionary]. Judgment that the founder cannot put into words stays with her [@nonaka1994dynamic]. And delegation without recorded reasons produces inconsistency, since each person reconstructs the founder's intent differently.
+
+For people, this whole process is slow. It takes years of example and correction for a team to absorb a founder's judgment, and individuals still apply it unevenly.
+
+## Precedent in the common law {#sec-precedent}
+
+Courts face a version of the same problem. They cannot reargue every value question in every dispute. People need to predict how their case will be treated, and similar cases should be treated alike.
+
+Under the common law, a court decides a concrete dispute and gives reasons in a written opinion. The part of the reasoning necessary for the outcome, the *ratio decidendi*, binds later courts in cases whose material facts are the same. Goodhart argued that the binding principle of a case is found by identifying the facts the court treated as material together with its decision on those facts [@goodhart1930ratio]. Remarks beyond that, *obiter dicta*, may persuade but do not bind. A later court can follow a precedent, distinguish it by showing that a material fact differs, or, if it is a higher court, overrule it. The hierarchy of courts and their jurisdiction determine whose precedents bind whom.
+
+Schauer points out that the case for precedent does not rest on each past decision being right. Following precedent brings consistency and predictability, and spares each court from deciding every question afresh. It constrains a court even when that court would have decided differently on its own [@schauer1987precedent].
+
+Precedent reuses value judgments without reducing them to a formula. The reasons travel with the decision, and the material facts define where it applies. The body of precedent grows case by case from real disputes, not from imagined ones. This makes it the closest existing model for what agent work needs.
+
+The analogy has limits. Courts have a hierarchy and jurisdiction set by law. Agent operating models have nothing equivalent by default, so these must be designed (@sec-coherence). Courts also hear arguments from opposing parties before deciding, while review of agent proposals usually has no one assigned to argue the other side.
+
+## Rules, standards, and how often a case recurs {#sec-rules-standards}
+
+The law and economics literature distinguishes rules, whose content is fixed in advance, from standards, whose content is decided when a case arises. Kaplow shows that rules cost more to make and less to apply, while standards cost little to make and more to apply, so rules pay off when the same kind of situation recurs often [@kaplow1992rules]. Precedent sits between the two. A standard applied in many cases gradually accumulates into a body of decisions that works much like a rule.
+
+The same reasoning tells a person directing agents where to spend attention. Situations that recur deserve a judgment made once and recorded carefully. Rare situations are better left to case-by-case escalation until they recur.
+
+## A common structure {#sec-common-structure}
+
+@tbl-common-structure compares the three settings. Each element in the agent column corresponds to a requirement discussed in @sec-mechanism.
+
+| Element | Growing company | Common law | Agent operating model |
+|---|---|---|---|
+| Where a judgment is made | The founder decides a real case | A court decides a dispute | A person decides a case that agent work surfaced |
+| What is kept | Principle, playbook, story of the case | Opinion with reasons | Judgment deposit |
+| What limits its reach | Roles and decision rights | Material facts and jurisdiction | Scope and routing |
+| Who applies it | Employees | Later and lower courts | Agents |
+| When a case does not fit | Escalate to a manager | Distinguish the precedent | Escalate to the accountable person |
+| How it changes | A new policy | Overruling | Narrowing, superseding, or withdrawal |
+| Who answers for it | The founder or a manager | The court | A named owner |
+
+: How judgment is reused in three settings. {#tbl-common-structure}
+
+# Why Agents Change the Problem {#sec-agents}
+
+## More work than anyone can review {#sec-volume}
+
+Reviewing every output is a form of direct supervision, and its cost grows in proportion to the work. Agents increase the work faster than any team can hire reviewers. Work on scalable oversight asks how people can supervise systems whose outputs they cannot fully check [@bowman2022scalable]. Judgment reuse addresses a complementary question: how a person's decisions can cover cases that the person never sees.
+
+## A written operating model {#sec-written}
+
+Agents do not absorb an organization's culture over lunch. They act on what has been written down and loaded into their context. This changes judgment reuse in three ways.
+
+First, distribution becomes inexpensive. Once articulated, validated, and adopted, guidance can be made available across later executions without retraining each agent. Those conditions can be costly, and fixed execution versions and access rules determine when an adopted revision is actually used.
+
+Second, general model capability does not supply every local commitment. Agents can ask people, examine business records, and learn from observations, but the relevant organizational criteria must reach the work through some accessible context. Missing or unreachable guidance can surface as friction, which Reflective Bootstrapping examines [@zhang2026rb].
+
+Third, the stakes rise. A poor judgment made widely available can repeat its error across many tasks, making scope, versioned adoption, and observation of later use consequential.
+
+All three points assume that a written operating model can actually carry an organization's judgment into what agents do. @sec-fidelity examines that assumption.
+
+## Why scores cannot carry the authority {#sec-verifiers}
+
+Several self-improvement approaches select changes by proposing a variant, evaluating it, and retaining it when a task score improves. The variant can be an agent design [@hu2024adas], an improvement procedure [@zelikman2023stop], or the agent's own code [@zhang2025dgm]. Within these procedures, the score selects the change; the design of the scoring objective supplies the prior commitment about what matters. This works well when a good verifier exists: one that is cheap enough to run many times, fast, faithful to the real goal, complete across the dimensions that matter, stable, and agreed on by everyone affected. Test suites, games, and mathematical problems come close.
+
+Many of the judgments in agent work do not meet these conditions. Their consequences may appear only months later and mix with other causes. They may be irreversible, so they cannot be tried both ways. The parties affected may legitimately disagree about what "better" means. The situations may arise only a few times a year. In software, tests and static checks can enforce behavior and many conventions once specified. They do not by themselves select the acceptable maintenance burden or decide which interruption policy should govern the agent.
+
+It helps to separate three strengths of verifier failure:
+
+1. **Practical failure.** A verifier could be built, but it is currently too slow or expensive. Engineering can sometimes reduce that cost, and our argument does not rely on its persistence.
+2. **Statistical failure.** When consequential cases are rare and heterogeneous, even an accurate outcome measure may leave too few observations to distinguish alternatives reliably. Measurement fidelity and the amount of informative evidence are different limitations.
+3. **Constitutive failure.** The criterion is itself a commitment. Deciding how to treat a long-standing customer's late refund request is not a matter of discovering a fact. Measuring whether the decision was "correct" presupposes having already decided what correct means.
+
+When no verifier exists, systems often substitute a proxy: another model's rating, customer satisfaction scores, cost, or latency. Optimizing a proxy invites Goodhart's law [@manheim2018goodhart]. At the level of the operating model, the damage is worse than in a single model output, because a change persists and affects every later task.
+
+A score presupposes choices about whose goals count, which tradeoffs are allowed, and who may revise them. Better measurement can inform those choices but does not itself confer the standing to make them. Our proposal makes that responsibility explicit by identifying the authority for adopted guidance and the person accountable for a discretionary judgment. This is a governance requirement of the proposal, not a theorem that collective choice or computation is impossible.
+
+None of this means verifiers are unimportant. Whether a domain counts as rich or poor in verifiers depends on the question being asked, not on the field. A coding agent works where verifiers are plentiful when it asks whether a function returns the right value, and where they are scarce when it asks whether to interrupt the user. @tbl-triage sorts questions by the kind of uncertainty that remains.
+
+| Remaining uncertainty | Question | How to settle it |
+|---|---|---|
+| Mechanical | Does this work? | Tests and verifiers, where available |
+| Professional evaluation | What does the available evidence support, and is the result adequate for its use? | A Decision Model with sourced criteria and methods, tested against independent judgments or outcomes |
+| Normative | Which goals, criteria, or risk commitments should govern? | Accountable adoption, recorded in a judgment deposit where reusable guidance changes |
+| Interaction | How often does this apply, what does it conflict with, and what does it crowd out? | A limited trial, observation of trajectories, and reflection |
+
+: Matching the method of settling a question to the uncertainty that remains. {#tbl-triage}
+
+# What an Operating Model Can Carry {#sec-fidelity}
+
+Judgment reuse through a written operating model depends on two links. First, what a company is able to do has to be expressed in writing. Second, the writing has to turn into what agents actually do. If either link is weak, deposits govern documents rather than work. This section examines both links, because together they set the upper limit on what judgment reuse can achieve.
+
+## From capability to text {#sec-articulation}
+
+A company's capability is much larger than its documents. It includes the skills of its people, their relationships with customers and partners, a shared sense of what good work looks like, and many judgments that nobody has ever stated. Polanyi put the general point simply: we know more than we can tell [@polanyi1966tacit]. In human organizations, the written operating model has always captured only a small part of this capability. The rest is carried by people and passed on through apprenticeship, example, and correction [@nonaka1994dynamic]. The gap rarely mattered, because people filled it.
+
+For agents, relevant judgment knowledge must be made accessible through instructions, sources, observations, or interaction. A written operating model organizes the durable portion of that knowledge and the routes to current facts. How much local judgment can be articulated and made usable therefore limits what can be delegated with the intended direction intact. It also changes what the operating model is worth. The more of a company's capability its operating model expresses, the more work the company can do with agents, and the more the operating model becomes the asset that the founder's judgment turned into (@sec-founder).
+
+This limit is not fixed, for three reasons.
+
+First, much tacit knowledge is not inexpressible. It was simply never written down, because writing it was not worth the effort while people could learn by watching each other. Agents change that calculation. A judgment made available to many applicable tasks can repay the effort of articulation, provided the costs of validation and maintenance remain proportionate.
+
+Second, judgment is easiest to state at the moment it is needed. A person who cannot state a general principle can usually say what is wrong with a specific case in front of them. A correction made in context turns tacit judgment into an explicit statement, which Nonaka calls externalization [@nonaka1994dynamic]. Precedent works the same way: judges do not write complete theories of the law, they decide the cases in front of them. Reflective Bootstrapping is built to catch these moments. It notices when a person corrects an agent or when work diverges from what the guidance expected, and turns the episode into a proposal that the person can review while the case is still concrete [@zhang2026rb].
+
+Third, language models can learn from examples as well as rules. An operating model can therefore include worked cases with their reasons, not only general rules. Cases carry judgment that no rule states completely, which is exactly what makes precedent useful.
+
+Some capability will remain outside the written operating model: relationships, trust, and judgment that nobody has yet managed to put into words. One part stays outside by design. A text can record decision rights, but it does not create standing independently of the governance arrangements that assign them. Judgment reuse preserves the source and scope of that authority.
+
+## From text to behavior: the semantic-fidelity premise {#sec-premise}
+
+The second link concerns whether articulated judgment becomes effective behavior. We state the *semantic-fidelity premise* conditionally:
+
+> Within a specified family of cases, a model and execution environment can use clearly expressed judgment knowledge, with its required context, faithfully enough to support the intended acceptance, comparison, uncertainty, and action boundaries.
+
+This premise must be tested for the models, guidance, tasks, and risks involved. Reviewing text establishes what the agent is supposed to do; behavioral evidence is needed to establish what it does. A fluent restatement of a criterion is weak evidence if the agent still accepts an unsupported argument or ignores a changed use.
+
+The premise identifies two kinds of work. People examine whether the criteria, reasons, scope, and authority are defensible. Validation examines whether agents make the distinctions those commitments require, including rejecting attractive counterexamples and withholding conclusions when dependencies are inadequate. Faithful application of a poor criterion is still poor judgment, and a sound criterion that never enters context cannot guide the work.
+
+More capable models may absorb more discretionary execution detail, shifting some method-engineering effort toward judgment content and context. That direction is a hypothesis rather than a reason to stop testing execution. Rewording, context length, guidance position, tools, and interactions between individually clear models can still affect behavior. The premise also says nothing about how frequently guidance will be triggered or what it will displace; those effects need observation and revision (@sec-revision).
+
+Tests should therefore include the distinction being made and the action it permits, not just textual compliance. They should also manipulate loading and routing while holding available knowledge constant. H0 and H7 state corresponding hypotheses (@sec-hypotheses).
+
+## The upper limit on reuse {#sec-bound}
+
+Together, the two links set the upper limit on judgment reuse. An operating model can carry only what has been written down, and only as faithfully as agents follow what is written. Both limits may move. Articulation can become more worthwhile as guidance is reused, and reflection can help capture judgment when it is needed. Whether stronger models reduce application error, and which errors remain, require empirical assessment. What stays outside both, namely the authority to decide and judgment that no one has yet articulated, remains with people.
+
+# Making Judgment Reusable {#sec-mechanism}
+
+Judgment reuse connects two loops. Within a case, the agent uses Decision Models and current context to evaluate and act, returning to a person where the basis is insufficient. Across cases, practice and expert review revise the reusable knowledge. A response can advance the current work without yet becoming guidance for other cases (@fig-reuse-loop).
+
+```{mermaid}
+%%| label: fig-reuse-loop
+%%| fig-cap: "Case handling and method improvement. A response can advance the current case. Generalization into a Decision Model requires supported guidance and accountable adoption; the adoption record is the judgment deposit."
+flowchart TB
+  M[Versioned<br/>Decision Models] -->|context and criteria| W[Agent work]
+  W -->|unsettled judgment| E[Specific<br/>human request]
+  E --> D[Human response]
+  D -->|current case| W
+  W --> R[Reflection<br/>on practice]
+  R --> P[Candidate guidance]
+  D -->|possible lesson| P
+  P --> H[Validation<br/>and adoption]
+  H -->|judgment deposit| M
+```
+
+## Continuous improvement: where new judgments come from {#sec-surfacing}
+
+Judgments made in advance and in the abstract tend to miss what practice reveals. Many organizations have written a policy that did not survive its first real case. Courts avoid part of this problem by deciding only real disputes, which keeps precedent tied to facts. An operating model that agents follow needs the same grounding, and it needs it continuously, because the environment, the tools, and the organization's priorities keep changing.
+
+Reflective Bootstrapping provides this continuous improvement [@zhang2026rb]. Its premise is that practice produces knowledge: even an agent that follows its instructions closely runs into what the instructions left unsaid or got wrong, and has to resolve these surprises to finish the task. RB recovers what was learned in four steps:
+
+- *Friction* marks episodes worth examining: retries, workarounds, repeated searches, and human corrections, each a place where existing guidance failed to anticipate what happened.
+- *Reflection lenses* supply the questions to ask about an episode. They ask whether the procedure was adequate, whether the needed guidance was available, whether the tools were capable, and whether the task reached a decision someone else should have made.
+- A *Knowledge Delta* records the candidate lesson with its evidence, scope, and uncertainty, and *attribution* identifies which part of the operating model should change.
+- An *improvement proposal* brings the concrete change to a person for review, who learns what the agent discovered while deciding whether and where to adopt it.
+
+RB covers both the knowledge and the judgment in the operating model. Many of its lessons are knowledge, such as a tool prerequisite that nobody documented. Even then, deciding whether the lesson is general or local, and where it should apply, is a judgment. Other lessons expose missing judgment directly. The authority lens, in particular, finds cases where an agent reached a decision that its operating model did not settle. Decision-centered method engineering asks which recurring judgment problem the lesson belongs to, what context and criteria it changes, and how the candidate guidance can be tested. A judgment deposit preserves the accountable adoption of the resulting change; routing and application make it useful in later cases.
+
+Escalations (@sec-application) are a second source of new cases. Each escalated case is a question the existing operating model could not answer, and its resolution is a candidate deposit. RB also learns from what happens after adoption: deposits that are misapplied, frequently escalated, or later overruled become material for improving the operating model and the reflection method itself.
+
+Expert judgment is spent both on current work and on the method future work will use. The Decision Model organizes the reusable knowledge; the judgment deposit preserves the responsibility for adopting or revising it.
+
+## Judgment deposits {#sec-deposit}
+
+> A *judgment deposit* records the accountable adoption or revision of reusable judgment guidance: what is to govern future cases, why, within which scope, on what evidence, under whose responsibility, and with what conditions for revisiting.
+
+The Decision Model is the maintained organization of the knowledge. A deposit establishes or changes an adopted commitment within it; one deposit may affect several related criteria, and one model may reflect many deposits alongside sourced domain knowledge. Neither requires a particular file format or database entity. Existing standards keep their own authority and cannot be overridden merely by recording a local deposit.
+
+An actual case record preserves what was asked, which facts and guidance were available, the response, the reasons actually given, actions, and observed feedback. Keep omissions explicit. A response such as "I do not know", a limited observation, or a case-specific exception can be valid input to the current work without supplying a reusable policy. The authority to handle that case and the justification for generalizing its answer are separate questions. Someone with both responsibilities may settle them together; an existing review process can record adoption without adding a duplicate approval ritual.
+
+Each part has a job, which becomes clear when it is missing:
+
+- **Without reasons**, later readers cannot tell what the rule protects. They cannot extend it sensibly to a case it did not anticipate, or notice when it no longer serves its purpose.
+- **Without scope**, the rule is applied too widely or too narrowly. The material facts of the original case are what tell an agent whether a new case is the same kind of case.
+- **Without evidence**, nobody can re-examine the decision when it is questioned.
+- **Without an owner**, nobody can be asked about the rule and nobody answers for it. Its authority becomes unclear.
+- **Without conditions for revisiting**, the rule outlives its reasons.
+
+For the refund example, the deposit would contain the decision quoted in @sec-what-reuse; the material facts (failure under normal use, within expected life, no refund in the past year); the evidence (the original request and the order history); the owner (the shop owner); and a condition for revisiting it (for example, if refunds outside the window exceed some share of orders, or if a reseller channel is added).
+
+A rejected proposal can also produce a deposit when its recorded reason is adopted as guidance for a defined class of future proposals. A rejection of one case with no transferable basis remains a case record.
+
+A yes-or-no approval may already be durably logged. A deposit additionally preserves the reusable commitment, reasons, scope, evidence, ownership, and revision conditions, making them available for later application and challenge. The distinction concerns content and use, not the presence or absence of a saved approval record. @tbl-mechanisms compares it with related mechanisms.
+
+| Mechanism | Main focus | What scoped judgment reuse needs to make explicit |
+|---|---|---|
+| Score-based selection | Selecting a candidate under an evaluation objective | The adopted criteria, their authority, coverage, and limits |
+| Training from human feedback | Changing model behavior through feedback | Which guidance governs this case, with inspectable scope and revision history |
+| Constitutional AI | Guiding training through written principles | How an adopted principle is interpreted for concrete recurring judgment problems |
+| Code review | Examining and accepting a particular change | The reusable commitment, material conditions, and reasons that later cases should inherit |
+| Architecture decision record | Preserving a design decision and its rationale | The future judgment question, applicable context, and transfer boundaries |
+| Precedent | Reusing the reasoning of a case within an authority structure | How the case is interpreted for this Decision Model and where it should be distinguished |
+| Judgment deposit | Preserving accountable adoption of reusable guidance | An explicit connection to the affected model, sources, scope, owner, and revisit conditions |
+
+: Related mechanisms can already carry parts of this information. The proposal makes the requirements of later judgment use explicit rather than treating each mechanism as incapable of doing so. {#tbl-mechanisms}
+
+## Case records and decision-specific precedents {#sec-case-interpretation}
+
+A case and its interpretation serve different purposes. Preserve the common source record, including the actual judgment, stated reasons, uncertainties, and later outcomes. Each Decision Model then explains what that case teaches about its own question. The supplier brief might be a negative example of evidential overstatement for one model, a boundary example of limited delivery for another, and irrelevant to a third. Sharing facts does not require sharing the same interpretation.
+
+A precedent is an adopted interpretation for a stated judgment purpose, with a source link, the material distinction, supported scope, counterexamples or limitations, and adoption history. Later expert explanation and an agent's reconstruction must be distinguishable from the reasons given at the time. A known outcome does not prove which instruction caused it; a successful execution method need not become the only allowed method. Positive, negative, and boundary cases can all calibrate judgment.
+
+Case comparisons also help discover and refine Decisions from the verifier's perspective. If two cases differ only in intended use, source quality, or a mandatory process requirement, the Decision Model should explain why that difference changes the allowed judgment. Such contrastive cases test transfer more directly than reproducing a historical answer.
+
+## Reaching the situations a judgment governs {#sec-reach}
+
+Routing starts from the current work and judgment problem: the root or work-type method points to the applicable Decision Model, which identifies its criteria, domain references, required case context, and relevant precedents. A judgment that never reaches the cases it governs might as well not have been made. Routing can fail in two directions. Under-reach means the deposit is not in context when a case it governs arises. Over-reach means far more guidance is loaded than the case needs.
+
+Over-reach can increase tokens, latency, and distraction. It can also affect whether adopted guidance governs behavior. If fidelity declines as more context is loaded, an instruction present somewhere in a long prompt may fail to influence the relevant judgment. Both the size and the behavioral effect need measurement rather than an assumption that more knowledge is always better. Routing is therefore part of the proposed governance mechanism as well as a resource consideration.
+
+The Context Minimization Principle offers a model for routing: the context needed for a correct action should be reachable from natural entry points [@zhang2026cmp]. Written guidance lacks many of the mechanically indexed dependencies that code can expose. Routes, dependency roles, and applicability conditions therefore need to be expressed and maintained, with actual use checked in trajectories. A further question is authority: relevant and factually correct guidance can still lack the standing or scope to govern a particular case.
+
+This last difference separates routing from retrieval. Retrieval asks which material is relevant to a query. Routing asks which decided commitments govern this situation. Some deposits must govern whenever their situation arises; others may only inform. Summaries can help an agent find candidate deposits, but a deposit that governs should be loaded in full. Deposits about safety and permissions should not depend on the agent happening to search for them.
+
+## Application and escalation {#sec-application}
+
+When a case is within a Decision Model's scope and the required context is adequate, the agent applies its reasoning and criteria, identifying the method version and relevant precedent or deposit. Reuse can produce a new conclusion: the governing distinction is reused, not necessarily a previous answer. Citation makes application auditable. A person can inspect whether the cited basis fits the case; the cost and reliability of this sampling need evaluation. Misapplication becomes material for reflection.
+
+When a material fact changes, the agent first checks whether the model already explains its significance. A supported alternative can be handled within scope; a missing fact calls for context gathering. If the method, professional judgment, or authority remains insufficient, the agent states the consequential uncertainty and asks the responsible person a specific question. The reseller asking for a refund on fifty units is the kind of case that should come back to the owner.
+
+How readily agents escalate determines most of the leverage. If they escalate too readily, the person is back to reviewing almost every case. If they escalate too reluctantly, deposits are stretched over cases they were never meant to cover, and nobody notices. Calibrating escalation is therefore one of the main design problems, and the escalation rate within a family of tasks is one of the most informative measures of whether reuse is working. A resolved escalation can supply a candidate precedent or method change. Validation and adoption determine whether it becomes reusable guidance; the current response alone does not decide that question.
+
+## Keeping judgments consistent {#sec-coherence}
+
+As deposits accumulate, some of them will conflict in some situation. Suppose the shop also has a deposit that says "No refunds for digital downloads once downloaded", recorded after a wave of abuse. A customer then reports that a downloaded file is corrupt. Both deposits apply, and they point in opposite directions.
+
+Routing decides which deposits are in context together, so it determines where conflicts can occur, but it does not resolve them. Reflection can detect conflicts that show up in trajectories: an agent hesitating between two deposits, alternating between them across similar cases, or silently ignoring one. Resolving a conflict is itself a judgment. A person may order the two deposits, narrow one, or replace both with a single, more precise deposit.
+
+Unlike courts, an operating model has no built-in hierarchy or jurisdiction. Someone has to decide who owns which areas of the operating model, which deposits take precedence, and who settles conflicts between areas with different owners. A conflict between two owners' deposits should go to whoever is responsible for both areas, not be resolved by whichever reviewer happens to see it first.
+
+Some conflicts stay hidden until both deposits are triggered by the same case. Detection from trajectories cannot find these in advance, and we do not claim that it is complete.
+
+## Revising judgments {#sec-revision}
+
+A deposit is an accountable anchor, not a final truth. Work on contestable AI argues that people affected by automated decisions should be able to challenge them [@alfrink2023contestable], and deposits should likewise remain open to challenge. Each deposit carries conditions for revisiting it. Trajectories supply evidence: how often a deposit is applied, how those cases turn out, and how often agents escalate near its boundary.
+
+A reviewer can examine the reasons and acceptable scope of a rule without knowing how often it will fire, what other guidance it will encounter, or which context it may displace. Where trajectories provide sufficient coverage, reflection can estimate those interactions and attach the evidence and its limits to a proposal. The decision about whether and how to revise the commitment remains with the responsible people.
+
+Scoped deposits also make rollback precise. Version history shows what changed; a deposit shows why the change was allowed. When an assumption fails, the decision that rested on it can be narrowed or withdrawn without reverting everything adopted since. Overruling a deposit does not erase it: the record of what was decided, and why it was later reversed, remains available as precedent.
+
+## What the reuse cycle must not change {#sec-kernel}
+
+Every part of the cycle described above can itself be changed. Routing rules, reflection lenses, and escalation thresholds are also part of the written operating model, and the same deposit process applies to them. The companion paper describes how reflection can improve its own methods in this way [@zhang2026rb]. This recursion does not create a new kind of authority problem: a change to a reflection lens is reviewed in the same way as a change to a refund rule.
+
+It does create a new risk. A poor change to a reflection lens could stop the system from detecting a whole class of conflicts, and that failure would be silent. For this reason, some things must stay outside the reach of the cycle: permissions, the audit log, the record of where each change came from, the ability to roll back, and constraints that people have set as constitutional. The role of this protected layer is recovery, not selection. It does not judge whether a change is good. It should keep method changes detectable, attributable, and recoverable. Reverting guidance does not undo business actions already taken under it. How much belongs in this layer is a design choice that depends on consequences, reversibility, exposure to manipulation, and how much reviewers can handle.
+
+# Design Illustration: Airic Work {#sec-airic-work}
+
+Airic Work motivates a practical separation between judgment knowledge, case collaboration, and enforced business state. This section describes its design as an illustration; it reports no evidence for the research hypotheses.
+
+The OME Skill guides experts and agents in constructing, reviewing, validating, and improving the operating model. The Worker Skill guides an execution agent in using that method to advance the current work. The operating model is versioned method content: a root method supplies scope and routes, while Decision Models provide the relevant judgment knowledge. A background agent uses a fixed version for an execution, obtains facts through authorized business capabilities, and advances the work that its context, method, and authority support. It can investigate, revise, compare, or accept within scope without requiring a person to approve every step.
+
+When a specific part needs a fact, professional judgment, or authorization from the person responsible, the agent creates a Decision Request. Its Decision Context contains the question, material facts, sources and versions, relevant criteria, uncertainty, and options; a Decision Brief presents what the person needs to respond. Dependencies determine what pauses. Independent work can proceed, and a response returns to the relevant work with the context of the question and subsequent progress.
+
+In this design, a Decision Model denotes reusable knowledge; a Decision Request is a current request for human input. A Decision Episode records that request's lifecycle and connects its context and responses to execution history. It is not a record of every autonomous judgment and is not automatically a precedent or deposit. Saving a response, delivering it to the agent, the agent continuing, and the business work being formally complete are separately observable events.
+
+The Domain App owns the business objects and enforces permissions, version checks, transactions, and formal state transitions through its APIs or MCP tools. Agent reasoning about whether evidence is adequate remains uncertain; the application deterministically checks the operations it accepts against its explicit rules. Neither a favorable agent assessment nor a deposited method can grant missing permission or replace a required professional confirmation. Uncertain assessment and deterministic enforcement therefore complement each other without becoming interchangeable.
+
+Method engineering occurs in the maintainer's environment. Experts and agents can examine permitted practice records, develop Decision-specific interpretations, test candidate changes, and use the existing Git review process for adoption. Later executions use an adopted revision; an ongoing or historical execution retains its fixed method version. The design does not require a platform database object for every Decision Model or a runtime that silently rewrites its own method. Its value to the argument is the separation of responsibilities; the benefit of the knowledge organization still requires independent evaluation.
+
+# Where Human Attention Goes {#sec-attention}
+
+Judgment reuse does not remove people from the work. It changes where their attention goes. Instead of reviewing every output, a person directing agents spends attention on:
+
+- deciding the new cases that agent work surfaces;
+- reviewing proposed changes to the operating model;
+- checking a sample of applied decisions and their citations;
+- resolving conflicts between deposits;
+- setting the constraints that the reuse cycle cannot change.
+
+This is the same shift a founder goes through: from approving each refund to deciding what the refund principles should be and handling the cases that do not fit them. @tbl-oversight compares this with the two alternatives from @sec-introduction.
+
+| | Reviewing every output | Selection by score | Judgment reuse |
+|---|---|---|---|
+| What a person reviews | Every output | The scoring setup | New cases and changes to the operating model |
+| What limits scale | The person's reading speed | The quality and coverage of the verifier | Recurrence, judgment quality, context, routing, and maintenance |
+| Typical failure | Rubber-stamp approval | Optimizing a proxy | Stale or misrouted deposits; stretching deposits too far |
+| Where it fits | High-stakes, one-off work | Work with good measurements | Recurring work that requires value judgments |
+
+: Three ways to direct agent work. {#tbl-oversight}
+
+The three modes combine. The same organization may review every contract, select code changes by tests, and reuse judgment for customer exceptions. @tbl-triage suggests which mode suits which question.
+
+The gain from reuse has limits. It pays off only when cases recur, as the analysis of rules and standards predicts. Deposits and routes cost effort to write and maintain, and they go stale. Only what can be written down can be reused, and the limits of the semantic-fidelity premise cap how much guidance can be loaded before each deposit loses force (@sec-fidelity). Any claim about net benefit has to count all of these costs.
+
+There is also a risk to the people themselves. A founder who stops seeing customer cases gradually loses the judgment that made her decisions good. A person directing agents should keep seeing representative cases, through sampled audits and through the review step itself, where Reflective Bootstrapping explains what the agent discovered and why. Reuse should not mean that people stop looking. It should mean that they look where their judgment matters most.
+
+Agent-based work does not make human judgment obsolete. It turns judgment into infrastructure.
+
+# Hypotheses and Evaluation {#sec-hypotheses}
+
+The claims in this paper are hypotheses. @tbl-hypotheses states each one with evidence that would count against it. The design illustration and synthetic writing examples do not test them.
+
+| ID | Hypothesis | Evidence against it |
+|---|---|---|
+| H0 | Semantic fidelity: within a defined task family and environment, agents using a fixed Decision Model and adequate context make the intended acceptance, comparison, uncertainty, and action distinctions reliably enough for the specified use. | Plausible-looking explanations coexist with unacceptable false acceptance, misranking, unsupported conclusions, or boundary violations. |
+| H1 | Verifier degradation: as a selection score loses fidelity to adopted goals, score-selected changes lose net value, while deposit-governed changes degrade more slowly and are easier to trace and undo. | No difference as score fidelity varies, or deposited changes degrade equally once review effort is counted. |
+| H2 | Deposits versus binary approval: recording and using reasons, scope, evidence, ownership, and revisit conditions reduces misapplication, repeated correction, and unexplained rollback after recording costs are counted. | The information is not used later, or maintenance cost, anchoring, and superficial approval cancel the benefit. |
+| H3 | Reach: precise routing of a fixed body of knowledge improves in-scope application relative to loading everything as the body grows. | Context length has no material effect, or ordinary retrieval and memory baselines perform as well. |
+| H4 | Leverage: reusable judgment reduces human effort per comparable task while preserving quality and detecting cases that still need intervention. | Lower escalation comes from silent omission, false acceptance, or diminished quality; total human effort does not fall. |
+| H5 | Consistency: interpreting trajectories for conflicts reduces both unresolved conflicts and their errors as related guidance accumulates. | Detection adds review cost without reducing errors, or important conflicts remain invisible. |
+| H6 | Governing the cycle: changes to routing, reflection, and escalation methods can remain stable under the existing adoption process without silently weakening detection. | These changes cause more consequential errors or undetected regressions than task-level changes under comparable review. |
+| H7 | Decision-centered organization: with domain content, model, tools, and resources held comparable, grouping criteria, context dependencies, and cases by recurring judgment problem improves appropriate use and transfer over workflow-only or source-organized guidance. | Gains disappear under these controls, or fragmentation and routing failures offset them. |
+
+: Testable hypotheses. No empirical results are reported. {#tbl-hypotheses}
+
+## Test judgment transfer, not only task completion {#sec-evaluation-design}
+
+First establish the evaluation basis with experts and downstream users: intended use, material quality dimensions, permissible disagreements, required process, and conditions under which no conclusion is supported. Fix that basis before inspecting agent results. Use acceptable examples, attractive but unacceptable counterexamples, boundary cases, and paired cases changing a decisive condition. In the writing example, changing the audience's purpose, replacing independent evidence with a supplier claim, or removing a mandatory review should affect different judgments. Harmless wording changes should not determine acceptance.
+
+Separate the materials used to elicit and revise guidance from held-out cases and independent review. Author-generated examples can check internal coherence; the same agent writing a rule, inventing its tests, and declaring success cannot independently establish professional correctness. An additional agent may reduce some context leakage but can share the same model and assumptions. Where expert disagreement is legitimate, evaluate the reasons and permitted range rather than exact agreement with one reference answer. Once a validation case has been used to change the method, new cases are needed to support further transfer claims.
+
+For H7, compare the same substantive knowledge organized by recurring Decision, by workflow step, and by source or retrieval. Keep the agent model, tools, task inputs, and available resource budget comparable; record both equal-budget performance and actual consumption. Separately compare different knowledge quantities and stronger models. This prevents added expertise, model capability, better tools, or more context from being misattributed to decision-centered organization.
+
+Record which Decision Model and method version were used, which knowledge actually entered context, whether required facts were acquired, the stated reason for acceptance or intervention, relevant sources, and subsequent outcomes. Assess unsupported acceptance, necessary versus avoidable requests, fit of comparisons, treatment of uncertainty, appropriate stopping, and adherence to mandatory process. A shorter queue alone is not success. Count total human effort, including preparing context, answering, reviewing, correcting, and maintaining the method; count agent and tool costs as well.
+
+Begin with a bounded task family and independently inspect important distinctions before broader trials. Missing feedback, uncertain outcomes, and incomplete history limit what can be concluded. H0 tests whether a proposed judgment model is usable under the chosen conditions; the remaining hypotheses ask whether that use is worth organizing and governing in this way.
+
+# Related Work {#sec-related}
+
+## Self-improving agents and their verifiers {#sec-related-agents}
+
+Automated Design of Agentic Systems searches over agent designs [@hu2024adas], STOP improves the program that does the improving [@zelikman2023stop], and the Darwin Gödel Machine edits an agent's own code [@zhang2025dgm]. Gödel machines study self-referential improvement subject to proof [@schmidhuber2007godel]. Reflexion, ExpeL, Voyager, and Agent Workflow Memory retain lessons, skills, or workflows from experience [@shinn2023reflexion; @zhao2024expel; @wang2023voyager; @wang2024awm]. These examples examine changes to agent designs, programs, lessons, skills, or workflows, using task evaluation or retention mechanisms to guide persistence. This paper distinguishes scoring a candidate under adopted criteria from authorizing the criteria themselves, and asks how reusable judgment knowledge can guide evaluation where a score alone is inadequate.
+
+Some recent work comes closer to the question of authority. Governed Collaborative Memory treats persistence as a decision about which candidate memories become shared institutional state, and distinguishes human-ratified selection from other selection regimes [@cuadros2026governed]. It is the closest conceptual neighbor to the judgment deposit. We add a Decision-centered organization of criteria, context dependencies, and case interpretations, together with the structure borrowed from precedent: scoped reasons, identifiable application, qualified escalation, and revision. Learning from human feedback can also personalize an agent to one user's preferences [@liang2026pahf]; judgment reuse concerns guidance that should govern agents within a defined organizational scope, adopted by someone with the standing to decide. In industry, Kore.ai's Autoloop diagnoses production failures and changes the responsible agent constructs, either with human approval or automatically when changes pass validation gates [@arikala2026autoloop]. That automatic mode is score-based selection as described in @sec-verifiers, and works well where the gates measure what matters.
+
+## Human oversight {#sec-related-oversight}
+
+Research on scalable oversight asks how people can supervise systems whose outputs they cannot fully evaluate [@bowman2022scalable]. Research on automation bias and complacency explains why review degrades when automation is usually right [@parasuraman2010complacency]. Guidelines for human-AI interaction [@amershi2019guidelines] and work on contestable AI [@alfrink2023contestable] address how people can understand and challenge automated decisions. Training from human feedback and Constitutional AI shape model behavior through aggregated preferences or written principles [@ouyang2022instructgpt; @bai2022constitutional]. Judgment reuse works at run time, on the operating model, with named authority for each decision.
+
+## Organizations and law {#sec-related-organizations}
+
+Simon describes authority as setting the premises of other people's decisions [@simon1947administrative]. Mintzberg distinguishes coordination by direct supervision from coordination by standardization [@mintzberg1979structuring]. Greiner and Wasserman describe what happens to growing firms and their founders when direct control stops working [@greiner1972evolution; @wasserman2008founder]. Research on organizational routines and organizational learning explains both how experience is encoded and how routines resist change [@nelson1982evolutionary; @levitt1988organizational]. March's distinction between exploration and exploitation maps onto the two halves of the cycle in @fig-reuse-loop: reusing deposits exploits existing judgment, while surfacing new cases explores where that judgment falls short [@march1991exploration]. In law, Goodhart and Schauer analyze how precedent binds and why it is worth following [@goodhart1930ratio; @schauer1987precedent], and Kaplow analyzes when rules are preferable to standards [@kaplow1992rules]. Architecture decision records preserve the reasons behind design decisions [@nygard2011adr], but they have little notion of scope and no practice of distinguishing.
+
+## Memory, skills, and retrieval {#sec-related-retrieval}
+
+Retrieval-augmented generation and its variants find material relevant to a query [@lewis2020rag; @asai2023selfrag; @yan2024crag; @jeong2024adaptiverag], and hierarchical and graph-based methods organize that material [@sarthi2024raptor; @edge2024graphrag; @gutierrez2024hipporag]. Memory systems decide what to keep under limited context [@park2023generative; @packer2023memgpt]. These methods can help agents find candidate deposits. They do not address authority: which decided commitments govern a situation, within what scope, and on whose responsibility. The Context Minimization Principle informs our treatment of routing [@zhang2026cmp], and Reflective Bootstrapping supplies the step in which practice surfaces new cases [@zhang2026rb].
+
+# Limitations and Non-claims {#sec-limitations}
+
+This is a position paper, and none of its hypotheses has yet been tested. In particular, we do not know how much domain knowledge concentrates around recurring judgment problems, which boundaries make a useful Decision Model, or how reliably experts and agents can articulate the distinctions needed in a new task family. The writing examples are synthetic, and the Airic Work discussion illustrates responsibilities rather than supplying performance evidence.
+
+The proposal depends on both defensible judgment content and adequate behavioral fidelity. A person can authorize a poor criterion, an agent can misapply a sound one, and evaluator and generator can share a blind spot. Acceptance and stopping judgments can disagree because goals or risk preferences differ. Some expertise resists articulation; some tasks are constrained primarily by tools, access, or mandatory execution methods. For those tasks, reorganizing knowledge around Decisions may contribute little.
+
+Deposits can become paperwork; reviewers can be anchored by fluent proposals; routes decay; trajectories and proposals can be incomplete or manipulated. Conflict detection from visible practice cannot guarantee completeness. Maintaining scopes, interpretations, owners, and feedback costs attention. Current-case authority does not establish generalizability, and adopted guidance remains open to empirical challenge. Net benefit must account for these costs and failure modes.
+
+We also do not claim the following:
+
+- that judgment reuse is better than score-based selection where good verifiers exist;
+- that human judgment is free of error or bias;
+- that every workflow step or quality check should become a separate Decision Model;
+- that an OM-based evaluator creates objective correctness or replaces independent validation;
+- that discretionary execution and mandatory process can be treated alike;
+- that a human response automatically becomes reusable policy;
+- that deposits must be written in natural language;
+- that agents should never make judgment calls; they apply judgments within scope and escalate beyond it;
+- that the wording of guidance no longer matters;
+- that a deposit, once made, is final.
+
+# Conclusion {#sec-conclusion}
+
+Scaling agent work requires making human direction available beyond the cases a person can inspect. Judgment reuse externalizes the professional basis for evaluating results, comparing alternatives, diagnosing insufficiency, and deciding what to do next. Decisions are chosen as the core because they are where professional work brings its greatest concentration of knowledge to bear on a conclusion or action. A decision-centered operating model preserves that concentration in a reusable form, connecting criteria and reasoning with the context, constraints, precedents, and limitations that make them usable.
+
+The verifier's perspective helps discover these problems even in creative work: ask what would support or challenge a judgment, what makes a result usable, which differences change a comparison, and when further work is worthwhile. Agents can explore discretionary execution while using that guidance to evaluate and improve. Required process and business permissions remain binding. Good enough remains relative to purpose and evidence; exhaustion of resources does not confer acceptance.
+
+The Decision Model organizes reusable knowledge. The case record preserves what happened. The precedent interprets that experience for a defined judgment purpose. The judgment deposit preserves accountable adoption of guidance. Keeping these roles distinct lets a person answer the current question without silently authorizing a rule for future cases. Reflection supplies candidates; validation, review, routing, and revision determine what future work can inherit.
+
+The argument remains conditional. The knowledge must be defensible, agents must use it faithfully with adequate context, and the reduction in repeated judgment must exceed the effort of maintaining the method. Those conditions require independent tests on new cases. The proposed result is a shift in human attention toward the distinctions that govern future work, with their reasons and limits preserved.
+
+# References {.unnumbered}

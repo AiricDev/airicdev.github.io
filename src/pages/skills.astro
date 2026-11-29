@@ -1,0 +1,21 @@
+---
+const target = '/#skills';
+const canonical = 'https://www.airic.dev/#skills';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta http-equiv="refresh" content={`0;url=${target}`} />
+    <link rel="canonical" href={canonical} />
+    <title>Skills moved to Airic Work — Airic</title>
+    <script is:inline>
+      window.location.replace('/#skills');
+    </script>
+  </head>
+  <body style="font-family: system-ui, sans-serif; padding: 2rem; color: #221d18; background: #faf8f4;">
+    <p>Airic Work skills (OME &amp; Worker) have moved to <a href={target}>Airic Work</a>.</p>
+  </body>
+</html>

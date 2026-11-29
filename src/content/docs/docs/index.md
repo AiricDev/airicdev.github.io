@@ -3,6 +3,9 @@ title: Introduction
 description: Airic is an open-source methodology runtime for document-defined agents.
 ---
 
+> **Airic Agent concept documentation.** These pages describe the original methodology-runtime design. Visit [Airic Work](/) for the current product focus, or [Airic Agent](/airic-agent/) for the concept overview.
+
+
 Airic converts playbooks, SOPs, expert workflows, and team practices into **document-defined agent packs** you can run, reflect on, and improve.
 
 ## The core loop

@@ -1,5 +1,6 @@
 ---
 import '@/styles/global.css';
+import '@/styles/editorial.css';
 import HeadIcons from '@/components/HeadIcons.astro';
 import { siteMeta } from '@/data/landing';
 
@@ -13,7 +14,7 @@ interface Props {
 const {
   title = siteMeta.title,
   description = siteMeta.description,
-  ogImagePath = '/og-learning.png',
+  ogImagePath = '/og-work.png',
   ogType = 'website',
 } = Astro.props;
 
