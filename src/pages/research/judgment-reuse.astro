@@ -2,110 +2,318 @@
 import MarketingLayout from '@/layouts/MarketingLayout.astro';
 import Nav from '@/components/landing/Nav.astro';
 import Footer from '@/components/landing/Footer.astro';
+
 const deposit = [
-  ['Decision & reasons', 'What was decided, and which considerations made that decision appropriate?'],
-  ['Material facts & scope', 'Which facts define the class of cases this judgment can govern?'],
+  ['Decision and reasons', 'What was decided, and which considerations made that decision appropriate?'],
+  ['Material facts and scope', 'Which facts define the class of cases this judgment can govern?'],
   ['Supporting evidence', 'Which sources allow someone to examine the decision again?'],
   ['Accountable owner', 'Who has the standing to decide, and who answers for this guidance?'],
   ['Revisit conditions', 'What would call for narrowing, replacing, or withdrawing the judgment?'],
 ];
+
 const requirements = [
-  ['Reach the right cases', 'Bring the governing judgment into context when its situation arises. Relevant text still needs the authority and scope to govern that case.'],
-  ['Apply or escalate', 'Use the model’s criteria and reasoning with adequate context. Changed facts can support a different conclusion within scope. Gather missing context, and ask a person when judgment or authority remains insufficient.'],
-  ['Keep judgments revisable', 'Use practice records to find misapplication, conflicts, and outdated assumptions. Preserve the history when a judgment is narrowed or withdrawn.'],
+  [
+    'Reach the right cases',
+    'Bring the governing judgment into context when its situation arises. Relevant text still needs the authority and scope to govern that case.',
+  ],
+  [
+    'Apply or escalate',
+    'Use the model’s criteria and reasoning with adequate context. Changed facts can support a different conclusion within scope. Gather missing context, and ask a person when judgment or authority remains insufficient.',
+  ],
+  [
+    'Keep judgments revisable',
+    'Use practice records to find misapplication, conflicts, and outdated assumptions. Preserve the history when a judgment is narrowed or withdrawn.',
+  ],
+];
+
+const cycleSteps = [
+  'Practice and feedback',
+  'Candidate guidance',
+  'Validation and adoption',
+  'Decision Model',
+  'Use in new cases',
 ];
 ---
-<MarketingLayout title="Judgment Reuse — Airic Research" description="Why Decisions are the most knowledge-intensive points in professional work, and how decision-centered operating models make judgment knowledge reusable for AI agents." ogImagePath="/og-work.png" ogType="article">
+
+<MarketingLayout
+  title="Judgment Reuse — Airic Research"
+  description="Why Decisions are the most knowledge-intensive points in professional work, and how decision-centered operating models make judgment knowledge reusable for AI agents."
+  ogImagePath="/og-work.png"
+  ogType="article"
+>
   <Nav />
   <main id="main-content" class="site-page">
     <article>
       <header class="site-section">
         <div class="site-wrap">
-          <a class="site-link" href="/research/"><span aria-hidden="true">←</span> All research</a>
-          <p class="site-kicker mt-10">Research overview · Position paper · Draft</p>
-          <h1 class="site-title mt-6">Judgment Reuse</h1>
-          <p class="site-lead mt-7 max-w-3xl">Make professional judgment available to future work.</p>
-          <p class="site-copy mt-5 max-w-2xl">Agents can produce work faster than people can review it. Judgment Reuse makes the professional basis for evaluating results, comparing alternatives, and deciding what to do next available through a decision-centered operating model.</p>
-          <a class="site-button secondary mt-8" href="#reuse-cycle">Explore the reuse cycle <span aria-hidden="true">↓</span></a>
+          <a class="site-link" href="/research/">All research</a>
+          <p class="site-meta mt-8">Research overview, position paper, draft</p>
+          <h1 class="site-title mt-4">Judgment Reuse</h1>
+          <p class="site-lead mt-5">Make professional judgment available to future work.</p>
+          <p class="site-copy mt-4">
+            Agents can produce work faster than people can review it. Judgment Reuse makes the professional basis for evaluating results, comparing alternatives, and deciding what to do next available through a decision-centered operating model.
+          </p>
+          <a class="site-button secondary mt-7" href="#reuse-cycle">Explore the reuse cycle</a>
         </div>
       </header>
 
       <section class="site-section">
-        <div class="site-wrap site-split"><p class="site-kicker">The central idea</p><div>
-          <h2 class="site-heading">Decisions are where<br />knowledge concentrates.</h2>
-          <p class="site-copy mt-6">A central reason to put Decisions at the core of Judgment Reuse and the Operating Model is that they are the most knowledge-intensive points in professional work. Situational facts, domain principles, standards, organizational priorities, and expert experience have to be interpreted together to justify a conclusion or action.</p>
-          <p class="site-copy mt-4">Expertise becomes visible in the distinctions: why apparently relevant evidence is insufficient, which exception applies, or what uncertainty can be tolerated. Capturing those grounds and their conditions makes a substantial body of knowledge available to later work.</p>
-          <p class="site-copy mt-4">A Decision Model organizes the criteria, reasoning, context dependencies, precedents, and limits for a recurring judgment problem. The same model can guide planning, execution, and review, even when an agent changes how it produces a result.</p>
-          <aside class="example mt-8"><p class="site-index">ILLUSTRATIVE WRITING CASE FROM THE PAPER</p><p class="mt-4">An internal brief compares two suppliers. One delivers faster, but its performance evidence comes from its own tests; a cost item is missing for the other. Judging what recommendation the brief can support brings together source quality, cost uncertainty, the reader’s purpose, and acceptable risk. A useful next-investigation brief may still be insufficient for a purchase commitment.</p></aside>
-        </div></div>
-      </section>
-
-      <section class="site-section">
-        <div class="site-wrap site-split"><p class="site-kicker">Discovering Decisions</p><div>
-          <h2 class="site-heading">Ask how the work<br />would be judged.</h2>
-          <p class="site-copy mt-6">OME approaches Decision discovery from the verifier’s perspective: what would support or challenge a judgment? What makes a result acceptable, what would require rejecting it, which differences change a comparison, and when is further work worthwhile?</p>
-          <p class="site-copy mt-4">Compare concrete acceptable, unacceptable, and boundary cases with experts. Elicit the distinctions, necessary context, reasons, and limits. Related questions may belong in one Decision Model; each check or workflow step does not need its own model.</p>
-          <p class="site-copy mt-4">A verifier can be a criterion, a comparison, diagnostic evidence, or expert review. This perspective supports subjective and qualified judgments as well as pass/fail tests. Evaluating work under adopted criteria and deciding which criteria should govern remain separate responsibilities.</p>
-          <p class="site-copy mt-4">The agent can investigate, revise, compare, or accept within scope using that guidance. Good enough depends on purpose, evidence, risk, and cost. Running out of resources does not make a result acceptable, and mandatory process remains binding.</p>
-        </div></div>
-      </section>
-
-      <section id="reuse-cycle" class="site-section reuse-section" aria-labelledby="cycle-heading">
-        <div class="site-wrap">
-          <p class="site-kicker">The proposed mechanism</p>
-          <h2 id="cycle-heading" class="site-heading mt-5">From a concrete case<br />to reusable direction.</h2>
-          <p class="site-lead mt-6 max-w-3xl">Practice and expert input reveal judgment knowledge. Validation and accountable adoption establish what later work may inherit.</p>
-          <ol class="reuse-cycle mt-10">{['Practice & feedback', 'Candidate guidance', 'Validation & adoption', 'Decision Model', 'Use in new cases'].map((step, i) => <li><span class="site-index">0{i + 1}</span><p>{step}</p><span aria-hidden="true">{i === 4 ? '↺' : '→'}</span></li>)}</ol>
-          <div class="site-split mt-12"><div><h3 class="deposit-title">Inside a judgment deposit</h3><p class="site-copy mt-5">A <em>judgment deposit</em> preserves the accountable adoption or revision of reusable guidance. The Decision Model organizes the maintained knowledge; a case record preserves what happened, and a precedent interprets it for a stated judgment purpose. A response to one case can advance the work without becoming a rule for future cases.</p></div><dl class="deposit-fields">{deposit.map(([title, body]) => <div><dt>{title}</dt><dd>{body}</dd></div>)}</dl></div>
+        <div class="site-wrap site-essay-grid">
+          <p class="site-essay-label">The central idea</p>
+          <div>
+            <h2 class="site-heading">Decisions are where knowledge concentrates.</h2>
+            <p class="site-copy mt-5">
+              A central reason to put Decisions at the core of Judgment Reuse and the Operating Model is that they are the most knowledge-intensive points in professional work. Situational facts, domain principles, standards, organizational priorities, and expert experience have to be interpreted together to justify a conclusion or action.
+            </p>
+            <p class="site-copy mt-4">
+              Expertise becomes visible in the distinctions: why apparently relevant evidence is insufficient, which exception applies, or what uncertainty can be tolerated. Capturing those grounds and their conditions makes a substantial body of knowledge available to later work.
+            </p>
+            <p class="site-copy mt-4">
+              A Decision Model organizes the criteria, reasoning, context dependencies, precedents, and limits for a recurring judgment problem. The same model can guide planning, execution, and review, even when an agent changes how it produces a result.
+            </p>
+            <aside class="case-example mt-8">
+              <p class="site-meta">Illustrative writing case from the paper</p>
+              <p class="site-copy mt-3">
+                An internal brief compares two suppliers. One delivers faster, but its performance evidence comes from its own tests; a cost item is missing for the other. Judging what recommendation the brief can support brings together source quality, cost uncertainty, the reader’s purpose, and acceptable risk. A useful next-investigation brief may still be insufficient for a purchase commitment.
+              </p>
+            </aside>
+          </div>
         </div>
       </section>
 
       <section class="site-section">
-        <div class="site-wrap"><p class="site-kicker">What makes reuse work</p><h2 class="site-heading mt-5">Scope, reach,<br />and room to revise.</h2><div class="requirements mt-10">{requirements.map(([title, body], i) => <section><span class="site-index">0{i + 1}</span><h3>{title}</h3><p>{body}</p></section>)}</div><p class="site-copy mt-8 max-w-3xl">Human attention moves toward new cases, proposed method changes, sampled applications, and conflicts between judgments. Maintaining deposits and their routes also takes work; any benefit must account for that cost.</p></div>
+        <div class="site-wrap site-essay-grid">
+          <p class="site-essay-label">Discovering Decisions</p>
+          <div>
+            <h2 class="site-heading">Ask how the work would be judged.</h2>
+            <p class="site-copy mt-5">
+              OME approaches Decision discovery from the verifier’s perspective: what would support or challenge a judgment? What makes a result acceptable, what would require rejecting it, which differences change a comparison, and when is further work worthwhile?
+            </p>
+            <p class="site-copy mt-4">
+              Compare concrete acceptable, unacceptable, and boundary cases with experts. Elicit the distinctions, necessary context, reasons, and limits. Related questions may belong in one Decision Model; each check or workflow step does not need its own model.
+            </p>
+            <p class="site-copy mt-4">
+              A verifier can be a criterion, a comparison, diagnostic evidence, or expert review. This perspective supports subjective and qualified judgments as well as pass/fail tests. Evaluating work under adopted criteria and deciding which criteria should govern remain separate responsibilities.
+            </p>
+            <p class="site-copy mt-4">
+              The agent can investigate, revise, compare, or accept within scope using that guidance. Good enough depends on purpose, evidence, risk, and cost. Running out of resources does not make a result acceptable, and mandatory process remains binding.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="reuse-cycle" class="site-section" aria-labelledby="cycle-heading">
+        <div class="site-wrap">
+          <p class="site-meta">The proposed mechanism</p>
+          <h2 id="cycle-heading" class="site-heading mt-4">From a concrete case to reusable direction.</h2>
+          <p class="site-lead mt-5">
+            Practice and expert input reveal judgment knowledge. Validation and accountable adoption establish what later work may inherit.
+          </p>
+
+          <ol class="reuse-cycle mt-10">
+            {cycleSteps.map((step, i) => (
+              <li>
+                <div class="cycle-top">
+                  <span class="seq-num">{i + 1}</span>
+                  {i < cycleSteps.length - 1 ? (
+                    <svg class="cycle-icon" viewBox="0 0 20 12" fill="none" aria-hidden="true">
+                      <path d="M1 6H18M18 6L13.5 1.5M18 6L13.5 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  ) : (
+                    <svg class="cycle-icon cycle-return" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                      <path d="M14.5 9A5.5 5.5 0 1 1 12.9 5.1M13 2.5V5.5H10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  )}
+                </div>
+                <p>{step}</p>
+              </li>
+            ))}
+          </ol>
+
+          <div class="site-split mt-12">
+            <div>
+              <h3 class="site-subheading">Inside a judgment deposit</h3>
+              <p class="site-copy mt-4">
+                A <em>judgment deposit</em> preserves the accountable adoption or revision of reusable guidance. The Decision Model organizes the maintained knowledge; a case record preserves what happened, and a precedent interprets it for a stated judgment purpose. A response to one case can advance the work without becoming a rule for future cases.
+              </p>
+            </div>
+            <dl class="deposit-fields site-sheet">
+              {deposit.map(([term, body]) => (
+                <div>
+                  <dt>{term}</dt>
+                  <dd>{body}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
       </section>
 
       <section class="site-section">
-        <div class="site-wrap site-split"><div><p class="site-kicker">Its contribution to Airic Work</p><h2 class="site-heading mt-5">Let judgment travel<br />through the method.</h2></div><div>
-          <p class="site-lead">The OME Skill helps experts and agents discover, express, validate, and improve judgment knowledge. The Worker Skill guides an execution agent in using that knowledge to advance current work and ask specific questions when necessary.</p>
-          <p class="site-copy mt-5">Airic Work preserves Decision Episodes and executes with a fixed OM version. Experts can examine those records and develop reviewed guidance in their method-engineering environment. A response to one Decision Request remains a record of that case; adoption into the OM requires its own validation and review.</p>
-          <p class="site-copy mt-4">The three research directions contribute different parts of the picture. The Attention Cycle organizes when people engage. Reflective Bootstrapping surfaces lessons and proposals from practice. Judgment Reuse explains why professional knowledge is organized around Decisions and how it can guide new cases.</p>
-          <a class="site-link mt-6" href="/#how-it-works">Explore the operating model in Airic Work <span aria-hidden="true">↗</span></a>
-        </div></div>
+        <div class="site-wrap">
+          <p class="site-meta">What makes reuse work</p>
+          <h2 class="site-heading mt-4">Scope, reach, and room to revise.</h2>
+          <div class="requirements mt-10">
+            {requirements.map(([title, body]) => (
+              <section>
+                <h3 class="site-subheading">{title}</h3>
+                <p class="site-copy mt-3">{body}</p>
+              </section>
+            ))}
+          </div>
+          <p class="site-copy mt-8">
+            Human attention moves toward new cases, proposed method changes, sampled applications, and conflicts between judgments. Maintaining deposits and their routes also takes work; any benefit must account for that cost.
+          </p>
+        </div>
       </section>
 
       <section class="site-section">
-        <div class="site-wrap site-split"><p class="site-kicker">Research status</p><div>
-          <h2 class="site-heading">An initial draft.<br />Testable hypotheses.</h2>
-          <p class="site-copy mt-6">The paper’s hypotheses have not yet been tested. Reuse depends on how much professional judgment can be expressed in the operating model and how faithfully agents follow that guidance. The paper names the latter condition the <em>semantic-fidelity premise</em>.</p>
-          <p class="site-copy mt-4">Evaluation needs new cases and independent review. Comparisons should hold knowledge content, model, tools, and resources comparable to test the contribution of decision-centered organization. Fewer human requests count as a benefit only when judgment quality and necessary intervention are preserved. Stale guidance, poor routing, conflicting judgments, and superficial review remain risks to evaluate.</p>
-          <a class="site-link mt-8" href="/research/reflective-bootstrapping/">Related: Reflective Bootstrapping <span aria-hidden="true">→</span></a>
-        </div></div>
+        <div class="site-wrap site-essay-grid">
+          <p class="site-essay-label">Contribution to Airic Work</p>
+          <div>
+            <h2 class="site-heading">Let judgment travel through the method.</h2>
+            <p class="site-lead mt-5">
+              The OME Skill helps experts and agents discover, express, validate, and improve judgment knowledge. The Worker Skill guides an execution agent in using that knowledge to advance current work and ask specific questions when necessary.
+            </p>
+            <p class="site-copy mt-4">
+              Airic Work preserves Decision Episodes and executes with a fixed OM version. Experts can examine those records and develop reviewed guidance in their method-engineering environment. A response to one Decision Request remains a record of that case; adoption into the OM requires its own validation and review.
+            </p>
+            <p class="site-copy mt-4">
+              The three research directions contribute different parts of the picture. The Attention Cycle organizes when people engage. Reflective Bootstrapping surfaces lessons and proposals from practice. Judgment Reuse explains why professional knowledge is organized around Decisions and how it can guide new cases.
+            </p>
+            <a class="site-link mt-6" href="/#how-it-works">Explore the operating model in Airic Work</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-section no-border">
+        <div class="site-wrap site-essay-grid">
+          <p class="site-essay-label">Research status</p>
+          <div>
+            <h2 class="site-heading">An initial draft. Testable hypotheses.</h2>
+            <p class="site-copy mt-5">
+              The paper’s hypotheses have not yet been tested. Reuse depends on how much professional judgment can be expressed in the operating model and how faithfully agents follow that guidance. The paper names the latter condition the <em>semantic-fidelity premise</em>.
+            </p>
+            <p class="site-copy mt-4">
+              Evaluation needs new cases and independent review. Comparisons should hold knowledge content, model, tools, and resources comparable to test the contribution of decision-centered organization. Fewer human requests count as a benefit only when judgment quality and necessary intervention are preserved. Stale guidance, poor routing, conflicting judgments, and superficial review remain risks to evaluate.
+            </p>
+            <a class="site-link mt-7" href="/research/reflective-bootstrapping/">Related: Reflective Bootstrapping</a>
+          </div>
+        </div>
       </section>
     </article>
   </main>
   <Footer />
 </MarketingLayout>
+
 <style>
-  .example { border-left: 2px solid var(--color-accent); padding-left: 1.5rem; }
-  .example > p:last-child { font-size: .9375rem; line-height: 1.8; color: var(--color-muted-foreground); }
-  .reuse-section { background: var(--color-secondary); }
-  .reuse-cycle { display: grid; grid-template-columns: repeat(5, 1fr); border-block: 1px solid var(--color-border-strong); }
-  .reuse-cycle li { position: relative; padding: 1.25rem 1.5rem 1.25rem 0; }
-  .reuse-cycle p { margin-top: .75rem; font-size: 1rem; font-weight: 500; }
-  .reuse-cycle li > span:last-child { position: absolute; top: 1.25rem; right: 1rem; color: var(--color-muted-foreground); }
-  .deposit-title { font-size: 1.75rem; font-weight: 500; letter-spacing: -.025em; line-height: 1.2; }
-  .deposit-fields > div { padding-block: 1.1rem; border-top: 1px solid var(--color-border-strong); }
-  .deposit-fields dt { font-size: 1rem; font-weight: 500; }
-  .deposit-fields dd { font-size: .875rem; line-height: 1.7; margin-top: .5rem; color: var(--color-muted-foreground); }
-  .requirements { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-  .requirements > section { border-top: 1px solid var(--color-border-strong); padding-top: 1.25rem; }
-  .requirements h3 { font-size: 1.375rem; font-weight: 500; margin-top: 1rem; letter-spacing: -.025em; }
-  .requirements p { font-size: .9375rem; line-height: 1.8; margin-top: .75rem; color: var(--color-muted-foreground); }
+  .case-example {
+    border-left: 2px solid var(--color-accent);
+    padding: 0.25rem 0 0.25rem 1.5rem;
+  }
+
+  .reuse-cycle {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-block: 1.75rem;
+    border-block: 1px solid var(--color-border-strong);
+  }
+
+  .cycle-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .cycle-icon {
+    width: 18px;
+    height: 12px;
+    color: var(--color-border-strong);
+  }
+
+  .cycle-return {
+    width: 16px;
+    height: 16px;
+    color: var(--color-accent);
+  }
+
+  .reuse-cycle p {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-foreground);
+  }
+
+  .deposit-fields {
+    overflow: hidden;
+  }
+
+  .deposit-fields > div {
+    padding: 1.1rem 1.4rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .deposit-fields > div:last-child {
+    border-bottom: 0;
+  }
+
+  .deposit-fields dt {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .deposit-fields dd {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    margin-top: 0.35rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .requirements {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+
+  .requirements > section {
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: 1.4rem;
+  }
+
+  @media (max-width: 900px) {
+    .requirements {
+      grid-template-columns: 1fr;
+    }
+  }
+
   @media (max-width: 767px) {
-    .reuse-cycle, .requirements { grid-template-columns: 1fr; }
-    .reuse-cycle li { display: flex; align-items: center; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--color-border); }
-    .reuse-cycle li:last-child { border-bottom: 0; }
-    .reuse-cycle p { margin-top: 0; }
-    .reuse-cycle li > span:last-child { top: 1rem; right: 0; }
+    .reuse-cycle {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-block: 0;
+    }
+
+    .reuse-cycle li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .reuse-cycle li:last-child {
+      border-bottom: 0;
+    }
+
+    .cycle-icon {
+      display: none;
+    }
+
+    .reuse-cycle p {
+      margin-top: 0;
+    }
   }
 </style>

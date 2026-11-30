@@ -4,48 +4,207 @@ import Nav from '@/components/landing/Nav.astro';
 import Footer from '@/components/landing/Footer.astro';
 import { research } from '@/data/research';
 ---
-<MarketingLayout title="Research — Airic" description="Three lines of inquiry behind Airic: learning from practice, protecting human attention, and organizing professional judgment into reusable operating models." ogImagePath="/og-work.png">
+<MarketingLayout
+  title="Research — Airic"
+  description="Three lines of inquiry behind Airic: learning from practice, protecting human attention, and organizing professional judgment into reusable operating models."
+  ogImagePath="/og-work.png"
+>
   <Nav />
   <main id="main-content" class="site-page">
     <header class="site-section research-intro">
       <div class="site-wrap">
-        <p class="site-kicker">Airic Research</p>
-        <h1 class="site-title mt-7 max-w-4xl">How should people<br />and agents work?</h1>
-        <div class="site-split mt-10"><p class="site-lead">How can practice improve a method? How can people protect their attention? And how can professional judgment become reusable knowledge?</p><p class="site-copy">These three lines of inquiry form the shared foundation behind Airic. Reflective Bootstrapping and The Attention Cycle inform both Airic Work and Airic Skills—from background operational delegation to foreground exploratory collaboration—while Judgment Reuse focuses on how recurring operational judgment becomes a reusable operating model.</p></div>
+        <p class="site-meta">Airic Research</p>
+        <h1 class="site-title mt-5 max-w-4xl">How should people and agents work?</h1>
+        <div class="site-split mt-10">
+          <p class="site-lead">
+            How can practice improve a method? How can people protect their attention? And how can professional judgment become reusable knowledge?
+          </p>
+          <p class="site-copy">
+            These three lines of inquiry form the shared foundation behind Airic. Reflective Bootstrapping and The Attention Cycle inform both Airic Work and Airic Skills—from background operational delegation to foreground exploratory collaboration—while Judgment Reuse focuses on how recurring operational judgment becomes a reusable operating model.
+          </p>
+        </div>
       </div>
     </header>
+
     <section class="site-section" aria-label="Research directions">
       <div class="site-wrap">
-        {research.map(item => <article id={item.id} class="research-entry">
-          <div class="research-meta"><span class="site-index">{item.number} / RESEARCH DIRECTION</span><span class="research-status">{item.status}</span></div>
-          <div class="site-split mt-7">
-            <div><h2 class="site-heading"><a href={item.href}>{item.title}</a></h2><p class="site-lead mt-5">{item.question}</p><a class="site-button secondary mt-7" href={item.href}>Explore the research <span aria-hidden="true">↗</span></a></div>
-            <div class="research-contribution"><p class="site-index">WHAT IT CONTRIBUTES TO AIRIC</p><p class="mt-4">{item.contribution}</p><div class="research-sequence mt-7">{item.sequence.map((step, i) => <>{i > 0 && <b aria-hidden="true">→</b>}<span>{step}</span></>)}</div><p class="site-caption mt-6">{item.qualification}</p></div>
-          </div>
-        </article>)}
+        {research.map((item) => (
+          <article id={item.id} class="research-entry">
+            <div class="research-meta">
+              <span class="research-status">{item.status}</span>
+            </div>
+            <div class="site-split mt-5">
+              <div>
+                <h2 class="site-heading"><a class="entry-link" href={item.href}>{item.title}</a></h2>
+                <p class="site-lead mt-4">{item.question}</p>
+                <a class="site-button secondary mt-7" href={item.href}>Read overview</a>
+              </div>
+              <div class="research-contribution">
+                <p class="contrib-label">Contribution to Airic</p>
+                <p class="contrib-body mt-3">{item.contribution}</p>
+                <ol class="research-sequence mt-6" aria-label="Mechanism flow">
+                  {item.sequence.map((step, i) => (
+                    <li>
+                      {i > 0 && (
+                        <svg class="seq-arrow" viewBox="0 0 16 10" fill="none" aria-hidden="true">
+                          <path d="M1 5H14M14 5L10.5 1.5M14 5L10.5 8.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                      )}
+                      <span>{step}</span>
+                    </li>
+                  ))}
+                </ol>
+                <p class="site-caption mt-5">{item.qualification}</p>
+              </div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
-    <section class="site-section research-resources" id="rb-skill">
-      <div class="site-wrap site-split"><div><p class="site-kicker">Explore in practice</p><h2 class="site-heading mt-5">From a research idea<br />to two ways of working.</h2><p class="site-copy mt-6">The research frames questions and proposes mechanisms. Airic puts these ideas to work across two complementary pillars—Airic Work for delegated operational judgment and Airic Skills for turning written knowledge into living skills inside your existing agent—while empirical validation remains ongoing.</p><div class="site-actions mt-6"><a class="site-link" href="/">See Airic Work <span aria-hidden="true">↗</span></a><a class="site-link" href="/skills/">See Airic Skills <span aria-hidden="true">↗</span></a></div></div><div class="resource-list"><div><h3>OME &amp; Worker skills</h3><p>Part of Airic Work: build decision-centered operating models with domain experts, then apply fixed versions to delegated work.</p><a class="site-link mt-4" href="/#skills">Explore skills in Airic Work <span aria-hidden="true">↗</span></a></div><div><h3>Airic Skills (airic-skill-builder)</h3><p>A meta-skill grounded in Reflective Bootstrapping—compiling static written knowledge into living Agent Skills and evolving them through real practice.</p><a class="site-link mt-4" href="/skills/">Explore Airic Skills <span aria-hidden="true">↗</span></a></div><div><h3>Reflective Bootstrapping skill</h3><p>A standalone skill from the paper for turning task experience into evidence-grounded improvement proposals.</p><a class="site-link mt-4" href="/research/rb-skill.md" download="SKILL.md">Download the RB skill <span aria-hidden="true">↓</span></a></div></div></div>
+
+    <section class="site-section" id="rb-skill">
+      <div class="site-wrap site-split">
+        <div>
+          <h2 class="site-heading">From a research idea to two ways of working.</h2>
+          <p class="site-copy mt-6">
+            The research frames questions and proposes mechanisms. Airic puts these ideas to work across two complementary pillars—Airic Work for delegated operational judgment and Airic Skills for turning written knowledge into living skills inside your existing agent—while empirical validation remains ongoing.
+          </p>
+          <div class="site-actions mt-6">
+            <a class="site-link" href="/">See Airic Work</a>
+            <a class="site-link" href="/skills/">See Airic Skills</a>
+          </div>
+        </div>
+        <div class="resource-list">
+          <div>
+            <h3>OME and Worker skills</h3>
+            <p>Part of Airic Work: build decision-centered operating models with domain experts, then apply fixed versions to delegated work.</p>
+            <a class="site-link mt-4" href="/#skills">Explore skills in Airic Work</a>
+          </div>
+          <div>
+            <h3>Airic Skills (airic-skill-builder)</h3>
+            <p>A meta-skill grounded in Reflective Bootstrapping—compiling static written knowledge into living Agent Skills and evolving them through real practice.</p>
+            <a class="site-link mt-4" href="/skills/">Explore Airic Skills</a>
+          </div>
+          <div>
+            <h3>Reflective Bootstrapping skill</h3>
+            <p>A standalone skill from the paper for turning task experience into evidence-grounded improvement proposals.</p>
+            <a class="site-link mt-4" href="/research/rb-skill.md" download="SKILL.md">Download the RB skill</a>
+          </div>
+        </div>
+      </div>
     </section>
-    <aside class="site-wrap py-6 site-caption" aria-label="Previous research links"><span id="core-model"></span><span id="reflection"></span><span id="human-review"></span>The Reflective Bootstrapping article now has its own page. <a href="/research/reflective-bootstrapping/" class="underline underline-offset-4">Read the full overview →</a></aside>
+
+    <aside class="site-wrap py-7 site-caption" aria-label="Previous research links">
+      <span id="core-model"></span><span id="reflection"></span><span id="human-review"></span>
+      The Reflective Bootstrapping article now has its own page. <a href="/research/reflective-bootstrapping/" class="site-link">Read the full overview</a>
+    </aside>
   </main>
   <Footer />
 </MarketingLayout>
+
 <style>
-  .research-intro { padding-block: 5rem; }
-  .research-entry { padding-block: 3rem 4rem; border-top: 1px solid var(--color-border-strong); scroll-margin-top: 6rem; }
-  .research-entry:last-child { padding-bottom: 0; }
-  .research-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
-  .research-status { border: 1px solid var(--color-border); border-radius: 2rem; padding: .3rem .7rem; font-size: .6875rem; color: var(--color-muted-foreground); }
-  .research-contribution { border-left: 2px solid var(--color-accent); padding-left: 2rem; }
-  .research-contribution > p:nth-child(2) { font-size: 1.2rem; line-height: 1.7; }
-  .research-sequence { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; font-family: var(--font-mono); font-size: .625rem; }
-  .research-sequence b { color: var(--color-muted-foreground); font-weight: 400; }
-  .research-resources { background: var(--color-secondary); }
-  .resource-list { display: grid; gap: 2rem; }
-  .resource-list > div { border-top: 1px solid var(--color-border-strong); padding-top: 1.5rem; }
-  .resource-list h3 { font-size: 1.25rem; font-weight: 500; }
-  .resource-list p { margin-top: .7rem; color: var(--color-muted-foreground); font-size: .875rem; line-height: 1.7; }
-  @media (max-width: 767px) { .research-intro { padding-block: 3.5rem; } .research-contribution { padding-left: 1.25rem; } }
+  .research-intro {
+    padding-block: clamp(3.5rem, 6.5vw, 5.5rem);
+  }
+
+  .research-entry {
+    padding-block: 3rem 3.5rem;
+    border-top: 1px solid var(--color-border-strong);
+    scroll-margin-top: 5.5rem;
+  }
+
+  .research-entry:first-child {
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .research-entry:last-child {
+    padding-bottom: 0;
+  }
+
+  .entry-link {
+    transition: color 0.15s ease;
+  }
+
+  .entry-link:hover {
+    color: var(--color-accent);
+  }
+
+  .research-status {
+    display: inline-block;
+    border: 1px solid var(--color-border);
+    background: var(--color-card);
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    font-size: 0.78rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .research-contribution {
+    border-left: 2px solid var(--color-accent);
+    padding-left: 1.75rem;
+  }
+
+  .contrib-label {
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .contrib-body {
+    font-size: 1.0625rem;
+    line-height: 1.7;
+    color: var(--color-foreground);
+  }
+
+  .research-sequence {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.55rem;
+    font-size: 0.84rem;
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+
+  .research-sequence li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+  }
+
+  .seq-arrow {
+    width: 14px;
+    height: 10px;
+    color: var(--color-muted-foreground);
+  }
+
+  .resource-list {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .resource-list > div {
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: 1.35rem;
+  }
+
+  .resource-list h3 {
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 500;
+  }
+
+  .resource-list p {
+    margin-top: 0.6rem;
+    color: var(--color-muted-foreground);
+    font-size: 0.925rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 767px) {
+    .research-contribution {
+      padding-left: 1.15rem;
+    }
+  }
 </style>

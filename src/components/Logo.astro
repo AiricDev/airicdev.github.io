@@ -16,7 +16,7 @@ const {
 } = Astro.props;
 
 const iconSrc = size === 'sm' ? '/airic-icon-32.png' : '/airic-icon-64.png';
-const iconSize = size === 'sm' ? 20 : 28;
+const iconSize = size === 'sm' ? 20 : 26;
 ---
 
 <a href={href} class:list={['group flex items-center gap-2.5', className]}>
@@ -31,12 +31,12 @@ const iconSize = size === 'sm' ? 20 : 28;
   {
     showWordmark && (
       <>
-        <span class="font-mono text-sm font-semibold tracking-tight text-foreground group-hover:opacity-90">
+        <span class="text-[0.9375rem] font-semibold tracking-[-0.02em] text-foreground transition-opacity group-hover:opacity-80">
           airic
         </span>
         {showBadge && (
-          <span class="hidden font-mono text-[11px] text-muted-foreground sm:inline">
-            v0.1 · open source
+          <span class="hidden text-xs text-muted-foreground sm:inline">
+            v0.1, open source
           </span>
         )}
       </>

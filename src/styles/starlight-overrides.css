@@ -5,78 +5,77 @@
 
 :root,
 :root[data-theme='dark'] {
-  --sl-font: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
-  --sl-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --sl-font: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --sl-font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --paper: oklch(0.16 0.008 60);
-  --ink: oklch(0.96 0.008 80);
+  --paper: #121614;
+  --ink: #f3f6f4;
 
   --sl-color-white: var(--ink);
-  --sl-color-gray-1: oklch(0.92 0.008 80);
-  --sl-color-gray-2: oklch(0.78 0.012 70);
-  --sl-color-gray-3: oklch(0.65 0.012 70);
-  --sl-color-gray-4: oklch(0.52 0.012 60);
-  --sl-color-gray-5: oklch(0.35 0.012 60);
-  --sl-color-gray-6: oklch(0.22 0.01 60);
-  --sl-color-black: oklch(0.12 0.008 60);
+  --sl-color-gray-1: #e4ebe7;
+  --sl-color-gray-2: #becac3;
+  --sl-color-gray-3: #92a299;
+  --sl-color-gray-4: #6a7a71;
+  --sl-color-gray-5: #37433c;
+  --sl-color-gray-6: #1e2622;
+  --sl-color-black: #121614;
 
-  --sl-color-accent: oklch(0.78 0.16 65);
-  --sl-color-accent-low: oklch(0.28 0.08 60);
-  --sl-color-accent-high: oklch(0.88 0.14 65);
+  --sl-color-accent: #4aa387;
+  --sl-color-accent-low: #132c24;
+  --sl-color-accent-high: #9ed8c4;
 
-  --sl-color-text: oklch(0.78 0.012 70);
+  --sl-color-text: #d6dfd9;
   --sl-color-text-accent: var(--sl-color-accent-high);
   --sl-color-text-invert: var(--sl-color-accent-low);
 
   --sl-color-bg: var(--sl-color-black);
-  --sl-color-bg-nav: oklch(0.18 0.008 60);
-  --sl-color-bg-sidebar: oklch(0.18 0.008 60);
-  --sl-color-bg-inline-code: oklch(0.26 0.012 60);
+  --sl-color-bg-nav: #161c19;
+  --sl-color-bg-sidebar: #161c19;
+  --sl-color-bg-inline-code: #202924;
   --sl-color-bg-accent: var(--sl-color-accent-high);
 
-  --sl-color-hairline-light: oklch(0.32 0.012 60);
-  --sl-color-hairline-shade: oklch(0.22 0.01 60);
+  --sl-color-hairline-light: #2a342f;
+  --sl-color-hairline-shade: #1e2622;
 }
 
 :root[data-theme='light'],
 [data-theme='light'] ::backdrop {
-  --paper: oklch(0.985 0.006 85);
-  --ink: oklch(0.205 0.012 60);
-  --ink-muted: oklch(0.38 0.014 65);
+  --paper: #f8f9f7;
+  --ink: #121614;
+  --ink-muted: #525d57;
 
   --sl-color-white: var(--ink);
-  --sl-color-gray-1: oklch(0.22 0.012 60);
-  --sl-color-gray-2: oklch(0.34 0.014 65);
-  --sl-color-gray-3: oklch(0.44 0.014 65);
-  --sl-color-gray-4: oklch(0.54 0.014 65);
-  --sl-color-gray-5: oklch(0.82 0.012 75);
-  --sl-color-gray-6: oklch(0.94 0.01 80);
+  --sl-color-gray-1: #1d2420;
+  --sl-color-gray-2: #3a453f;
+  --sl-color-gray-3: #525d57;
+  --sl-color-gray-4: #6e7a73;
+  --sl-color-gray-5: #c8d1cb;
+  --sl-color-gray-6: #eef1ee;
   --sl-color-gray-7: var(--paper);
-  --sl-color-black: oklch(1 0 0);
+  --sl-color-black: #ffffff;
 
-  --sl-color-accent: oklch(0.55 0.17 60);
-  --sl-color-accent-low: oklch(0.94 0.06 60);
-  --sl-color-accent-high: oklch(0.32 0.12 60);
+  --sl-color-accent: #185443;
+  --sl-color-accent-low: #e7f0ec;
+  --sl-color-accent-high: #103429;
 
-  --sl-color-text: oklch(0.28 0.012 60);
+  --sl-color-text: #27302b;
   --sl-color-text-accent: var(--sl-color-accent);
   --sl-color-text-invert: var(--paper);
 
   --sl-color-bg: var(--paper);
   --sl-color-bg-nav: var(--paper);
   --sl-color-bg-sidebar: var(--paper);
-  --sl-color-bg-inline-code: oklch(0.955 0.01 80);
+  --sl-color-bg-inline-code: #eef1ee;
   --sl-color-bg-accent: var(--sl-color-accent);
 
-  --sl-color-hairline-light: oklch(0.88 0.012 75);
-  --sl-color-hairline-shade: oklch(0.88 0.012 75);
+  --sl-color-hairline-light: #dce1dd;
+  --sl-color-hairline-shade: #dce1dd;
 }
 
 .sl-markdown-content code {
   font-family: var(--sl-font-mono);
 }
 
-/* Sidebar: ensure group labels and links stay readable */
 .sidebar-content a:hover,
 .sidebar-content a:focus {
   color: var(--sl-color-white);

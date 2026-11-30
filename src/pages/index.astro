@@ -13,96 +13,349 @@ const decisions = [
   ['Precedents', 'Which reviewed cases apply, and where do their reasons stop applying?'],
 ];
 
+const learningSteps = [
+  'Practice',
+  'Recorded experience',
+  'Reflection and validation',
+  'Human review',
+  'Revised operating model',
+];
+
 const omeUrl = `${siteMeta.workGithubUrl}/tree/main/.agents/skills/operating-model-design`;
 const omeSkillMd = `${siteMeta.workGithubUrl}/blob/main/.agents/skills/operating-model-design/SKILL.md`;
 const workerUrl = `${siteMeta.workGithubUrl}/tree/main/backend/skills/airic-work-worker`;
 const workerSkillMd = `${siteMeta.workGithubUrl}/blob/main/backend/skills/airic-work-worker/SKILL.md`;
+const omePrompt =
+  'Use the operating-model-design skill to review our current method. Identify the Decisions from how experts judge the results, propose the smallest useful OM revision, and state what still needs validation.';
 ---
+
 <MarketingLayout>
   <Nav />
   <main id="main-content" class="site-page">
     <section class="work-hero">
       <div class="site-wrap hero-grid">
-        <div>
-          <p class="site-kicker">Airic Work · Phase one</p>
-          <h1 class="site-title mt-7">Put agents to work.<br /><span class="hero-muted">Bring judgment<br class="hidden lg:block" /> into focus.</span></h1>
-          <p class="site-lead mt-7 max-w-xl">Background agents guided by a decision-centered operating model. People at the boundaries that need them. Domain systems that enforce the invariants.</p>
-          <div class="site-actions mt-9">
-            <a href="#how-it-works" class="site-button">Explore Airic Work <span aria-hidden="true">↓</span></a>
-            <a href="#skills" class="site-link">Use the skills <span aria-hidden="true">↓</span></a>
-            <a href={siteMeta.workGithubUrl} class="site-link">View on GitHub <span aria-hidden="true">↗</span></a>
+        <div class="hero-copy">
+          <p class="site-meta">Airic Work, phase one</p>
+          <h1 class="site-title mt-5">Put agents to work.<br />Bring judgment into focus.</h1>
+          <p class="site-lead mt-6">
+            Background agents guided by a decision-centered operating model. People at the boundaries that need them. Domain systems that enforce the invariants.
+          </p>
+          <div class="site-actions mt-8">
+            <a href="#how-it-works" class="site-button">Explore Airic Work</a>
+            <a href="#skills" class="site-link">Use the skills</a>
+            <a href={siteMeta.workGithubUrl} class="site-link">View on GitHub</a>
           </div>
         </div>
-        <figure class="system-map" aria-labelledby="system-caption">
-          <div class="map-header"><span class="site-index">THE WORKING MODEL</span><span class="map-mark" aria-hidden="true">↗</span></div>
-          <div class="map-human"><span class="map-label">People</span><p>Boundary decisions &amp; method evolution</p></div>
-          <div class="map-connector"><span>Decision context</span><span aria-hidden="true">↑ &nbsp; ↓</span><span>Your response</span></div>
-          <div class="map-work"><div class="flex items-center justify-between gap-3"><span>Airic Work</span><span class="site-index" style="color: inherit">BACKGROUND EXECUTION</span></div><p>Reason · investigate · act</p><div class="map-om"><span aria-hidden="true">↳</span> Fixed-version decision-centered OM</div></div>
-          <div class="map-connector"><span>Business context</span><span aria-hidden="true">↑ &nbsp; ↓</span><span>Authorized tool calls</span></div>
-          <div class="map-domain"><span class="map-label">Domain App</span><p>Business invariants · permissions · records</p></div>
-          <figcaption id="system-caption">A division of responsibility for operational and adjudicative work.</figcaption>
+
+        <figure class="system-sheet site-sheet" aria-labelledby="system-caption">
+          <div class="sheet-top">
+            <span class="sheet-title">The working model</span>
+            <span class="sheet-hint">Select a layer to inspect</span>
+          </div>
+
+          <div class="diagram-stack" role="group" aria-label="Three-layer working model">
+            <button
+              type="button"
+              class="layer-node"
+              data-layer="people"
+              aria-pressed="false"
+            >
+              <div class="layer-head">
+                <span class="layer-name">People</span>
+                <span class="layer-role">Authority and review</span>
+              </div>
+              <p class="layer-summary">Boundary decisions and method evolution</p>
+            </button>
+
+            <div class="layer-conduit" aria-hidden="true">
+              <span class="conduit-label">Decision context</span>
+              <svg class="conduit-svg" viewBox="0 0 36 28" fill="none">
+                <path d="M12 24V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M24 4V24M24 24L19.5 19.5M24 24L28.5 19.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="conduit-label">Your response</span>
+            </div>
+
+            <button
+              type="button"
+              class="layer-node layer-core is-selected"
+              data-layer="work"
+              aria-pressed="true"
+            >
+              <div class="layer-head">
+                <span class="layer-name">Airic Work</span>
+                <span class="layer-role">Background execution</span>
+              </div>
+              <p class="layer-summary">Reason, investigate, and act within a fixed operating model</p>
+              <div class="layer-om">
+                <svg class="om-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M3.5 3.5V9.5C3.5 10.3284 4.17157 11 5 11H12.5M12.5 11L9.5 8M12.5 11L9.5 14" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <span>Fixed-version decision-centered OM</span>
+              </div>
+            </button>
+
+            <div class="layer-conduit" aria-hidden="true">
+              <span class="conduit-label">Business context</span>
+              <svg class="conduit-svg" viewBox="0 0 36 28" fill="none">
+                <path d="M12 24V4M12 4L7.5 8.5M12 4L16.5 8.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M24 4V24M24 24L19.5 19.5M24 24L28.5 19.5" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="conduit-label">Authorized tool calls</span>
+            </div>
+
+            <button
+              type="button"
+              class="layer-node"
+              data-layer="domain"
+              aria-pressed="false"
+            >
+              <div class="layer-head">
+                <span class="layer-name">Domain App</span>
+                <span class="layer-role">System of record</span>
+              </div>
+              <p class="layer-summary">Business invariants, permissions, and authoritative records</p>
+            </button>
+          </div>
+
+          <p id="layer-detail" class="layer-detail" aria-live="polite">
+            Airic Work executes against a pinned Operating Model, records full trajectories, and escalates only when a case crosses judgment or authority limits.
+          </p>
+          <figcaption id="system-caption" class="sheet-caption">
+            A division of responsibility for operational and adjudicative work.
+          </figcaption>
         </figure>
       </div>
-      <div class="site-wrap hero-foot"><span>Method guides action.</span><span>Judgment stays accountable.</span><span>Business invariants stay enforced.</span></div>
+
+      <div class="site-wrap hero-foot">
+        <span>Method guides action.</span>
+        <span>Judgment stays accountable.</span>
+        <span>Business invariants stay enforced.</span>
+      </div>
     </section>
 
     <section id="how-it-works" class="site-section">
       <div class="site-wrap site-split">
         <div>
-          <p class="site-kicker">01 · The operating model</p>
-          <h2 class="site-heading mt-5">Build the method<br />around decisions.</h2>
-          <p class="site-copy mt-6">Decisions are where professional work concentrates the most knowledge. Facts, standards, organizational priorities, and expert experience come together to determine what can be concluded or done next. A decision-centered Operating Model makes that knowledge reusable across many cases.</p>
-          <p class="site-copy mt-4">Even when surface cases vary endlessly—compliance reviews, customer exceptions, risk triage, or claims—whenever the underlying decision space is bounded and recurring, Decision Models let agents handle variation without brittle step-by-step workflows.</p>
-          <p class="om-note mt-8">One judgment can guide many cases,<br />when its reasons and scope travel with it.</p>
+          <h2 class="site-heading">Build the method around decisions.</h2>
+          <p class="site-copy mt-6">
+            Decisions are where professional work concentrates the most knowledge. Facts, standards, organizational priorities, and expert experience come together to determine what can be concluded or done next. A decision-centered Operating Model makes that knowledge reusable across many cases.
+          </p>
+          <p class="site-copy mt-4">
+            Even when surface cases vary endlessly—compliance reviews, customer exceptions, risk triage, or claims—whenever the underlying decision space is bounded and recurring, Decision Models let agents handle variation without brittle step-by-step workflows.
+          </p>
+          <p class="site-pullquote mt-8">
+            One judgment can guide many cases, when its reasons and scope travel with it.
+          </p>
         </div>
-        <div class="decision-model">
-          <div class="model-heading"><p class="site-index">INSIDE A DECISION MODEL</p><span aria-hidden="true">↘</span></div>
-          {decisions.map(([title, body], i) => <div class="model-row"><span class="site-index">0{i + 1}</span><div><h3>{title}</h3><p>{body}</p></div></div>)}
-          <p class="site-caption model-footer">Versioned guidance. Relevant knowledge loaded for the work at hand.</p>
+
+        <div class="decision-model site-sheet">
+          <div class="model-heading">
+            <h3 class="sheet-title">Inside a Decision Model</h3>
+            <span class="sheet-hint">Five components</span>
+          </div>
+          <dl class="model-list">
+            {decisions.map(([title, body]) => (
+              <div class="model-row">
+                <dt>{title}</dt>
+                <dd>{body}</dd>
+              </div>
+            ))}
+          </dl>
+          <p class="model-footer">
+            Versioned guidance. Relevant knowledge loaded for the work at hand.
+          </p>
         </div>
       </div>
     </section>
 
-    <section class="site-section responsibility-section">
+    <section class="site-section">
       <div class="site-wrap">
-        <div class="max-w-3xl"><p class="site-kicker">02 · Agent + Domain App</p><h2 class="site-heading mt-5">Bounded flexibility.<br />Enforced invariants.</h2><p class="site-lead mt-6">An agent interprets uncertain situations within a method. A Domain App enforces the business invariants that must hold on every operation. Airic Work brings the two together.</p></div>
-        <div class="responsibilities mt-12">
-          <article><p class="site-index">AIRIC WORK</p><h3>Move the work forward.</h3><p>Run a fixed version of the operating model independently in the background. Gather facts through authorized tools, preserve execution trajectories, and escalate only when a case crosses defined judgment or authority boundaries.</p><div class="responsibility-tags">Background execution · Decision Requests · Trajectories</div></article>
-          <div class="integration-bridge"><span aria-hidden="true">⇄</span><p>Task API<br />Business MCP</p></div>
-          <article><p class="site-index">DOMAIN APP</p><h3>Guard the business truth.</h3><p>Own business invariants, access rights, versions, and transactions—not rigid step-by-step flows. Interfaces exposed to agents never bypass hard rules; agents gain flexibility strictly inside those boundaries.</p><div class="responsibility-tags">Invariants · Permissions · Authoritative records</div></article>
+        <div class="max-w-2xl">
+          <h2 class="site-heading">Bounded flexibility. Enforced invariants.</h2>
+          <p class="site-lead mt-5">
+            An agent interprets uncertain situations within a method. A Domain App enforces the business invariants that must hold on every operation. Airic Work brings the two together.
+          </p>
         </div>
-        <p class="site-caption mt-7 max-w-3xl">CertLab is one integration context: it owns certification records and formal confirmation while Airic Work supplies agent execution and decision support. Other domains connect their own applications and specialized tools—such as real-time risk or statistical systems that consume execution trajectories and return live signals as decision context. As high-frequency decision boundaries converge, the same operating model can also inform fast, specialized decision models alongside general reasoning agents.</p>
+
+        <div class="responsibilities mt-12">
+          <article class="resp-col">
+            <p class="resp-owner">Airic Work</p>
+            <h3 class="site-subheading mt-2">Move the work forward.</h3>
+            <p class="site-copy mt-4">
+              Run a fixed version of the operating model independently in the background. Gather facts through authorized tools, preserve execution trajectories, and escalate only when a case crosses defined judgment or authority boundaries.
+            </p>
+            <ul class="resp-list mt-6">
+              <li>Background execution</li>
+              <li>Decision Requests</li>
+              <li>Execution trajectories</li>
+            </ul>
+          </article>
+
+          <div class="integration-bridge" aria-label="Connected via Task API and Business MCP">
+            <svg class="bridge-svg" viewBox="0 0 48 28" fill="none" aria-hidden="true">
+              <path d="M6 10H42M42 10L36 4M42 10L36 16" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+              <path d="M42 18H6M6 18L12 12M6 18L12 24" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <p>Task API<br />Business MCP</p>
+          </div>
+
+          <article class="resp-col">
+            <p class="resp-owner">Domain App</p>
+            <h3 class="site-subheading mt-2">Guard the business truth.</h3>
+            <p class="site-copy mt-4">
+              Own business invariants, access rights, versions, and transactions—not rigid step-by-step flows. Interfaces exposed to agents never bypass hard rules; agents gain flexibility strictly inside those boundaries.
+            </p>
+            <ul class="resp-list mt-6">
+              <li>Business invariants</li>
+              <li>Permissions and versions</li>
+              <li>Authoritative records</li>
+            </ul>
+          </article>
+        </div>
+
+        <p class="site-caption mt-10">
+          CertLab is one integration context: it owns certification records and formal confirmation while Airic Work supplies agent execution and decision support. Other domains connect their own applications and specialized tools—such as real-time risk or statistical systems that consume execution trajectories and return live signals as decision context. As high-frequency decision boundaries converge, the same operating model can also inform fast, specialized decision models alongside general reasoning agents.
+        </p>
       </div>
     </section>
 
     <section id="decisions" class="site-section">
       <div class="site-wrap site-split">
         <div>
-          <p class="site-kicker">03 · Human collaboration</p>
-          <h2 class="site-heading mt-5">A question worth<br />your attention.</h2>
-          <p class="site-copy mt-6">The agent advances the work it can. When a part depends on your judgment, it raises a Decision Request with the facts, sources, uncertainty, and options needed to answer.</p>
+          <h2 class="site-heading">A question worth your attention.</h2>
+          <p class="site-copy mt-6">
+            The agent advances the work it can. When a part depends on your judgment, it raises a Decision Request with the facts, sources, uncertainty, and options needed to answer.
+          </p>
           <ol class="work-steps mt-8">
-            <li><span class="site-index">01</span><div><h3>Delegate from the business system.</h3><p>The task keeps its business context and runs against a fixed version of the operating model.</p></div></li>
-            <li><span class="site-index">02</span><div><h3>Answer a concrete question.</h3><p>Examine the context, give a judgment, add information, or ask for further investigation.</p></div></li>
-            <li><span class="site-index">03</span><div><h3>Continue with the context intact.</h3><p>Your response returns to the relevant work. Other questions can remain open while independent work proceeds.</p></div></li>
+            <li>
+              <span class="seq-num">1</span>
+              <div>
+                <h3>Delegate from the business system.</h3>
+                <p>The task keeps its business context and runs against a fixed version of the operating model.</p>
+              </div>
+            </li>
+            <li>
+              <span class="seq-num">2</span>
+              <div>
+                <h3>Answer a concrete question.</h3>
+                <p>Examine the context, give a judgment, add information, or ask for further investigation.</p>
+              </div>
+            </li>
+            <li>
+              <span class="seq-num">3</span>
+              <div>
+                <h3>Continue with the context intact.</h3>
+                <p>Your response returns to the relevant work. Other questions can remain open while independent work proceeds.</p>
+              </div>
+            </li>
           </ol>
         </div>
-        <figure class="brief-example">
-          <div class="brief-top"><span class="site-index">ILLUSTRATIVE DECISION BRIEF</span><span class="brief-status">Needs your judgment</span></div>
-          <p class="site-caption mt-7">Certification assessment / Evidence review</p>
-          <h3 class="brief-question mt-3">Does the supplied evidence cover this equipment configuration?</h3>
-          <div class="brief-context mt-7"><div><span>Known</span><p>A test report covers the earlier configuration.</p></div><div><span>Uncertain</span><p>The current configuration includes a changed component.</p></div><div><span>Why ask</span><p>Technical equivalence needs an engineering judgment.</p></div></div>
-          <div class="brief-options mt-7"><p>Accept within a stated scope <span aria-hidden="true">↗</span></p><p>Request additional verification <span aria-hidden="true">↗</span></p><p>Investigate the change further <span aria-hidden="true">↗</span></p></div>
-          <figcaption class="site-caption mt-6">An example of the question and context. A response informs the next step; formal assessment confirmation stays in the business system.</figcaption>
+
+        <figure class="brief-docket" aria-labelledby="brief-caption">
+          <div class="brief-top">
+            <span class="brief-label">Illustrative decision brief</span>
+            <span id="brief-status" class="brief-status">Needs your judgment</span>
+          </div>
+
+          <p class="brief-context-path mt-6">Certification assessment / Evidence review</p>
+          <h3 class="brief-question mt-2">
+            Does the supplied evidence cover this equipment configuration?
+          </h3>
+
+          <dl class="brief-facts mt-6">
+            <div>
+              <dt>Known</dt>
+              <dd>A test report covers the earlier configuration.</dd>
+            </div>
+            <div>
+              <dt>Uncertain</dt>
+              <dd>The current configuration includes a changed component.</dd>
+            </div>
+            <div>
+              <dt>Why ask</dt>
+              <dd>Technical equivalence needs an engineering judgment.</dd>
+            </div>
+          </dl>
+
+          <div class="brief-options mt-6" role="group" aria-label="Illustrative response options">
+            <button
+              type="button"
+              class="brief-option"
+              data-outcome="Worker resumes with your stated scope attached to the decision episode. Formal assessment confirmation remains in the Domain App."
+            >
+              <span>Accept within a stated scope</span>
+              <span class="option-cue">Choose</span>
+            </button>
+            <button
+              type="button"
+              class="brief-option"
+              data-outcome="Worker logs a verification request through authorized tools and keeps independent checks moving while waiting for evidence."
+            >
+              <span>Request additional verification</span>
+              <span class="option-cue">Choose</span>
+            </button>
+            <button
+              type="button"
+              class="brief-option"
+              data-outcome="Worker investigates the changed component records and prepares an updated brief once material facts are gathered."
+            >
+              <span>Investigate the change further</span>
+              <span class="option-cue">Choose</span>
+            </button>
+          </div>
+
+          <div id="brief-feedback" class="brief-feedback" hidden aria-live="polite">
+            <p id="brief-feedback-text"></p>
+            <button type="button" id="brief-reset" class="brief-reset">Try another option</button>
+          </div>
+
+          <figcaption id="brief-caption" class="brief-caption mt-6">
+            An example of the question and context. A response informs the next step; formal assessment confirmation stays in the business system.
+          </figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="site-section learning-section">
+    <section class="site-section">
       <div class="site-wrap">
-        <div class="site-split"><div><p class="site-kicker">04 · Learning from practice</p><h2 class="site-heading mt-5">Let experience<br />improve the method.</h2></div><div><p class="site-lead">Traditional systems record only the outcome of a human decision. Airic Work preserves trajectories and decision episodes—keeping reasons and applicability bounds intact.</p><p class="site-copy mt-5">Build and runtime stay cleanly separated. Running workers apply a fixed OM version without rewriting it; maintainers and experts inspect recorded experience, validate candidate changes, and promote adopted revisions through Git review.</p></div></div>
-        <ol class="learning-loop mt-12">{['Practice', 'Recorded experience', 'Reflection & validation', 'Human review', 'Revised operating model'].map((step, i) => <li><span class="site-index">0{i+1}</span><p>{step}</p><span class="loop-arrow" aria-hidden="true">{i===4 ? '↺' : '→'}</span></li>)}</ol>
-        <p class="site-caption mt-6 max-w-3xl">Airic Work separates method engineering (building and evolving the OM through OME) from independent execution (running a fixed OM version and escalating exceptions). Future tasks adopt reviewed versions while active executions remain pinned to their original method.</p>
+        <div class="site-split">
+          <div>
+            <h2 class="site-heading">Let experience improve the method.</h2>
+          </div>
+          <div>
+            <p class="site-lead">
+              Traditional systems record only the outcome of a human decision. Airic Work preserves trajectories and decision episodes—keeping reasons and applicability bounds intact.
+            </p>
+            <p class="site-copy mt-5">
+              Build and runtime stay cleanly separated. Running workers apply a fixed OM version without rewriting it; maintainers and experts inspect recorded experience, validate candidate changes, and promote adopted revisions through Git review.
+            </p>
+          </div>
+        </div>
+
+        <ol class="learning-loop mt-12">
+          {learningSteps.map((step, i) => (
+            <li>
+              <div class="loop-head">
+                <span class="seq-num">{i + 1}</span>
+                {i < learningSteps.length - 1 ? (
+                  <svg class="loop-icon" viewBox="0 0 20 12" fill="none" aria-hidden="true">
+                    <path d="M1 6H18M18 6L13.5 1.5M18 6L13.5 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                ) : (
+                  <svg class="loop-icon loop-return" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                    <path d="M14.5 9A5.5 5.5 0 1 1 12.9 5.1M13 2.5V5.5H10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                )}
+              </div>
+              <p>{step}</p>
+            </li>
+          ))}
+        </ol>
+
+        <p class="site-caption mt-6">
+          Airic Work separates method engineering (building and evolving the OM through OME) from independent execution (running a fixed OM version and escalating exceptions). Future tasks adopt reviewed versions while active executions remain pinned to their original method.
+        </p>
       </div>
     </section>
 
@@ -110,197 +363,954 @@ const workerSkillMd = `${siteMeta.workGithubUrl}/blob/main/backend/skills/airic-
       <div class="site-wrap">
         <div class="site-split">
           <div>
-            <p class="site-kicker">05 · OME &amp; Worker skills</p>
-            <h2 class="site-heading mt-5">Two skills.<br />Construct and run the OM.</h2>
+            <h2 class="site-heading">Two skills. Construct and run the OM.</h2>
           </div>
           <div>
-            <p class="site-lead">Airic Work’s methodology is packaged as two complementary skills: OME for building and evolving a decision-centered Operating Model, and Worker for applying a fixed version to delegated work.</p>
-            <p class="site-copy mt-5">Both live in the Airic Work repository and can be used directly in your own workspace or adapted to another agent host.</p>
+            <p class="site-lead">
+              Airic Work’s methodology is packaged as two complementary skills: OME for building and evolving a decision-centered Operating Model, and Worker for applying a fixed version to delegated work.
+            </p>
+            <p class="site-copy mt-5">
+              Both live in the Airic Work repository and can be used directly in your own workspace or adapted to another agent host.
+            </p>
           </div>
         </div>
 
         <div class="skills-grid mt-12">
-          <article class="skill-card">
-            <div class="skill-card-head">
-              <p class="site-index">01 · ENGINEER THE METHOD</p>
-              <h3>OME Skill</h3>
+          <article class="skill-sheet site-sheet">
+            <div class="skill-sheet-head">
+              <p class="skill-phase">Build time, engineer the method</p>
+              <h3 class="site-subheading mt-2">OME Skill</h3>
               <p class="skill-subtitle">Operating Model Engineering</p>
-              <p class="site-copy mt-4">For a desktop agent working with you and domain experts to create, validate, and evolve an Operating Model in your own workspace, independent of live execution.</p>
+              <p class="site-copy mt-4">
+                For a desktop agent working with you and domain experts to create, validate, and evolve an Operating Model in your own workspace, independent of live execution.
+              </p>
             </div>
             <div class="skill-points">
-              <div><h4>Discover what needs judgment</h4><p>Start from a verifier’s perspective: what makes a result acceptable, what would challenge it, how alternatives compare, and when work is good enough.</p></div>
-              <div><h4>Make knowledge reusable</h4><p>Capture reasoning, context dependencies, criteria, and cases. Validate candidate guidance against independent cases and keep proposals distinct from adopted rules.</p></div>
-              <div><h4>Keep context purposeful</h4><p>Use the Root OM as a map so only relevant methods and cases load. Keep interviews and authoring notes in the workspace, and reasons plus scope bounds in runtime guidance.</p></div>
+              <div>
+                <h4>Discover what needs judgment</h4>
+                <p>Start from a verifier’s perspective: what makes a result acceptable, what would challenge it, how alternatives compare, and when work is good enough.</p>
+              </div>
+              <div>
+                <h4>Make knowledge reusable</h4>
+                <p>Capture reasoning, context dependencies, criteria, and cases. Validate candidate guidance against independent cases and keep proposals distinct from adopted rules.</p>
+              </div>
+              <div>
+                <h4>Keep context purposeful</h4>
+                <p>Use the Root OM as a map so only relevant methods and cases load. Keep interviews and authoring notes in the workspace, and reasons plus scope bounds in runtime guidance.</p>
+              </div>
             </div>
-            <div class="skill-card-foot">
-              <a class="site-button" href={omeUrl}>Get OME skill <span aria-hidden="true">↗</span></a>
-              <a class="site-link" href={omeSkillMd}>Read SKILL.md <span aria-hidden="true">↗</span></a>
+            <div class="skill-sheet-foot">
+              <a class="site-button" href={omeUrl}>Get OME skill</a>
+              <a class="site-link" href={omeSkillMd}>Read SKILL.md</a>
             </div>
           </article>
 
-          <article class="skill-card">
-            <div class="skill-card-head">
-              <p class="site-index">02 · APPLY THE METHOD</p>
-              <h3>Worker Skill</h3>
+          <article class="skill-sheet site-sheet">
+            <div class="skill-sheet-head">
+              <p class="skill-phase">Runtime, apply the method</p>
+              <h3 class="site-subheading mt-2">Worker Skill</h3>
               <p class="skill-subtitle">Airic Work Worker</p>
-              <p class="site-copy mt-4">For an agent progressing delegated work under a fixed OM version—connecting domain judgment, authorized business tools, and focused human collaboration.</p>
+              <p class="site-copy mt-4">
+                For an agent progressing delegated work under a fixed OM version—connecting domain judgment, authorized business tools, and focused human collaboration.
+              </p>
             </div>
             <div class="skill-points">
-              <div><h4>Act within method and authority</h4><p>Load relevant Decisions, obtain current facts through authorized tools, and verify business effects while Domain Apps retain ownership of invariants and authoritative records.</p></div>
-              <div><h4>Ask for the judgment that matters</h4><p>When facts, professional judgment, or authorization are missing, raise one concrete Decision Request with full context, continue independent work, and resume when a response arrives.</p></div>
-              <div><h4>Preserve the basis for learning</h4><p>Keep actual responses, sources, scope, uncertainty, and outcomes intact. Worker never silently rewrites its fixed OM—maintainers bring evidence back to OME.</p></div>
+              <div>
+                <h4>Act within method and authority</h4>
+                <p>Load relevant Decisions, obtain current facts through authorized tools, and verify business effects while Domain Apps retain ownership of invariants and authoritative records.</p>
+              </div>
+              <div>
+                <h4>Ask for the judgment that matters</h4>
+                <p>When facts, professional judgment, or authorization are missing, raise one concrete Decision Request with full context, continue independent work, and resume when a response arrives.</p>
+              </div>
+              <div>
+                <h4>Preserve the basis for learning</h4>
+                <p>Keep actual responses, sources, scope, uncertainty, and outcomes intact. Worker never silently rewrites its fixed OM—maintainers bring evidence back to OME.</p>
+              </div>
             </div>
-            <div class="skill-card-foot">
-              <a class="site-button" href={workerUrl}>Get Worker skill <span aria-hidden="true">↗</span></a>
-              <a class="site-link" href={workerSkillMd}>Read SKILL.md <span aria-hidden="true">↗</span></a>
+            <div class="skill-sheet-foot">
+              <a class="site-button" href={workerUrl}>Get Worker skill</a>
+              <a class="site-link" href={workerSkillMd}>Read SKILL.md</a>
             </div>
           </article>
         </div>
 
         <div class="workspace-guide mt-10">
           <div>
-            <p class="site-index">START IN YOUR OWN WORKSPACE</p>
-            <h3>Use the source folders directly.</h3>
-            <p class="site-copy mt-4">The skill sources live in the Airic Work repository. Copy the complete folders so relative references remain intact; pin a specific commit when you need a reproducible version.</p>
+            <h3 class="site-subheading">Use the source folders directly.</h3>
+            <p class="site-copy mt-4">
+              The skill sources live in the Airic Work repository. Copy the complete folders so relative references remain intact; pin a specific commit when you need a reproducible version.
+            </p>
             <div class="site-actions mt-6">
-              <a class="site-link" href={`${siteMeta.workGithubUrl}/archive/refs/heads/main.zip`}>Download repository ZIP <span aria-hidden="true">↓</span></a>
-              <a class="site-link" href="/research/judgment-reuse/">Explore Judgment Reuse <span aria-hidden="true">↗</span></a>
+              <a class="site-link" href={`${siteMeta.workGithubUrl}/archive/refs/heads/main.zip`}>Download repository ZIP</a>
+              <a class="site-link" href="/research/judgment-reuse/">Read Judgment Reuse</a>
             </div>
-            <p class="site-caption mt-5">Both skill sources are currently written in Chinese. The overview here is in English.</p>
+            <p class="site-caption mt-5">
+              Both skill sources are currently written in Chinese. The overview here is in English.
+            </p>
           </div>
+
           <div class="workspace-details">
             <div>
-              <h4>OME in a desktop agent</h4>
-              <p>Copy <code>.agents/skills/operating-model-design/</code> (including <code>references/</code> and <code>agents/</code>) into your agent’s skill directory, or point it to the folder’s <code>SKILL.md</code> with your domain, existing methods, and representative cases.</p>
-              <blockquote>Use the operating-model-design skill to review our current method. Identify the Decisions from how experts judge the results, propose the smallest useful OM revision, and state what still needs validation.</blockquote>
+              <div class="detail-head">
+                <h4>OME in a desktop agent</h4>
+                <button type="button" class="copy-inline" data-copy={omePrompt}>Copy prompt</button>
+              </div>
+              <p>
+                Copy <code class="site-inline-code">.agents/skills/operating-model-design/</code> (including <code class="site-inline-code">references/</code> and <code class="site-inline-code">agents/</code>) into your agent’s skill directory, or point it to the folder’s <code class="site-inline-code">SKILL.md</code> with your domain, existing methods, and representative cases.
+              </p>
+              <blockquote>{omePrompt}</blockquote>
             </div>
             <div>
               <h4>Worker in another host</h4>
-              <p>Load <code>backend/skills/airic-work-worker/SKILL.md</code> alongside a fixed OM and a concrete task. The skill targets Airic Work’s execution contract; another host must supply or adapt business tools, human requests and responses, history, and continuation, making any missing capability explicit.</p>
+              <p>
+                Load <code class="site-inline-code">backend/skills/airic-work-worker/SKILL.md</code> alongside a fixed OM and a concrete task. The skill targets Airic Work’s execution contract; another host must supply or adapt business tools, human requests and responses, history, and continuation, making any missing capability explicit.
+              </p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="site-section research-band">
+    <section class="site-section">
       <div class="site-wrap">
-        <div class="flex flex-wrap items-end justify-between gap-6"><div class="max-w-2xl"><p class="site-kicker">Research behind Airic</p><h2 class="site-heading mt-5">Three lines of inquiry.<br />A shared foundation.</h2></div><a class="site-link" href="/research/">Explore Research <span aria-hidden="true">↗</span></a></div>
-        <p class="site-copy mt-6 max-w-2xl">Reflective Bootstrapping informs how methods evolve. The Attention Cycle informs how people protect their focus. Judgment Reuse explains why Decisions are the core of a reusable operating model. Airic Work combines these ideas with background execution and authoritative domain applications.</p>
-        <div class="mt-10">{research.map(item => <article class="site-research-row"><span class="site-index">{item.number}</span><h3><a href={item.href}>{item.title}</a></h3><p class="site-copy !mt-0">{item.contribution}</p><a class="site-link" href={item.href}>Read <span class="sr-only">{item.title}</span><span aria-hidden="true">↗</span></a></article>)}</div>
+        <div class="flex flex-wrap items-end justify-between gap-6">
+          <div class="max-w-2xl">
+            <h2 class="site-heading">Three lines of inquiry. A shared foundation.</h2>
+          </div>
+          <a class="site-link" href="/research/">All research</a>
+        </div>
+        <p class="site-copy mt-5">
+          Reflective Bootstrapping informs how methods evolve. The Attention Cycle informs how people protect their focus. Judgment Reuse explains why Decisions are the core of a reusable operating model. Airic Work combines these ideas with background execution and authoritative domain applications.
+        </p>
+        <div class="mt-10">
+          {research.map((item) => (
+            <article class="site-research-row">
+              <h3><a href={item.href}>{item.title}</a></h3>
+              <p class="site-copy">{item.contribution}</p>
+              <a class="site-link" href={item.href}>
+                Read overview<span class="sr-only"> of {item.title}</span>
+              </a>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
 
-    <section class="site-section work-next">
+    <section class="site-section no-border">
       <div class="site-wrap site-split">
         <div>
-          <p class="site-kicker">From concept to practice</p>
-          <h2 class="site-heading mt-5">The first phase is built.<br />The work continues.</h2>
-          <p class="site-copy mt-6 max-w-xl">The core execution and decision collaboration are implemented, with a bounded live-agent integration exercised against CertLab. Broader deployment and domain validation are the next steps.</p>
-          <a class="site-button mt-8" href="mailto:hello@airic.dev">Talk about your domain <span aria-hidden="true">↗</span></a>
+          <h2 class="site-heading">The first phase is built. The work continues.</h2>
+          <p class="site-copy mt-6">
+            The core execution and decision collaboration are implemented, with a bounded live-agent integration exercised against CertLab. Broader deployment and domain validation are the next steps.
+          </p>
+          <a class="site-button mt-8" href="mailto:hello@airic.dev">Talk about your domain</a>
         </div>
+
         <aside class="agent-aside">
-          <p class="site-index">THE OTHER PILLAR AT AIRIC</p>
-          <h3>Airic Skills</h3>
-          <p>Airic Work is built for operational and adjudicative work where established judgment can be reused at scale. For creative and exploratory work—software engineering, product exploration, deep research, and writing—Airic Skills brings <code>airic-skill-builder</code> directly into the agent you already use, turning static written knowledge into living skills.</p>
-          <a class="site-link mt-6" href="/skills/">Explore Airic Skills <span aria-hidden="true">↗</span></a>
+          <p class="site-meta">The other pillar at Airic</p>
+          <h3 class="site-subheading mt-3">Airic Skills</h3>
+          <p class="site-copy mt-4">
+            Airic Work is built for operational and adjudicative work where established judgment can be reused at scale. For creative and exploratory work—software engineering, product exploration, deep research, and writing—Airic Skills brings <code class="site-inline-code">airic-skill-builder</code> directly into the agent you already use, turning static written knowledge into living skills.
+          </p>
+          <a class="site-link mt-6" href="/skills/">Explore Airic Skills</a>
         </aside>
       </div>
     </section>
   </main>
   <Footer />
 </MarketingLayout>
+
+<script>
+  const layerNotes: Record<string, string> = {
+    people:
+      'People step in at judgment and authority boundaries via Decision Briefs, and review candidate Operating Model revisions before adoption.',
+    work:
+      'Airic Work executes against a pinned Operating Model, records full trajectories, and escalates only when a case crosses judgment or authority limits.',
+    domain:
+      'The Domain App remains the system of record—owning business invariants, access rights, versions, and formal confirmation behind authorized tool calls.',
+  };
+
+  const layerButtons = document.querySelectorAll<HTMLButtonElement>('[data-layer]');
+  const layerDetail = document.querySelector<HTMLParagraphElement>('#layer-detail');
+
+  layerButtons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.layer ?? 'work';
+      layerButtons.forEach((item) => {
+        const active = item === btn;
+        item.classList.toggle('is-selected', active);
+        item.setAttribute('aria-pressed', String(active));
+      });
+      if (layerDetail && layerNotes[key]) {
+        layerDetail.textContent = layerNotes[key];
+      }
+    });
+  });
+
+  const briefOptions = document.querySelectorAll<HTMLButtonElement>('.brief-option');
+  const briefStatus = document.querySelector<HTMLSpanElement>('#brief-status');
+  const briefFeedback = document.querySelector<HTMLDivElement>('#brief-feedback');
+  const briefFeedbackText = document.querySelector<HTMLParagraphElement>('#brief-feedback-text');
+  const briefReset = document.querySelector<HTMLButtonElement>('#brief-reset');
+
+  briefOptions.forEach((opt) => {
+    opt.addEventListener('click', () => {
+      briefOptions.forEach((item) => {
+        const chosen = item === opt;
+        item.classList.toggle('is-chosen', chosen);
+        const cue = item.querySelector('.option-cue');
+        if (cue) cue.textContent = chosen ? 'Selected' : 'Choose';
+      });
+      if (briefStatus) {
+        briefStatus.textContent = 'Response recorded';
+        briefStatus.classList.add('is-recorded');
+      }
+      if (briefFeedback && briefFeedbackText) {
+        briefFeedbackText.textContent = opt.dataset.outcome ?? '';
+        briefFeedback.hidden = false;
+      }
+    });
+  });
+
+  briefReset?.addEventListener('click', () => {
+    briefOptions.forEach((item) => {
+      item.classList.remove('is-chosen');
+      const cue = item.querySelector('.option-cue');
+      if (cue) cue.textContent = 'Choose';
+    });
+    if (briefStatus) {
+      briefStatus.textContent = 'Needs your judgment';
+      briefStatus.classList.remove('is-recorded');
+    }
+    if (briefFeedback) {
+      briefFeedback.hidden = true;
+    }
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy ?? '';
+      const original = btn.textContent ?? 'Copy';
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1800);
+      } catch {
+        btn.textContent = 'Copy unavailable';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1800);
+      }
+    });
+  });
+</script>
+
 <style>
-  .work-hero { padding-top: clamp(3.5rem, 6vw, 6rem); border-bottom: 1px solid var(--color-border); }
-  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3.5rem; align-items: center; }
-  .hero-muted { color: var(--color-muted-foreground); }
-  .hero-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-block: 1.5rem; border-top: 1px solid var(--color-border); font-family: var(--font-mono); font-size: .65rem; color: var(--color-muted-foreground); }
-  .system-map { background: var(--color-secondary); padding: 1.7rem; border: 1px solid var(--color-border); border-radius: .4rem; }
-  .map-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
-  .map-mark { color: var(--color-accent); font-size: 1.7rem; line-height: 1; }
-  .map-human, .map-domain { padding: 1.1rem 1.2rem; border: 1px solid var(--color-border-strong); background: var(--color-background); }
-  .map-label { font-size: 1.125rem; font-weight: 500; }
-  .map-human p, .map-domain p { margin-top: .35rem; font-size: .75rem; color: var(--color-muted-foreground); line-height: 1.5; }
-  .map-connector { display: flex; justify-content: center; align-items: center; gap: .9rem; padding-block: .8rem; font-family: var(--font-mono); font-size: .5625rem; color: var(--color-muted-foreground); }
-  .map-connector > :nth-child(2) { font-size: 1rem; }
-  .map-work { background: var(--color-foreground); color: var(--color-background); padding: 1.3rem 1.2rem 0; border-top: 3px solid var(--color-accent); }
-  .map-work > div:first-child > span:first-child { font-size: 1.4rem; font-weight: 500; }
-  .map-work > p { font-size: .8125rem; margin-top: .5rem; opacity: .7; }
-  .map-om { border-top: 1px solid #ffffff30; margin-top: 1.1rem; padding-block: .9rem; font-size: .6875rem; display: flex; gap: .5rem; }
-  .map-om > span { color: var(--color-accent); }
-  .system-map figcaption { font-size: .6875rem; color: var(--color-muted-foreground); margin-top: 1.3rem; }
-  .om-note { border-left: 2px solid var(--color-accent); padding-left: 1.25rem; font-size: 1.2rem; line-height: 1.5; letter-spacing: -.015em; }
-  .decision-model { border: 1px solid var(--color-border-strong); background: var(--color-card); }
-  .model-heading { display: flex; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.6rem; background: var(--color-secondary); }
-  .model-row { padding: 1.3rem 1.6rem; border-top: 1px solid var(--color-border); display: grid; grid-template-columns: 1.5rem 1fr; gap: 1rem; }
-  .model-row h3 { font-size: 1rem; font-weight: 500; }
-  .model-row p { font-size: .875rem; line-height: 1.65; margin-top: .35rem; color: var(--color-muted-foreground); }
-  .model-footer { padding: 1.1rem 1.6rem; border-top: 1px solid var(--color-border); }
-  .responsibility-section, .learning-section, .research-band { background: var(--color-secondary); }
-  .responsibilities { display: grid; grid-template-columns: 1fr .35fr 1fr; }
-  .responsibilities article { padding-top: 1.5rem; border-top: 1px solid var(--color-border-strong); }
-  .responsibilities h3 { margin-top: 1rem; font-size: 1.6rem; letter-spacing: -.025em; font-weight: 500; }
-  .responsibilities article > p:not(:first-child) { margin-top: 1rem; font-size: .95rem; line-height: 1.8; color: var(--color-muted-foreground); }
-  .responsibility-tags { margin-top: 1.5rem; font-family: var(--font-mono); font-size: .625rem; line-height: 1.8; }
-  .integration-bridge { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .8rem; text-align: center; }
-  .integration-bridge > span { font-size: 2rem; color: var(--color-muted-foreground); }
-  .integration-bridge > p { font-family: var(--font-mono); font-size: .625rem; line-height: 1.8; color: var(--color-muted-foreground); }
-  .work-steps { display: grid; gap: 1.5rem; }
-  .work-steps li { display: grid; grid-template-columns: 1.5rem 1fr; gap: 1rem; }
-  .work-steps .site-index { padding-top: .3rem; }
-  .work-steps h3 { font-size: 1rem; font-weight: 500; }
-  .work-steps p { font-size: .875rem; line-height: 1.7; margin-top: .4rem; color: var(--color-muted-foreground); }
-  .brief-example { padding: 1.6rem; background: var(--color-card); border: 1px solid var(--color-border-strong); box-shadow: 0 12px 28px -22px #221d1855; }
-  .brief-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; }
-  .brief-top .site-index { font-size: .5625rem; }
-  .brief-status { background: var(--color-secondary); border: 1px solid var(--color-border); border-radius: 3rem; padding: .3rem .6rem; font-size: .625rem; }
-  .brief-question { font-size: 1.6rem; letter-spacing: -.025em; line-height: 1.25; font-weight: 500; }
-  .brief-context { display: grid; gap: 1rem; }
-  .brief-context > div { display: grid; grid-template-columns: 4.5rem 1fr; gap: .5rem; }
-  .brief-context span { font-family: var(--font-mono); font-size: .625rem; padding-top: .2rem; }
-  .brief-context p { font-size: .8125rem; line-height: 1.6; color: var(--color-muted-foreground); }
-  .brief-options { display: grid; gap: .5rem; }
-  .brief-options p { display: flex; justify-content: space-between; gap: 1rem; padding: .75rem; border: 1px solid var(--color-border); font-size: .75rem; }
-  .brief-options span { color: var(--color-muted-foreground); }
-  .learning-loop { display: grid; grid-template-columns: repeat(5, 1fr); border-block: 1px solid var(--color-border-strong); }
-  .learning-loop li { position: relative; padding: 1.3rem 1.6rem 1.3rem 0; }
-  .learning-loop p { margin-top: .8rem; max-width: 10rem; font-size: 1rem; font-weight: 500; }
-  .loop-arrow { position: absolute; top: 1.3rem; right: 1.3rem; color: var(--color-muted-foreground); }
-  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
-  .skill-card { display: flex; flex-direction: column; border: 1px solid var(--color-border-strong); background: var(--color-card); }
-  .skill-card-head { padding: 1.75rem; background: var(--color-secondary); border-bottom: 1px solid var(--color-border); }
-  .skill-card-head h3 { margin-top: .75rem; font-size: 1.75rem; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; }
-  .skill-subtitle { margin-top: .35rem; font-family: var(--font-mono); font-size: .75rem; color: var(--color-muted-foreground); }
-  .skill-points { flex: 1; padding: 1.75rem; display: grid; gap: 1.4rem; }
-  .skill-points h4 { font-size: 1rem; font-weight: 500; }
-  .skill-points p { margin-top: .4rem; font-size: .875rem; line-height: 1.7; color: var(--color-muted-foreground); }
-  .skill-card-foot { padding: 1.35rem 1.75rem; border-top: 1px solid var(--color-border); display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem; }
-  .workspace-guide { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); padding: 2rem; border: 1px solid var(--color-border); background: var(--color-secondary); }
-  .workspace-guide h3 { margin-top: .75rem; font-size: 1.5rem; font-weight: 500; letter-spacing: -.025em; }
-  .workspace-details { display: grid; gap: 1.6rem; min-width: 0; }
-  .workspace-details h4 { font-size: 1rem; font-weight: 500; }
-  .workspace-details p { margin-top: .5rem; font-size: .875rem; line-height: 1.75; color: var(--color-muted-foreground); }
-  .workspace-details code { overflow-wrap: anywhere; font-size: .8em; color: var(--color-foreground); }
-  .workspace-details blockquote { margin-top: 1rem; padding-left: 1rem; border-left: 2px solid var(--color-accent); font-size: .875rem; line-height: 1.7; color: var(--color-foreground); }
-  .work-next { border-bottom: 0; }
-  .agent-aside { border-left: 1px solid var(--color-border-strong); padding-left: 2.5rem; margin-top: 2rem; }
-  .agent-aside h3 { font-size: 1.8rem; font-weight: 500; margin-top: 1rem; }
-  .agent-aside > p:not(:first-child) { font-size: .95rem; line-height: 1.8; color: var(--color-muted-foreground); margin-top: 1rem; }
-  @media (max-width: 1023px) { .hero-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } .system-map { padding: 1.2rem; } .map-work .site-index { display: none; } }
+  .work-hero {
+    padding-top: clamp(3.5rem, 6.5vw, 5.75rem);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: clamp(2.5rem, 5vw, 4.5rem);
+    align-items: center;
+  }
+
+  .hero-foot {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: clamp(3.5rem, 6vw, 5rem);
+    padding-block: 1.35rem;
+    border-top: 1px solid var(--color-border);
+    font-size: 0.875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  /* Working Model architectural sheet */
+  .system-sheet {
+    padding: 1.5rem;
+  }
+
+  .sheet-top {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .sheet-title {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .sheet-hint {
+    font-size: 0.8125rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .diagram-stack {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .layer-node {
+    width: 100%;
+    text-align: left;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background: var(--color-background);
+    color: var(--color-foreground);
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .layer-node:hover {
+    border-color: var(--color-accent);
+  }
+
+  .layer-node.is-selected:not(.layer-core) {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+
+  .layer-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .layer-name {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .layer-role {
+    font-size: 0.75rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .layer-summary {
+    margin-top: 0.3rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-muted-foreground);
+  }
+
+  .layer-core {
+    background: var(--color-accent-deep);
+    border-color: var(--color-accent-deep);
+    color: #ffffff;
+  }
+
+  .layer-core:hover {
+    border-color: var(--color-accent);
+  }
+
+  .layer-core.is-selected {
+    box-shadow: 0 0 0 2px var(--color-accent-soft);
+  }
+
+  .layer-core .layer-role,
+  .layer-core .layer-summary {
+    color: rgba(255, 255, 255, 0.76);
+  }
+
+  .layer-om {
+    margin-top: 0.85rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.8125rem;
+    color: #bfe0d4;
+  }
+
+  .om-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  .layer-conduit {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.65rem;
+    padding-block: 0.55rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .conduit-label {
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+
+  .conduit-label:first-child {
+    text-align: right;
+  }
+
+  .conduit-svg {
+    width: 28px;
+    height: 22px;
+    color: var(--color-accent);
+  }
+
+  .layer-detail {
+    margin-top: 1.15rem;
+    padding: 0.85rem 1rem;
+    border-radius: 6px;
+    background: var(--color-secondary);
+    font-size: 0.84rem;
+    line-height: 1.6;
+    color: var(--color-foreground);
+  }
+
+  .sheet-caption {
+    margin-top: 0.9rem;
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    color: var(--color-muted-foreground);
+  }
+
+  /* Decision Model sheet */
+  .decision-model {
+    overflow: hidden;
+  }
+
+  .model-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+    background: var(--color-secondary);
+  }
+
+  .model-row {
+    padding: 1.15rem 1.5rem;
+    border-bottom: 1px solid var(--color-border);
+    display: grid;
+    grid-template-columns: 7.5rem 1fr;
+    gap: 1rem;
+    align-items: baseline;
+  }
+
+  .model-row dt {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .model-row dd {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-muted-foreground);
+  }
+
+  .model-footer {
+    padding: 1rem 1.5rem;
+    font-size: 0.84rem;
+    color: var(--color-muted-foreground);
+  }
+
+  /* Responsibilities */
+  .responsibilities {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .resp-col {
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .resp-owner {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--color-accent);
+  }
+
+  .resp-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .resp-list li {
+    font-size: 0.8125rem;
+    color: var(--color-foreground);
+    background: var(--color-secondary);
+    padding: 0.35rem 0.7rem;
+    border-radius: 5px;
+  }
+
+  .integration-bridge {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 1rem 0.75rem;
+    text-align: center;
+    color: var(--color-muted-foreground);
+  }
+
+  .bridge-svg {
+    width: 44px;
+    height: 26px;
+    color: var(--color-accent);
+  }
+
+  .integration-bridge p {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.55;
+    color: var(--color-foreground);
+  }
+
+  /* Human collaboration steps & interactive docket */
+  .work-steps {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .work-steps li {
+    display: grid;
+    grid-template-columns: 1.5rem 1fr;
+    gap: 0.9rem;
+    align-items: baseline;
+  }
+
+  .work-steps h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .work-steps p {
+    margin-top: 0.3rem;
+    font-size: 0.925rem;
+    line-height: 1.65;
+    color: var(--color-muted-foreground);
+    max-width: 50ch;
+  }
+
+  .brief-docket {
+    background: var(--color-card);
+    border: 1px solid var(--color-border-strong);
+    border-top: 3px solid var(--color-accent);
+    border-radius: 10px;
+    padding: 1.65rem;
+    box-shadow: 0 18px 38px -28px rgba(16, 52, 41, 0.24);
+  }
+
+  .brief-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+  }
+
+  .brief-label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-muted-foreground);
+  }
+
+  .brief-status {
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+    border-radius: 999px;
+    padding: 0.28rem 0.7rem;
+    font-size: 0.75rem;
+    font-weight: 500;
+    transition: background-color 0.16s ease, color 0.16s ease;
+  }
+
+  .brief-status.is-recorded {
+    background: var(--color-accent);
+    color: #ffffff;
+  }
+
+  .brief-context-path {
+    font-size: 0.84rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .brief-question {
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    line-height: 1.24;
+    letter-spacing: -0.015em;
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+
+  .brief-facts {
+    display: grid;
+    gap: 0.85rem;
+    padding-block: 1.15rem;
+    border-block: 1px solid var(--color-border);
+  }
+
+  .brief-facts > div {
+    display: grid;
+    grid-template-columns: 5.5rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .brief-facts dt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .brief-facts dd {
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--color-muted-foreground);
+  }
+
+  .brief-options {
+    display: grid;
+    gap: 0.55rem;
+  }
+
+  .brief-option {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.78rem 0.95rem;
+    border: 1px solid var(--color-border);
+    border-radius: 7px;
+    background: var(--color-background);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-foreground);
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  }
+
+  .brief-option:hover {
+    border-color: var(--color-accent);
+    background: var(--color-card);
+  }
+
+  .brief-option.is-chosen {
+    border-color: var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-accent-deep);
+  }
+
+  .option-cue {
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    flex-shrink: 0;
+  }
+
+  .brief-feedback {
+    margin-top: 1rem;
+    padding: 0.9rem 1rem;
+    border-radius: 7px;
+    background: var(--color-accent-deep);
+    color: #f3f7f5;
+    font-size: 0.84rem;
+    line-height: 1.6;
+  }
+
+  .brief-reset {
+    margin-top: 0.55rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #bfe0d4;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.22rem;
+    cursor: pointer;
+  }
+
+  .brief-reset:hover {
+    color: #ffffff;
+  }
+
+  .brief-caption {
+    font-size: 0.8125rem;
+    line-height: 1.55;
+    color: var(--color-muted-foreground);
+  }
+
+  /* Learning loop */
+  .learning-loop {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.5rem;
+    padding-block: 1.75rem;
+    border-block: 1px solid var(--color-border-strong);
+  }
+
+  .loop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .loop-icon {
+    width: 18px;
+    height: 12px;
+    color: var(--color-border-strong);
+  }
+
+  .loop-return {
+    width: 16px;
+    height: 16px;
+    color: var(--color-accent);
+  }
+
+  .learning-loop p {
+    margin-top: 0.75rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    line-height: 1.45;
+    color: var(--color-foreground);
+  }
+
+  /* Skills */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .skill-sheet {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  .skill-sheet-head {
+    padding: 1.75rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .skill-phase {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--color-accent);
+  }
+
+  .skill-subtitle {
+    margin-top: 0.25rem;
+    font-size: 0.875rem;
+    color: var(--color-muted-foreground);
+  }
+
+  .skill-points {
+    flex: 1;
+    padding: 1.75rem;
+    display: grid;
+    gap: 1.35rem;
+  }
+
+  .skill-points h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .skill-points p {
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    line-height: 1.68;
+    color: var(--color-muted-foreground);
+  }
+
+  .skill-sheet-foot {
+    padding: 1.25rem 1.75rem;
+    border-top: 1px solid var(--color-border);
+    background: var(--color-background);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem;
+  }
+
+  .workspace-guide {
+    display: grid;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+    gap: clamp(2rem, 5vw, 4rem);
+    padding: 2rem;
+    border-radius: 10px;
+    background: var(--color-secondary);
+  }
+
+  .workspace-details {
+    display: grid;
+    gap: 1.65rem;
+    min-width: 0;
+  }
+
+  .detail-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .workspace-details h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--color-foreground);
+  }
+
+  .workspace-details p {
+    margin-top: 0.45rem;
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--color-muted-foreground);
+  }
+
+  .workspace-details blockquote {
+    margin-top: 0.9rem;
+    padding: 0.95rem 1.1rem;
+    border-left: 2px solid var(--color-accent);
+    background: var(--color-card);
+    border-radius: 0 6px 6px 0;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--color-foreground);
+  }
+
+  .copy-inline {
+    padding: 0.3rem 0.65rem;
+    border: 1px solid var(--color-border-strong);
+    border-radius: 5px;
+    background: var(--color-card);
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: var(--color-foreground);
+    cursor: pointer;
+    transition: border-color 0.15s ease, color 0.15s ease;
+  }
+
+  .copy-inline:hover {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+
+  .agent-aside {
+    border-left: 1px solid var(--color-border-strong);
+    padding-left: clamp(1.5rem, 3.5vw, 2.75rem);
+  }
+
+  @media (max-width: 1023px) {
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 3rem;
+    }
+
+    .responsibilities {
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+
+    .integration-bridge {
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: 0.5rem 0;
+      text-align: left;
+    }
+
+    .integration-bridge p br {
+      display: none;
+    }
+
+    .integration-bridge p {
+      display: flex;
+      gap: 0.75rem;
+    }
+  }
+
   @media (max-width: 767px) {
-    .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
-    .hero-foot { flex-direction: column; gap: .6rem; margin-top: 2.5rem; }
-    .responsibilities { grid-template-columns: 1fr; }
-    .integration-bridge { flex-direction: row; padding-block: 1.5rem; text-align: left; }
-    .integration-bridge p br { display: none; }
-    .integration-bridge p { word-spacing: .5rem; }
-    .learning-loop { grid-template-columns: 1fr; }
-    .learning-loop li { display: flex; align-items: center; gap: 1rem; padding-block: 1rem; border-bottom: 1px solid var(--color-border); }
-    .learning-loop li:last-child { border-bottom: 0; }
-    .learning-loop p { max-width: none; margin: 0; }
-    .loop-arrow { top: 1rem; right: 0; }
-    .skills-grid, .workspace-guide { grid-template-columns: 1fr; }
-    .workspace-guide { padding: 1.5rem; }
-    .agent-aside { margin-top: 0; padding-left: 1.5rem; }
+    .hero-foot {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .model-row {
+      grid-template-columns: 1fr;
+      gap: 0.3rem;
+    }
+
+    .learning-loop {
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding-block: 0;
+    }
+
+    .learning-loop li {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding-block: 1rem;
+      border-bottom: 1px solid var(--color-border);
+    }
+
+    .learning-loop li:last-child {
+      border-bottom: 0;
+    }
+
+    .loop-head {
+      order: 0;
+      flex-shrink: 0;
+    }
+
+    .loop-icon {
+      display: none;
+    }
+
+    .learning-loop p {
+      margin-top: 0;
+    }
+
+    .skills-grid,
+    .workspace-guide {
+      grid-template-columns: 1fr;
+    }
+
+    .workspace-guide {
+      padding: 1.5rem;
+    }
+
+    .agent-aside {
+      border-left: 0;
+      border-top: 1px solid var(--color-border);
+      padding-left: 0;
+      padding-top: 2rem;
+    }
   }
 </style>

@@ -28,7 +28,7 @@ export const research = [
     href: '/research/judgment-reuse/',
     question: 'How can professional judgment become reusable knowledge?',
     contribution: 'Decisions concentrate professional knowledge. Organize criteria, context, reasoning, and precedents into decision-centered Operating Models so Airic Work agents can judge new cases.',
-    status: 'Position paper · Draft',
+    status: 'Position paper, draft',
     sequence: ['Judgment problem', 'Decision Model', 'New cases'],
     qualification: 'An initial paper draft whose claims about judgment reuse remain untested hypotheses.',
   },

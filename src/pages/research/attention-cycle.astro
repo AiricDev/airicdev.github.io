@@ -2,40 +2,172 @@
 import MarketingLayout from '@/layouts/MarketingLayout.astro';
 import Nav from '@/components/landing/Nav.astro';
 import Footer from '@/components/landing/Footer.astro';
+
 const phases = [
-  { number: '01', title: 'Deep Focus', subtitle: 'Think with an AI partner.', body: 'Explore the problem, question assumptions, and form a clearer understanding of the work. Externalize the part ready for execution: intent, context, constraints, and what a good result requires.' },
-  { number: '02', title: 'Parallel Execution', subtitle: 'Let clarified work proceed.', body: 'Background agents act on durable task context and record their results. Work can proceed asynchronously, while questions that need human judgment return with enough context to consider them.' },
-  { number: '03', title: 'Inbox', subtitle: 'Re-engage on your terms.', body: 'Collect decisions, findings, and results that deserve attention. Examine them together, resolve what can be resolved, and return the questions that need deeper thought to a focus session.' },
+  {
+    number: '1',
+    title: 'Deep Focus',
+    subtitle: 'Think with an AI partner.',
+    body: 'Explore the problem, question assumptions, and form a clearer understanding of the work. Externalize the part ready for execution: intent, context, constraints, and what a good result requires.',
+  },
+  {
+    number: '2',
+    title: 'Parallel Execution',
+    subtitle: 'Let clarified work proceed.',
+    body: 'Background agents act on durable task context and record their results. Work can proceed asynchronously, while questions that need human judgment return with enough context to consider them.',
+  },
+  {
+    number: '3',
+    title: 'Inbox',
+    subtitle: 'Re-engage on your terms.',
+    body: 'Collect decisions, findings, and results that deserve attention. Examine them together, resolve what can be resolved, and return the questions that need deeper thought to a focus session.',
+  },
 ];
 ---
-<MarketingLayout title="The Attention Cycle — Airic Research" description="A proposed rhythm for human–agent collaboration: Deep Focus, Parallel Execution, and Inbox, with an independent review perspective." ogImagePath="/og-work.png" ogType="article">
+
+<MarketingLayout
+  title="The Attention Cycle — Airic Research"
+  description="A proposed rhythm for human–agent collaboration: Deep Focus, Parallel Execution, and Inbox, with an independent review perspective."
+  ogImagePath="/og-work.png"
+  ogType="article"
+>
   <Nav />
-  <main id="main-content" class="site-page attention-page">
+  <main id="main-content" class="site-page">
     <article>
       <header class="site-section">
-        <div class="site-wrap"><a class="site-link" href="/research/"><span aria-hidden="true">←</span> All research</a><p class="site-kicker mt-10">Research overview · Position paper</p><h1 class="site-title mt-6">The Attention Cycle</h1><p class="site-lead mt-7 max-w-3xl">Protect the attention of the person directing the work.</p><p class="site-copy mt-5 max-w-2xl">As more tasks move to agents, the person clarifying intent and making judgments can become the bottleneck. The Attention Cycle proposes a rhythm for spending that attention deliberately.</p></div>
+        <div class="site-wrap">
+          <a class="site-link" href="/research/">All research</a>
+          <p class="site-meta mt-8">Research overview, position paper</p>
+          <h1 class="site-title mt-4">The Attention Cycle</h1>
+          <p class="site-lead mt-5">Protect the attention of the person directing the work.</p>
+          <p class="site-copy mt-4">
+            As more tasks move to agents, the person clarifying intent and making judgments can become the bottleneck. The Attention Cycle proposes a rhythm for spending that attention deliberately.
+          </p>
+        </div>
       </header>
+
       <section class="site-section">
-        <div class="site-wrap site-split"><p class="site-kicker">The problem</p><div><h2 class="site-heading">Autonomy still needs<br />clarified intent.</h2><p class="site-copy mt-6">When a task leaves its goal, constraints, or definition of done unclear, the agent must infer them. As ambiguities surface, the person returns to clarify, redirect, and repair. The paper calls this recurring attention cost the <em>supervision tax</em>.</p><p class="site-copy mt-4">More parallel execution can multiply these demands on one person. The research asks how a collaboration system can support sustained thinking and asynchronous work while preserving human judgment.</p></div></div>
+        <div class="site-wrap site-essay-grid">
+          <p class="site-essay-label">The problem</p>
+          <div>
+            <h2 class="site-heading">Autonomy still needs clarified intent.</h2>
+            <p class="site-copy mt-5">
+              When a task leaves its goal, constraints, or definition of done unclear, the agent must infer them. As ambiguities surface, the person returns to clarify, redirect, and repair. The paper calls this recurring attention cost the <em>supervision tax</em>.
+            </p>
+            <p class="site-copy mt-4">
+              More parallel execution can multiply these demands on one person. The research asks how a collaboration system can support sustained thinking and asynchronous work while preserving human judgment.
+            </p>
+          </div>
+        </div>
       </section>
-      <section class="site-section cycle-section" aria-labelledby="rhythm-heading">
-        <div class="site-wrap"><p class="site-kicker">The proposed rhythm</p><h2 id="rhythm-heading" class="site-heading mt-5">Focus. Execute. Re-engage.</h2><p class="site-lead mt-6 max-w-3xl">Deep Focus → Parallel Execution → Inbox → Deep Focus</p><div class="phase-grid mt-12">{phases.map(phase => <section><p class="site-index">{phase.number}</p><h3>{phase.title}</h3><h4>{phase.subtitle}</h4><p>{phase.body}</p></section>)}</div><aside class="review-aside mt-10"><p class="site-index">AN INDEPENDENT REVIEW PERSPECTIVE</p><p class="mt-4">Periodically challenge the framing, assumptions, and results from outside the context that produced them. Review creates a chance to notice when an otherwise smooth cycle is carrying the wrong premise forward.</p></aside></div>
+
+      <section class="site-section" aria-labelledby="rhythm-heading">
+        <div class="site-wrap">
+          <p class="site-meta">The proposed rhythm</p>
+          <h2 id="rhythm-heading" class="site-heading mt-4">Focus. Execute. Re-engage.</h2>
+          <p class="site-lead mt-4">Deep Focus, Parallel Execution, Inbox, and back to Deep Focus.</p>
+
+          <ol class="phase-grid mt-12">
+            {phases.map((phase) => (
+              <li class="phase-card">
+                <span class="seq-num">{phase.number}</span>
+                <h3 class="site-subheading mt-3">{phase.title}</h3>
+                <p class="phase-sub mt-2">{phase.subtitle}</p>
+                <p class="site-copy mt-3">{phase.body}</p>
+              </li>
+            ))}
+          </ol>
+
+          <aside class="review-aside mt-12">
+            <p class="site-meta">An independent review perspective</p>
+            <p class="site-copy mt-3">
+              Periodically challenge the framing, assumptions, and results from outside the context that produced them. Review creates a chance to notice when an otherwise smooth cycle is carrying the wrong premise forward.
+            </p>
+          </aside>
+        </div>
       </section>
-      <section class="site-section"><div class="site-wrap site-split"><p class="site-kicker">The role of documents</p><div><h2 class="site-heading">Give clarified intent<br />a durable form.</h2><p class="site-copy mt-6">Conversation helps people think. A task document carries the part of that thinking ready to be acted on: what should happen, why it matters, what is already decided, what remains open, and how to recognize a good result.</p><p class="site-copy mt-4">The original proposal uses these executable documents to connect clarification, asynchronous execution, and review. Deep Focus also produces understanding, plans, and discarded alternatives; an executable task is one outcome of that thinking.</p></div></div></section>
-      <section class="site-section"><div class="site-wrap site-split"><div><p class="site-kicker">Its contribution to Airic Work</p><h2 class="site-heading mt-5">Return to a decision<br />with its context.</h2></div><div><p class="site-lead">The product inherits a concern for attention: agents work in the background, and Decision Requests bring specific questions back to the person responsible.</p><p class="site-copy mt-5">A Decision Brief gathers the relevant context so a person can understand and respond. The answer returns to the relevant work; independent work can continue while other questions remain open.</p><p class="site-copy mt-4">Airic Work also introduces decision-centered operating models and integration with authoritative Domain Apps. The research rhythm informs this design; it does not specify the entire product.</p><a class="site-link mt-6" href="/#decisions">Explore human collaboration in Airic Work <span aria-hidden="true">↗</span></a></div></div></section>
-      <section class="site-section"><div class="site-wrap site-split"><p class="site-kicker">Research status</p><div><h2 class="site-heading">A proposal to evaluate.</h2><p class="site-copy mt-6">The original paper proposes document-mediated collaboration and the Attention Cycle. Whether this rhythm reduces supervision cost while preserving quality and human understanding remains an empirical question.</p><p class="site-copy mt-4">Implementing a decision inbox or running an agent task does not establish that effect. Evaluation needs representative work, the effort of clarification and review, and the cost of corrections.</p><a class="site-link mt-8" href="/research/reflective-bootstrapping/">Next: Reflective Bootstrapping <span aria-hidden="true">→</span></a></div></div></section>
+
+      <section class="site-section">
+        <div class="site-wrap site-essay-grid">
+          <p class="site-essay-label">The role of documents</p>
+          <div>
+            <h2 class="site-heading">Give clarified intent a durable form.</h2>
+            <p class="site-copy mt-5">
+              Conversation helps people think. A task document carries the part of that thinking ready to be acted on: what should happen, why it matters, what is already decided, what remains open, and how to recognize a good result.
+            </p>
+            <p class="site-copy mt-4">
+              The original proposal uses these executable documents to connect clarification, asynchronous execution, and review. Deep Focus also produces understanding, plans, and discarded alternatives; an executable task is one outcome of that thinking.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-section">
+        <div class="site-wrap site-essay-grid">
+          <p class="site-essay-label">Contribution to Airic Work</p>
+          <div>
+            <h2 class="site-heading">Return to a decision with its context.</h2>
+            <p class="site-lead mt-5">
+              The product inherits a concern for attention: agents work in the background, and Decision Requests bring specific questions back to the person responsible.
+            </p>
+            <p class="site-copy mt-4">
+              A Decision Brief gathers the relevant context so a person can understand and respond. The answer returns to the relevant work; independent work can continue while other questions remain open.
+            </p>
+            <p class="site-copy mt-4">
+              Airic Work also introduces decision-centered operating models and integration with authoritative Domain Apps. The research rhythm informs this design; it does not specify the entire product.
+            </p>
+            <a class="site-link mt-6" href="/#decisions">Explore human collaboration in Airic Work</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="site-section no-border">
+        <div class="site-wrap site-essay-grid">
+          <p class="site-essay-label">Research status</p>
+          <div>
+            <h2 class="site-heading">A proposal to evaluate.</h2>
+            <p class="site-copy mt-5">
+              The original paper proposes document-mediated collaboration and the Attention Cycle. Whether this rhythm reduces supervision cost while preserving quality and human understanding remains an empirical question.
+            </p>
+            <p class="site-copy mt-4">
+              Implementing a decision inbox or running an agent task does not establish that effect. Evaluation needs representative work, the effort of clarification and review, and the cost of corrections.
+            </p>
+            <a class="site-link mt-7" href="/research/reflective-bootstrapping/">Next: Reflective Bootstrapping</a>
+          </div>
+        </div>
+      </section>
     </article>
   </main>
   <Footer />
 </MarketingLayout>
+
 <style>
-  .cycle-section { background: var(--color-secondary); }
-  .phase-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
-  .phase-grid > section { border-top: 1px solid var(--color-border-strong); padding-top: 1.5rem; }
-  .phase-grid h3 { font-size: 1.75rem; font-weight: 500; letter-spacing: -.035em; margin-top: 1rem; }
-  .phase-grid h4 { font-size: 1rem; font-weight: 500; margin-top: 1rem; }
-  .phase-grid section > p:last-child { font-size: .9375rem; line-height: 1.8; color: var(--color-muted-foreground); margin-top: .75rem; }
-  .review-aside { border-left: 2px solid var(--color-accent); padding: .5rem 0 .5rem 1.5rem; max-width: 50rem; }
-  .review-aside p:last-child { line-height: 1.8; color: var(--color-muted-foreground); }
-  @media (max-width: 767px) { .phase-grid { grid-template-columns: 1fr; } }
+  .phase-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2.25rem;
+  }
+
+  .phase-card {
+    border-top: 1px solid var(--color-border-strong);
+    padding-top: 1.5rem;
+  }
+
+  .phase-sub {
+    font-size: 0.9375rem;
+    font-weight: 500;
+    color: var(--color-foreground);
+  }
+
+  .review-aside {
+    border-left: 2px solid var(--color-accent);
+    padding: 0.25rem 0 0.25rem 1.5rem;
+    max-width: 52rem;
+  }
+
+  @media (max-width: 900px) {
+    .phase-grid {
+      grid-template-columns: 1fr;
+    }
+  }
 </style>
