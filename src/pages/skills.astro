@@ -1,21 +1,379 @@
 ---
-const target = '/#skills';
-const canonical = 'https://www.airic.dev/#skills';
+import MarketingLayout from '@/layouts/MarketingLayout.astro';
+import Nav from '@/components/landing/Nav.astro';
+import Footer from '@/components/landing/Footer.astro';
+import { siteMeta } from '@/data/landing';
+
+const repoUrl = siteMeta.skillsGithubUrl;
+const skillMdUrl = `${repoUrl}/blob/main/skills/airic-skill-builder/SKILL.md`;
+const cmpCaseUrl = `${repoUrl}/blob/main/skills/airic-skill-builder/references/case-study-cmp.md`;
+
+const problems = [
+  ['Text does not run itself', 'Written principles, playbooks, and frameworks are easy to admire and hard to hold in mind during real work. Under time pressure, critical framing steps, checks, and distinctions get skipped.'],
+  ['Ad-hoc chat dissolves method', 'Ordinary AI sessions optimize for the immediate reply. They quietly mix policy choices with implementation mechanics instead of surfacing forks—and start from zero on the next task.'],
+  ['Practice leaks away', 'Real work always exposes unstated prerequisites, edge cases, and sharper distinctions. When only the final deliverable survives, lessons stay buried in chat history instead of improving future work.'],
+];
+
+const modes = [
+  ['01', 'Build mode', 'Compile books, papers, engineering standards, playbooks, or personal working methods into focused Agent Skills—sliced by real intervention moments, bound to explicit Non-goals, and verified with 2–4 contrasting situations.'],
+  ['02', 'Evolve mode', 'Run Reflective Bootstrapping immediately after real work while searches, dead ends, and corrections remain in live context. Diagnose friction across 6 lenses, propose minimal diffs, and synchronize discoveries with the human.'],
+  ['03', 'Audit mode', 'Evaluate an existing SKILL.md and its references against the compilation standard—spotting textbook-prose bloat, weak triggers, missing authority gates, or broken progressive disclosure without unrequested rewrites.'],
+];
+
+const rbSteps = [
+  ['01', 'Practice & friction', 'Act with your current skill. Retries, corrections, repeated searches, and breakthroughs mark where reality diverged from what was written.'],
+  ['02', 'Lenses & Knowledge Delta', 'Examine informative episodes across multiple lenses and capture a scoped, evidence-grounded statement of what practice revealed.'],
+  ['03', 'Anti-bloat attribution', 'Trace the lesson to the exact mechanism and prefer SHARPEN, RELOCATE, NARROW, or PRUNE over append-only caveats that rot SKILL.md.'],
+  ['04', 'Human review & sync', 'Review governs what enters the skill and brings discoveries back to you—leaving behind both a sharper skill and a sharper thinker.'],
+];
+
+const cmpSteps = [
+  ['01', 'Static source theory', 'Context Minimization Principle (CMP) began as a multi-chapter software design theory on context cost, routing, and boundaries.'],
+  ['02', 'Sliced by work moments', 'Instead of mirroring book chapters, it compiled into two focused skills: pre-action clean-architecture-planner and post-action hot-trace post-change-design-reflection.'],
+  ['03', 'Hard distinctions + modes', 'Distilled into Policy vs. Mechanism, outside-in discovery vs. inside-out implementation, what-level human gates, and Quick/Full & Report/Repair modes—keeping each SKILL.md around 70–90 lines.'],
+  ['04', 'Evolved through practice', 'Real project friction later drove those two standalone skills to evolve into cstack—a 5-skill software engineering workflow with zero custom agent runtime.'],
+];
+
+const pillars = [
+  ['Core mission', 'Turn static written knowledge into living Agent Skills—and evolve both skill and human understanding through practice.', 'Make established professional judgment explicit, versioned, and reusable across many operational cases.'],
+  ['Product form', 'Host-agnostic meta-skill (airic-skill-builder) running inside any open Agent Skills host.', 'Background execution runtime (OME + Worker) integrated with authoritative Domain Apps.'],
+  ['Where people sit', 'At the center of thinking and building—steering forks and synchronizing discoveries through review.', 'At boundaries and exceptions (Decision Requests) and during method maintenance (OME).'],
+  ['Typical work', 'Software engineering, product & technical exploration, deep research, and writing.', 'Compliance assessment, customer exceptions, risk triage, claims, and repeatable operations.'],
+];
 ---
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <meta http-equiv="refresh" content={`0;url=${target}`} />
-    <link rel="canonical" href={canonical} />
-    <title>Skills moved to Airic Work — Airic</title>
-    <script is:inline>
-      window.location.replace('/#skills');
-    </script>
-  </head>
-  <body style="font-family: system-ui, sans-serif; padding: 2rem; color: #221d18; background: #faf8f4;">
-    <p>Airic Work skills (OME &amp; Worker) have moved to <a href={target}>Airic Work</a>.</p>
-  </body>
-</html>
+
+<MarketingLayout
+  title="Airic Skills — Turn written knowledge into living Agent Skills"
+  description="Airic Skills hosts airic-skill-builder, a meta-skill grounded in Reflective Bootstrapping and CMP that compiles written knowledge into living Agent Skills and evolves them through real practice—inside the agent you already use."
+  ogImagePath="/og-learning.png"
+>
+  <Nav />
+  <main id="main-content" class="site-page">
+    <section class="skills-hero">
+      <div class="site-wrap hero-grid">
+        <div>
+          <p class="site-kicker">Airic Skills · Meta-methodology</p>
+          <h1 class="site-title mt-7">Turn written knowledge<br /><span class="hero-muted">into living skills.</span></h1>
+          <p class="site-lead mt-7 max-w-xl">No new agent required. <strong>airic-skill-builder</strong> runs inside the coding or desktop agent you already use—compiling static books, theories, and standards into open Agent Skills, then evolving them through Reflective Bootstrapping.</p>
+          <div class="install-bar mt-8">
+            <span class="site-index">INSTALL</span>
+            <code>npx skills add AiricDev/skills</code>
+          </div>
+          <div class="site-actions mt-7">
+            <a href={repoUrl} class="site-button">View on GitHub <span aria-hidden="true">↗</span></a>
+            <a href={skillMdUrl} class="site-link">Read SKILL.md <span aria-hidden="true">↗</span></a>
+            <a href="#how-it-works" class="site-link">How it works <span aria-hidden="true">↓</span></a>
+          </div>
+        </div>
+        <figure class="runtime-map" aria-labelledby="runtime-caption">
+          <div class="map-header"><span class="site-index">AIRIC-SKILL-BUILDER</span><span class="map-mark" aria-hidden="true">↗</span></div>
+          <div class="map-box">
+            <span class="map-label">Written knowledge</span>
+            <p>Books · papers · engineering standards · design playbooks</p>
+          </div>
+          <div class="map-connector"><span>Build mode · compile by intervention moment</span><span aria-hidden="true">↓</span></div>
+          <div class="map-core">
+            <div class="flex items-center justify-between gap-3"><span>Living Agent Skills</span><span class="site-index" style="color: inherit">SKILL.MD + REFERENCES</span></div>
+            <p>Runs inside Claude Code, Codex, Cursor, Antigravity, Pi, or any open Agent Skills host.</p>
+            <div class="map-core-foot"><span aria-hidden="true">↳</span> Compact kernel · operating modes · human authority gates</div>
+          </div>
+          <div class="map-connector"><span>Live trace &amp; friction</span><span aria-hidden="true">↑ &nbsp; ↓</span><span>Evolve mode (RB)</span></div>
+          <div class="map-box">
+            <span class="map-label">Reflective Bootstrapping</span>
+            <p>Turn real practice into reviewed skill diffs—sharpening both the skill and your own thinking.</p>
+          </div>
+          <figcaption id="runtime-caption">Bring your own agent. Make written methodologies live and evolve inside it.</figcaption>
+        </figure>
+      </div>
+      <div class="site-wrap hero-foot"><span>No new agent runtime.</span><span>Open Agent Skills standard.</span><span>Practice evolves both skill &amp; human.</span></div>
+    </section>
+
+    <section id="problem" class="site-section">
+      <div class="site-wrap site-split">
+        <div>
+          <p class="site-kicker">01 · The problem it solves</p>
+          <h2 class="site-heading mt-5">Good methods stay<br />trapped in static text.</h2>
+          <p class="site-copy mt-6">Some of our best thinking lives in prose—architecture principles, engineering playbooks, research frameworks, design methods, and books. Yet written instructions only capture the world as their authors understood it. Once live coding, designing, or investigating begins, static text sits on the shelf while real work improvises.</p>
+          <p class="site-copy mt-4">You do not need another standalone agent harness to fix that. Modern coding and desktop agents already support files, tools, diffs, and open <code>SKILL.md</code> loading. What is missing is a disciplined way to compile prose into behavior-changing skills—and keep them evolving from practice.</p>
+          <p class="agent-note mt-8">Reading a method is not the same<br />as working inside it.</p>
+        </div>
+        <div class="problem-list">
+          <div class="problem-heading"><p class="site-index">WHY WRITTEN KNOWLEDGE STAYS INERT</p><span aria-hidden="true">↘</span></div>
+          {problems.map(([title, body], i) => (
+            <div class="problem-row">
+              <span class="site-index">0{i + 1}</span>
+              <div>
+                <h3>{title}</h3>
+                <p>{body}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section id="how-it-works" class="site-section alt-section">
+      <div class="site-wrap">
+        <div class="max-w-3xl">
+          <p class="site-kicker">02 · airic-skill-builder</p>
+          <h2 class="site-heading mt-5">One meta-skill.<br />Build, evolve, and audit.</h2>
+          <p class="site-lead mt-6">Instead of wrapping theory in a 400-line textbook summary that changes nothing in practice, <code>airic-skill-builder</code> applies a strict compilation standard and a live-trace evolution loop inside the agent you already use.</p>
+        </div>
+        <div class="focus-grid mt-12">
+          {modes.map(([num, title, body]) => (
+            <article>
+              <span class="site-index">{num}</span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </article>
+          ))}
+        </div>
+
+        <div class="kit-box mt-12">
+          <div>
+            <p class="site-index">START IN YOUR AGENT</p>
+            <h3>Install once. Use with any methodology.</h3>
+            <p class="site-copy mt-4">Install with <code>npx skills add AiricDev/skills</code> or copy <code>skills/airic-skill-builder/</code> into your agent’s skill folder. The compact <code>SKILL.md</code> kernel loads three focused references on demand: <code>compilation-standard.md</code>, <code>evolution-protocol.md</code>, and <code>case-study-cmp.md</code>.</p>
+            <div class="site-actions mt-6">
+              <a class="site-link" href={repoUrl}>Browse AiricDev/skills <span aria-hidden="true">↗</span></a>
+              <a class="site-link" href={skillMdUrl}>Read SKILL.md <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="prompt-examples">
+            <div>
+              <h4>Build a skill from written knowledge</h4>
+              <blockquote>Use airic-skill-builder in Build mode to turn ./docs/our-design-principles.md into a focused Agent Skill (or small skill kit). Propose the intervention-moment slicing first before drafting files.</blockquote>
+            </div>
+            <div>
+              <h4>Evolve a skill right after real work</h4>
+              <blockquote>Use airic-skill-builder in Evolve mode on the task we just completed. Observe our live trace, explain what practice taught us, and propose the smallest diff for my review.</blockquote>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="foundation" class="site-section">
+      <div class="site-wrap">
+        <div class="site-split">
+          <div>
+            <p class="site-kicker">03 · Theoretical foundation</p>
+            <h2 class="site-heading mt-5">Evolving through<br />Reflective Bootstrapping.</h2>
+          </div>
+          <div>
+            <p class="site-lead">A living skill cannot stay frozen on the day it was drafted. Airic Skills is grounded in Reflective Bootstrapping—turning the friction and discoveries of real practice into reviewed improvements to both the skill and the person.</p>
+            <p class="site-copy mt-5">Instead of silently mutating memory or piling append-only warnings into <code>SKILL.md</code>, Evolve mode observes the live session trace, compares multiple reflection lenses, and proposes clean governance edits for human review.</p>
+            <a class="site-link mt-6" href="/research/reflective-bootstrapping/">Read Reflective Bootstrapping <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+
+        <ol class="rb-loop mt-12">
+          {rbSteps.map(([num, title, body], i) => (
+            <li>
+              <div class="rb-step-top"><span class="site-index">{num}</span><span class="loop-arrow" aria-hidden="true">{i === rbSteps.length - 1 ? '↺' : '→'}</span></div>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+
+        <p class="rb-note mt-10">Human review works in two directions: it governs what gains authority over future work, and it synchronizes what practice revealed back into human understanding—even evolving <code>airic-skill-builder</code> itself through the same reviewed loop.</p>
+      </div>
+    </section>
+
+    <section id="proof" class="site-section alt-section">
+      <div class="site-wrap">
+        <div class="site-split">
+          <div>
+            <p class="site-kicker">04 · Worked case study</p>
+            <h2 class="site-heading mt-5">From CMP theory to<br />living engineering skills.</h2>
+          </div>
+          <div>
+            <p class="site-lead">The meta-methodology behind <code>airic-skill-builder</code> was distilled from compiling a real software design theory—the Context Minimization Principle (CMP)—into production coding skills.</p>
+            <div class="site-actions mt-6">
+              <a class="site-link" href={cmpCaseUrl}>Read the full CMP case study <span aria-hidden="true">↗</span></a>
+              <a class="site-link" href="https://github.com/leric/cstack">See cstack on GitHub <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+        </div>
+
+        <ol class="cmp-grid mt-12">
+          {cmpSteps.map(([num, title, body]) => (
+            <li>
+              <span class="site-index">{num}</span>
+              <h3>{title}</h3>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section id="two-pillars" class="site-section">
+      <div class="site-wrap">
+        <div class="site-split">
+          <div>
+            <p class="site-kicker">05 · Alongside Airic Work</p>
+            <h2 class="site-heading mt-5">Two kinds of knowledge work.<br />Two focused forms.</h2>
+          </div>
+          <div>
+            <p class="site-lead">Airic Skills and Airic Work share the same commitment to explicit methods, accountable judgment, and learning from practice—while choosing the exact product form each kind of work actually needs.</p>
+            <p class="site-copy mt-4">Exploratory creation runs best as open skills inside your existing interactive agent. Operational delegation needs a dedicated background runtime integrated with authoritative Domain Apps.</p>
+          </div>
+        </div>
+
+        <div class="pillar-table mt-12" role="region" aria-label="Comparison between Airic Skills and Airic Work">
+          <div class="pillar-row pillar-head">
+            <span class="site-index">DIMENSION</span>
+            <span class="site-index pillar-highlight">AIRIC SKILLS · CREATIVE &amp; EXPLORATORY</span>
+            <span class="site-index">AIRIC WORK · OPERATIONAL &amp; ADJUDICATIVE</span>
+          </div>
+          {pillars.map(([dim, skills, work]) => (
+            <div class="pillar-row">
+              <div class="pillar-dim">{dim}</div>
+              <div class="pillar-cell pillar-cell-primary"><span class="mobile-label">Airic Skills</span>{skills}</div>
+              <div class="pillar-cell"><span class="mobile-label">Airic Work</span>{work}</div>
+            </div>
+          ))}
+        </div>
+
+        <div class="mt-8">
+          <a class="site-link" href="/">Explore Airic Work for operational delegation <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="updates" class="updates-band">
+      <div class="site-wrap updates-inner">
+        <div>
+          <p class="updates-kicker">Airic Skills updates</p>
+          <h2 class="site-heading mt-5">Follow Airic Skills<br />and new case studies.</h2>
+          <p class="updates-lead mt-5">Try <code>airic-skill-builder</code> today on GitHub, or leave your email for occasional updates on new compilation patterns and worked examples.</p>
+        </div>
+        <div>
+          <form id="waitlist-form" class="updates-form">
+            <label for="email" class="sr-only">Email address</label>
+            <input id="email" name="email" type="email" required maxlength="255" autocomplete="email" placeholder="you@domain.com" />
+            <label class="sr-only" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+            <button type="submit">Join the list</button>
+          </form>
+          <p id="waitlist-status" class="updates-status" aria-live="polite"></p>
+          <p class="updates-note">Occasional updates on Airic Skills. No spam.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <Footer />
+</MarketingLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#waitlist-form');
+  const status = document.querySelector<HTMLParagraphElement>('#waitlist-status');
+  const button = form?.querySelector<HTMLButtonElement>('button[type="submit"]');
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!form.reportValidity() || !status || !button) return;
+
+    const formData = new FormData(form);
+    button.disabled = true;
+    button.textContent = 'Joining…';
+    status.textContent = '';
+
+    try {
+      const response = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: formData.get('email'), website: formData.get('website') }),
+      });
+      const result = await response.json() as { ok?: boolean; alreadyJoined?: boolean; error?: string };
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Unable to join the list.');
+
+      form.reset();
+      status.textContent = result.alreadyJoined ? 'You are already on the list.' : "You're on the list — thank you.";
+    } catch (error) {
+      status.textContent = error instanceof Error ? error.message : 'Unable to join the list. Please try again.';
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Join the list';
+    }
+  });
+</script>
+
+<style>
+  .skills-hero { padding-top: clamp(3.5rem, 6vw, 6rem); border-bottom: 1px solid var(--color-border); }
+  .hero-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: 3.5rem; align-items: center; }
+  .hero-muted { color: var(--color-muted-foreground); }
+  .install-bar { display: inline-flex; flex-wrap: wrap; align-items: center; gap: .85rem; padding: .65rem 1rem; border: 1px solid var(--color-border-strong); background: var(--color-card); border-radius: .3rem; }
+  .install-bar code { font-size: .875rem; color: var(--color-foreground); }
+  .hero-foot { display: flex; justify-content: space-between; gap: 1rem; margin-top: 4rem; padding-block: 1.5rem; border-top: 1px solid var(--color-border); font-family: var(--font-mono); font-size: .65rem; color: var(--color-muted-foreground); }
+  .runtime-map { background: var(--color-secondary); padding: 1.7rem; border: 1px solid var(--color-border); border-radius: .4rem; }
+  .map-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1.5rem; }
+  .map-mark { color: var(--color-accent); font-size: 1.7rem; line-height: 1; }
+  .map-box { padding: 1.05rem 1.2rem; border: 1px solid var(--color-border-strong); background: var(--color-background); }
+  .map-label { font-size: 1.05rem; font-weight: 500; }
+  .map-box p { margin-top: .35rem; font-size: .75rem; color: var(--color-muted-foreground); line-height: 1.5; }
+  .map-connector { display: flex; justify-content: center; align-items: center; gap: .8rem; padding-block: .75rem; font-family: var(--font-mono); font-size: .5625rem; color: var(--color-muted-foreground); }
+  .map-connector > :nth-child(2) { font-size: 1rem; }
+  .map-core { background: var(--color-foreground); color: var(--color-background); padding: 1.25rem 1.2rem 0; border-top: 3px solid var(--color-accent); }
+  .map-core > div:first-child > span:first-child { font-size: 1.35rem; font-weight: 500; }
+  .map-core > p { font-size: .8rem; margin-top: .5rem; opacity: .75; line-height: 1.55; }
+  .map-core-foot { border-top: 1px solid #ffffff30; margin-top: 1rem; padding-block: .85rem; font-size: .6875rem; display: flex; gap: .5rem; }
+  .map-core-foot > span { color: var(--color-accent); }
+  .runtime-map figcaption { font-size: .6875rem; color: var(--color-muted-foreground); margin-top: 1.25rem; }
+  .agent-note { border-left: 2px solid var(--color-accent); padding-left: 1.25rem; font-size: 1.2rem; line-height: 1.5; letter-spacing: -.015em; }
+  .problem-list { border: 1px solid var(--color-border-strong); background: var(--color-card); }
+  .problem-heading { display: flex; justify-content: space-between; gap: 1rem; padding: 1.4rem 1.6rem; background: var(--color-secondary); }
+  .problem-row { padding: 1.4rem 1.6rem; border-top: 1px solid var(--color-border); display: grid; grid-template-columns: 1.5rem 1fr; gap: 1rem; }
+  .problem-row h3 { font-size: 1rem; font-weight: 500; }
+  .problem-row p { font-size: .875rem; line-height: 1.65; margin-top: .35rem; color: var(--color-muted-foreground); }
+  .alt-section { background: var(--color-secondary); }
+  .focus-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+  .focus-grid article { border-top: 1px solid var(--color-border-strong); padding-top: 1.5rem; }
+  .focus-grid h3 { margin-top: 1rem; font-size: 1.35rem; font-weight: 500; letter-spacing: -.025em; line-height: 1.25; }
+  .focus-grid p { margin-top: .85rem; font-size: .9375rem; line-height: 1.8; color: var(--color-muted-foreground); }
+  .kit-box { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(2rem, 5vw, 4rem); padding: 2rem; border: 1px solid var(--color-border-strong); background: var(--color-card); }
+  .kit-box h3 { margin-top: .75rem; font-size: 1.5rem; font-weight: 500; letter-spacing: -.025em; }
+  .kit-box code, .site-copy code, .site-lead code, .rb-note code, .updates-lead code { font-size: .85em; overflow-wrap: anywhere; }
+  .prompt-examples { display: grid; gap: 1.5rem; min-width: 0; }
+  .prompt-examples h4 { font-size: .95rem; font-weight: 500; }
+  .prompt-examples blockquote { margin-top: .65rem; padding-left: 1rem; border-left: 2px solid var(--color-accent); font-size: .875rem; line-height: 1.7; color: var(--color-muted-foreground); }
+  .rb-loop, .cmp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.75rem; border-top: 1px solid var(--color-border-strong); border-bottom: 1px solid var(--color-border-strong); padding-block: 1.75rem; }
+  .rb-step-top { display: flex; align-items: center; justify-content: space-between; }
+  .loop-arrow { color: var(--color-muted-foreground); }
+  .rb-loop h3, .cmp-grid h3 { margin-top: .9rem; font-size: 1.1rem; font-weight: 500; letter-spacing: -.02em; }
+  .rb-loop p, .cmp-grid p { margin-top: .65rem; font-size: .875rem; line-height: 1.7; color: var(--color-muted-foreground); }
+  .rb-note { max-width: 48rem; border-left: 2px solid var(--color-accent); padding-left: 1.25rem; font-size: 1rem; line-height: 1.75; color: var(--color-foreground); }
+  .pillar-table { border-top: 1px solid var(--color-border-strong); border-bottom: 1px solid var(--color-border-strong); }
+  .pillar-row { display: grid; grid-template-columns: .65fr 1fr 1fr; gap: 2rem; padding-block: 1.4rem; border-top: 1px solid var(--color-border); align-items: start; }
+  .pillar-head { border-top: 0; padding-block: 1rem; background: var(--color-secondary); padding-inline: 1rem; }
+  .pillar-row:not(.pillar-head) { padding-inline: 1rem; }
+  .pillar-highlight { color: var(--color-foreground); }
+  .pillar-dim { font-weight: 500; font-size: .95rem; }
+  .pillar-cell { font-size: .9rem; line-height: 1.7; color: var(--color-muted-foreground); }
+  .pillar-cell-primary { color: var(--color-foreground); }
+  .mobile-label { display: none; font-family: var(--font-mono); font-size: .625rem; text-transform: uppercase; letter-spacing: .08em; color: var(--color-muted-foreground); margin-bottom: .3rem; }
+  .updates-band { background: var(--color-foreground); color: var(--color-background); padding-block: clamp(4rem, 7vw, 6rem); }
+  .updates-inner { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .updates-kicker { font-family: var(--font-mono); font-size: .6875rem; letter-spacing: .14em; text-transform: uppercase; color: color-mix(in oklab, var(--color-background) 65%, transparent); }
+  .updates-kicker::before { content: ''; display: inline-block; width: .45rem; height: .45rem; margin-right: .65rem; background: var(--color-accent); vertical-align: .05em; }
+  .updates-lead { font-size: 1.05rem; line-height: 1.7; color: color-mix(in oklab, var(--color-background) 75%, transparent); max-width: 32rem; }
+  .updates-form { display: flex; gap: .6rem; }
+  .updates-form input { flex: 1; min-width: 0; border: 1px solid color-mix(in oklab, var(--color-background) 25%, transparent); border-radius: .3rem; background: color-mix(in oklab, var(--color-background) 7%, transparent); padding: .85rem 1rem; font-size: .875rem; color: var(--color-background); }
+  .updates-form input::placeholder { color: color-mix(in oklab, var(--color-background) 45%, transparent); }
+  .updates-form input:focus { outline: 2px solid var(--color-accent); outline-offset: 2px; }
+  .updates-form button { border-radius: .3rem; background: var(--color-background); color: var(--color-foreground); padding: .85rem 1.3rem; font-size: .875rem; font-weight: 500; white-space: nowrap; transition: opacity .15s; cursor: pointer; }
+  .updates-form button:hover { opacity: .9; }
+  .updates-status { margin-top: .75rem; min-height: 1.25rem; font-size: .875rem; color: color-mix(in oklab, var(--color-background) 85%, transparent); }
+  .updates-note { margin-top: .35rem; font-family: var(--font-mono); font-size: .6875rem; color: color-mix(in oklab, var(--color-background) 55%, transparent); }
+  @media (max-width: 1023px) { .hero-grid { grid-template-columns: 1fr 1fr; gap: 2rem; } .runtime-map { padding: 1.2rem; } .map-core .site-index { display: none; } .rb-loop, .cmp-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 767px) {
+    .hero-grid, .focus-grid, .kit-box, .updates-inner, .rb-loop, .cmp-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+    .kit-box { padding: 1.5rem; }
+    .hero-foot { flex-direction: column; gap: .6rem; margin-top: 2.5rem; }
+    .pillar-head { display: none; }
+    .pillar-row { grid-template-columns: 1fr; gap: .9rem; padding-inline: 0; }
+    .mobile-label { display: block; }
+    .updates-form { flex-direction: column; }
+  }
+</style>

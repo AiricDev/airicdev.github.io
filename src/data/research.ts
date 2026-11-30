@@ -5,7 +5,7 @@ export const research = [
     title: 'Reflective Bootstrapping',
     href: '/research/reflective-bootstrapping/',
     question: 'How can what agents learn in practice improve the way future work is done?',
-    contribution: 'The learning loop: turn practice into evidence, reviewable proposals, and adopted method improvements—whether evolving an Operating Model in Airic Work or refining collaborative methods in Airic Agent.',
+    contribution: 'The learning loop: turn practice into evidence, reviewable proposals, and adopted method improvements—whether evolving an Operating Model in Airic Work or refining living skills with Airic Skills.',
     status: 'Design proposal',
     sequence: ['Practice', 'Reflection', 'Reviewed change'],
     qualification: 'A learning mechanism whose effectiveness still needs empirical evaluation.',

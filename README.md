@@ -1,6 +1,6 @@
 # Airic Site
 
-Product and research site for [Airic](https://www.airic.dev), organized around two complementary pillars—Airic Work (background operational execution guided by decision-centered operating models) and Airic Agent (a methodology runtime turning static written knowledge into living ways of thinking and working)—backed by shared research.
+Product and research site for [Airic](https://www.airic.dev), organized around two complementary pillars—Airic Work (background operational execution guided by decision-centered operating models) and Airic Skills (`airic-skill-builder`, a meta-skill turning static written knowledge into living Agent Skills inside your existing agent)—backed by shared research.
 
 Built with [Astro 7](https://astro.build/) and [Starlight](https://starlight.astro.build/).
 
@@ -12,8 +12,8 @@ npm run dev
 ```
 
 - `/` — Airic Work product page (including OME & Worker skills at `/#skills`)
-- `/skills/` — redirects to `/#skills`
-- `/airic-agent/` — Airic Agent methodology runtime product page and update list
+- `/skills/` — Airic Skills product page (`airic-skill-builder`, `AiricDev/skills`) and update list
+- `/airic-agent/` — redirects to `/skills/`
 - `/research/` — shared research hub with three lines of inquiry
 - `/research/reflective-bootstrapping/` — Reflective Bootstrapping overview
 - `/research/attention-cycle/` — The Attention Cycle overview

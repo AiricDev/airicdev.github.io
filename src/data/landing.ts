@@ -5,4 +5,5 @@ export const siteMeta = {
   ogDescription: 'Put agents to work. Bring judgment into focus.',
   githubUrl: 'https://github.com/airicdev',
   workGithubUrl: 'https://github.com/AiricDev/airic-work',
+  skillsGithubUrl: 'https://github.com/AiricDev/skills',
 } as const;
