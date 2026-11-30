@@ -1,0 +1,307 @@
+---
+// Interactive dark-TUI system topology for the Airic Work hero:
+// Shows the division of responsibility among OM-repo, User's Agent, Airic Work, and Domain App.
+---
+
+<figure class="term-window hero-topology" aria-labelledby="system-caption">
+  <div class="term-chrome">
+    <div class="flex items-center gap-2.5">
+      <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="term-title">system topology — airic-work</span>
+    </div>
+    <span class="topo-hint">click a node</span>
+  </div>
+
+  <div class="topo-canvas">
+    <svg
+      class="topo-svg"
+      viewBox="0 0 540 318"
+      role="group"
+      aria-label="System topology connecting OM-repo, User's Agent, Airic Work, and Domain App"
+    >
+      <!-- Build-time & Runtime zone containers -->
+      <rect x="12" y="12" width="228" height="292" rx="6" fill="rgba(255,255,255,0.018)" stroke="#2c3833" stroke-width="1" stroke-dasharray="4 4" />
+      <text x="24" y="30" class="zone-label">BUILD TIME</text>
+
+      <rect x="300" y="12" width="228" height="292" rx="6" fill="rgba(69,208,158,0.03)" stroke="#2c3833" stroke-width="1" stroke-dasharray="4 4" />
+      <text x="312" y="30" class="zone-label zone-runtime">RUNTIME</text>
+
+      <!-- CONNECTORS -->
+      <!-- 1. OM-repo -> Airic Work (pinned OM version) -->
+      <g fill="none" stroke="#45d09e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 228 84 L 308 84" />
+        <path d="M 301 79 L 309 84 L 301 89" />
+      </g>
+      <text x="268" y="74" text-anchor="middle" class="edge-label edge-green">pinned</text>
+      <text x="268" y="99" text-anchor="middle" class="edge-label edge-muted">OM version</text>
+
+      <!-- 2. User's Agent -> OM-repo (Git review) -->
+      <g fill="none" stroke="#45d09e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 126 200 L 126 130" />
+        <path d="M 121 137 L 126 129 L 131 137" />
+      </g>
+      <text x="116" y="162" text-anchor="end" class="edge-label edge-green">Git-reviewed</text>
+      <text x="116" y="176" text-anchor="end" class="edge-label edge-muted">revisions</text>
+
+      <!-- 3. Airic Work -> User's Agent (trajectories & episodes) -->
+      <g fill="none" stroke="#f0b94d" stroke-width="1.5" stroke-dasharray="5 4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 336 126 L 336 164 L 268 164 L 268 244 L 232 244" />
+        <path d="M 239 239 L 231 244 L 239 249" stroke-dasharray="none" />
+      </g>
+      <text x="284" y="156" text-anchor="middle" class="edge-label edge-amber">trajectories</text>
+      <text x="275" y="178" text-anchor="start" class="edge-label edge-muted">&amp; episodes</text>
+
+      <!-- 4. Airic Work <-> Domain App (Task API & Business MCP) -->
+      <!-- Up: Domain App -> Airic Work (Task API) -->
+      <g fill="none" stroke="#8fa197" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 404 200 L 404 130" />
+        <path d="M 399 137 L 404 129 L 409 137" />
+      </g>
+      <text x="396" y="170" text-anchor="end" class="edge-label edge-muted">Task API</text>
+
+      <!-- Down: Airic Work -> Domain App (Business MCP) -->
+      <g fill="none" stroke="#45d09e" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M 454 126 L 454 196" />
+        <path d="M 449 189 L 454 197 L 459 189" />
+      </g>
+      <text x="462" y="164" text-anchor="start" class="edge-label edge-green">Business</text>
+      <text x="462" y="178" text-anchor="start" class="edge-label edge-green">MCP</text>
+
+      <!-- NODES (clickable) -->
+      <!-- Node 1: OM-repo -->
+      <g class="topo-node" data-topo="om-repo" tabindex="0" role="button" aria-pressed="false">
+        <rect class="node-box" x="24" y="44" width="204" height="82" rx="5" />
+        <text x="38" y="68" class="node-title">OM-repo</text>
+        <text x="214" y="67" text-anchor="end" class="node-badge">Git</text>
+        <text x="38" y="89" class="node-sub">Decision-centered OM</text>
+        <text x="38" y="106" class="node-sub">criteria, scope, precedents</text>
+      </g>
+
+      <!-- Node 2: User's Agent -->
+      <g class="topo-node" data-topo="user-agent" tabindex="0" role="button" aria-pressed="false">
+        <rect class="node-box" x="24" y="202" width="204" height="86" rx="5" />
+        <text x="38" y="226" class="node-title">User’s Agent</text>
+        <text x="214" y="225" text-anchor="end" class="node-badge">OME skill</text>
+        <text x="38" y="247" class="node-sub">Works with domain experts</text>
+        <text x="38" y="264" class="node-sub">reflects &amp; evolves OM</text>
+      </g>
+
+      <!-- Node 3: Airic Work (default selected) -->
+      <g class="topo-node is-selected" data-topo="airic-work" tabindex="0" role="button" aria-pressed="true">
+        <rect class="node-box" x="312" y="44" width="204" height="82" rx="5" />
+        <text x="326" y="68" class="node-title">Airic Work</text>
+        <text x="502" y="67" text-anchor="end" class="node-badge node-badge-live">Worker</text>
+        <text x="326" y="89" class="node-sub">Background execution</text>
+        <text x="326" y="106" class="node-sub">pinned OM, logs traces</text>
+      </g>
+
+      <!-- Node 4: Domain App -->
+      <g class="topo-node" data-topo="domain-app" tabindex="0" role="button" aria-pressed="false">
+        <rect class="node-box" x="312" y="202" width="204" height="86" rx="5" />
+        <text x="326" y="226" class="node-title">Domain App</text>
+        <text x="502" y="225" text-anchor="end" class="node-badge">Records</text>
+        <text x="326" y="247" class="node-sub">Business invariants &amp; rights</text>
+        <text x="326" y="264" class="node-sub">authoritative state</text>
+      </g>
+    </svg>
+
+    <div class="topo-readout" aria-live="polite">
+      <div class="readout-head">
+        <span class="readout-key">role:</span>
+        <span id="topo-title" class="readout-name">Airic Work (background execution runtime)</span>
+      </div>
+      <p id="topo-desc" class="readout-desc">
+        Runs workers against a pinned OM version from OM-repo, calls authorized Domain App tools via Business MCP, escalates boundary questions, and records trajectories for later reflection.
+      </p>
+    </div>
+  </div>
+
+  <figcaption id="system-caption" class="term-footer">
+    Separation of duties across build time (User’s Agent + OM-repo) and runtime (Airic Work + Domain App).
+  </figcaption>
+</figure>
+
+<script>
+  const topoInfo: Record<string, { title: string; desc: string }> = {
+    'airic-work': {
+      title: 'Airic Work (background execution runtime)',
+      desc: 'Runs workers against a pinned OM version from OM-repo, calls authorized Domain App tools via Business MCP, escalates boundary questions, and records trajectories for later reflection.',
+    },
+    'domain-app': {
+      title: 'Domain App (system of record & invariants)',
+      desc: 'Owns business invariants, permissions, versions, transactions, and formal confirmation. Delegates tasks via Task API and validates every agent tool call deterministically.',
+    },
+    'om-repo': {
+      title: 'OM-repo (versioned Operating Model in Git)',
+      desc: 'Stores decision-centered guidance—criteria, reasoning, context dependencies, boundaries, and precedents. Runtime workers read a pinned commit and never mutate it directly.',
+    },
+    'user-agent': {
+      title: 'User’s Agent (maintainer workspace + OME skill)',
+      desc: 'Your own desktop or coding agent working with domain experts to author the OM, reflect on recorded trajectories from Airic Work, and submit validated changes to OM-repo via Git review.',
+    },
+  };
+
+  const topoNodes = document.querySelectorAll<SVGGElement>('[data-topo]');
+  const topoTitle = document.querySelector<HTMLSpanElement>('#topo-title');
+  const topoDesc = document.querySelector<HTMLParagraphElement>('#topo-desc');
+
+  function selectNode(target: SVGGElement) {
+    const key = target.dataset.topo ?? 'airic-work';
+    topoNodes.forEach((node) => {
+      const active = node === target;
+      node.classList.toggle('is-selected', active);
+      node.setAttribute('aria-pressed', String(active));
+    });
+    const entry = topoInfo[key];
+    if (entry && topoTitle && topoDesc) {
+      topoTitle.textContent = entry.title;
+      topoDesc.textContent = entry.desc;
+    }
+  }
+
+  topoNodes.forEach((node) => {
+    node.addEventListener('click', () => selectNode(node));
+    node.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        selectNode(node);
+      }
+    });
+  });
+</script>
+
+<style>
+  .topo-hint {
+    font-size: 0.72rem;
+    color: var(--color-terminal-muted);
+  }
+
+  .topo-canvas {
+    padding: 1rem 1.1rem 1.15rem;
+  }
+
+  .topo-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    font-family: var(--font-mono);
+  }
+
+  .zone-label {
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    fill: #7f9187;
+  }
+
+  .zone-runtime {
+    fill: #45d09e;
+  }
+
+  .edge-label {
+    font-size: 9.5px;
+    font-weight: 500;
+  }
+
+  .edge-green {
+    fill: #45d09e;
+  }
+
+  .edge-amber {
+    fill: #f0b94d;
+  }
+
+  .edge-muted {
+    fill: #8fa197;
+  }
+
+  .topo-node {
+    cursor: pointer;
+    outline: none;
+  }
+
+  .node-box {
+    fill: #18201d;
+    stroke: #34433d;
+    stroke-width: 1.4;
+    transition: fill 0.14s ease, stroke 0.14s ease;
+  }
+
+  .topo-node:hover .node-box,
+  .topo-node:focus-visible .node-box {
+    stroke: #45d09e;
+    fill: #1c2823;
+  }
+
+  .topo-node.is-selected .node-box {
+    fill: rgba(69, 208, 158, 0.12);
+    stroke: #45d09e;
+    stroke-width: 1.9;
+  }
+
+  .node-title {
+    font-family: var(--font-sans);
+    font-size: 13.5px;
+    font-weight: 600;
+    fill: #ffffff;
+  }
+
+  .node-badge {
+    font-size: 9.5px;
+    font-weight: 500;
+    fill: #8fa197;
+  }
+
+  .node-badge-live {
+    fill: #45d09e;
+  }
+
+  .node-sub {
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    fill: #9eb0a6;
+  }
+
+  .topo-readout {
+    margin-top: 0.85rem;
+    padding: 0.8rem 0.95rem;
+    border: 1px solid var(--color-terminal-border);
+    border-radius: 4px;
+    background: #0d1210;
+  }
+
+  .readout-head {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    line-height: 1.4;
+  }
+
+  .readout-key {
+    color: var(--color-terminal-green);
+    font-weight: 600;
+  }
+
+  .readout-name {
+    color: #ffffff;
+    font-weight: 500;
+  }
+
+  .readout-desc {
+    margin-top: 0.35rem;
+    font-family: var(--font-sans);
+    font-size: 0.8125rem;
+    line-height: 1.58;
+    color: var(--color-terminal-muted);
+  }
+
+  .term-footer {
+    padding: 0.7rem 1rem;
+    border-top: 1px solid var(--color-terminal-border);
+    background: var(--color-terminal-bar);
+    font-size: 0.76rem;
+    color: var(--color-terminal-muted);
+  }
+</style>

@@ -1,8 +1,8 @@
 export const siteMeta = {
-  title: 'Airic Work — Agent work, human judgment, business systems',
+  title: 'Airic Work — Model the decisions to scale judgment',
   description:
-    'Airic Work runs background agents guided by decision-centered operating models, brings people into the judgments that need them, and connects to domain applications that own business rules and records.',
-  ogDescription: 'Put agents to work. Bring judgment into focus.',
+    'Airic Work makes professional judgment reusable through decision-centered operating models, reflection from practice, and strict division of responsibility with deterministic domain applications.',
+  ogDescription: 'Model the decisions to scale judgment.',
   githubUrl: 'https://github.com/airicdev',
   workGithubUrl: 'https://github.com/AiricDev/airic-work',
   skillsGithubUrl: 'https://github.com/AiricDev/skills',

@@ -2,7 +2,8 @@
 import MarketingLayout from '@/layouts/MarketingLayout.astro';
 import Nav from '@/components/landing/Nav.astro';
 import Footer from '@/components/landing/Footer.astro';
-import { research } from '@/data/research';
+import JudgmentReuseDiagram from '@/components/landing/JudgmentReuseDiagram.astro';
+import HeroTopology from '@/components/landing/HeroTopology.astro';
 import { siteMeta } from '@/data/landing';
 
 const decisions = [
@@ -15,9 +16,9 @@ const decisions = [
 
 const learningSteps = [
   'Practice',
-  'Recorded experience',
-  'Reflection and validation',
-  'Human review',
+  'Recorded trajectory',
+  'Multi-lens reflection',
+  'Validation and human review',
   'Revised operating model',
 ];
 
@@ -36,159 +37,194 @@ const omePrompt =
       <div class="site-wrap hero-grid">
         <div class="hero-copy">
           <div class="cmd-badge">
-            <span class="prompt-sigil">$</span>
-            <span>airic work --phase 1</span>
+            <span class="prompt-sigil">&gt;_</span>
+            <span>airic-work / phase 1</span>
             <span class="cmd-cursor" aria-hidden="true"></span>
           </div>
-          <h1 class="site-title mt-5">Put agents to work.<br />Bring judgment into focus.</h1>
+          <h1 class="site-title mt-5">Model the decisions<br />to scale judgment.</h1>
           <p class="site-lead mt-6">
-            Background agents guided by a decision-centered operating model. People at the boundaries that need them. Domain systems that enforce the invariants.
+            AI agents can produce more work than people can review. Airic Work makes professional judgment reusable through a decision-centered operating model—built from real practice trajectories and bounded by deterministic domain applications.
           </p>
           <div class="site-actions mt-8">
-            <a href="#how-it-works" class="site-button">Explore Airic Work</a>
+            <a href="#judgment-reuse" class="site-button">Explore the model</a>
             <a href="#skills" class="site-button secondary">Use the skills</a>
             <a href={siteMeta.workGithubUrl} class="site-link">GitHub</a>
           </div>
         </div>
 
-        <figure class="term-window hero-terminal" aria-labelledby="system-caption">
-          <div class="term-chrome">
-            <div class="flex items-center gap-2.5">
-              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="term-title">airic-work — om@v1.4</span>
-            </div>
-            <div class="term-tabs" role="tablist" aria-label="Working model views">
-              <button type="button" role="tab" class="term-tab is-active" data-tab="model" aria-selected="true">
-                model
-              </button>
-              <button type="button" role="tab" class="term-tab" data-tab="trace" aria-selected="false">
-                trace
-              </button>
-            </div>
-          </div>
-
-          <div class="term-body">
-            <div id="panel-model" class="tab-panel">
-              <div class="tui-stack" role="group" aria-label="Three-layer working model">
-                <button type="button" class="tui-layer" data-layer="people" aria-pressed="false">
-                  <div class="tui-layer-top">
-                    <span class="tui-name"><span class="keycap">1</span> People</span>
-                    <span class="tui-tag">authority</span>
-                  </div>
-                  <p class="tui-desc">Boundary decisions and method evolution</p>
-                </button>
-
-                <div class="tui-pipe" aria-hidden="true">
-                  <span>decision context</span>
-                  <span class="tui-arrows">↑↓</span>
-                  <span>your response</span>
-                </div>
-
-                <button type="button" class="tui-layer tui-layer-core is-selected" data-layer="work" aria-pressed="true">
-                  <div class="tui-layer-top">
-                    <span class="tui-name"><span class="keycap">2</span> Airic Work</span>
-                    <span class="tui-tag tui-tag-live">RUNNING</span>
-                  </div>
-                  <p class="tui-desc">Reason, investigate, and act in the background</p>
-                  <div class="tui-om-line">
-                    <span class="tui-green">└─</span> pinned: decision-centered OM (fixed version)
-                  </div>
-                </button>
-
-                <div class="tui-pipe" aria-hidden="true">
-                  <span>business context</span>
-                  <span class="tui-arrows">↑↓</span>
-                  <span>authorized tool calls</span>
-                </div>
-
-                <button type="button" class="tui-layer" data-layer="domain" aria-pressed="false">
-                  <div class="tui-layer-top">
-                    <span class="tui-name"><span class="keycap">3</span> Domain App</span>
-                    <span class="tui-tag">invariants</span>
-                  </div>
-                  <p class="tui-desc">Business invariants, permissions, and records</p>
-                </button>
-              </div>
-
-              <div class="tui-stdout mt-4" aria-live="polite">
-                <div class="stdout-cmd"><span class="tui-green">$</span> <span id="layer-cmd">airic inspect --layer work</span></div>
-                <p id="layer-detail" class="stdout-text">
-                  Executes against a fixed OM version, records trajectories, and escalates only when a case crosses judgment or authority boundaries.
-                </p>
-              </div>
-            </div>
-
-            <div id="panel-trace" class="tab-panel" hidden>
-              <div class="trace-log">
-                <p><span class="tui-muted">$</span> airic worker run --task certlab-204 --om v1.4</p>
-                <p class="trace-line"><span class="tui-muted">09:14:02</span> <span class="tui-green">load</span>   om@v1.4/evidence-equivalence.md</p>
-                <p class="trace-line"><span class="tui-muted">09:14:03</span> <span class="tui-green">mcp</span>    certlab.get_report(TR-204) <span class="tui-muted">ok</span></p>
-                <p class="trace-line"><span class="tui-muted">09:14:04</span> <span class="tui-green">mcp</span>    certlab.diff_config(rev=2) <span class="tui-amber">component_changed</span></p>
-                <p class="trace-line"><span class="tui-muted">09:14:05</span> <span class="tui-amber">pause</span>  boundary: technical equivalence requires expert</p>
-                <p class="trace-line"><span class="tui-muted">09:14:05</span> <span class="tui-amber">raise</span>  Decision Request DR-042 -> inbox</p>
-                <p class="trace-line"><span class="tui-muted">09:14:06</span> <span class="tui-green">next</span>   continuing 3 independent checks...</p>
-                <p class="trace-note mt-4">Illustrative execution trace. Formal confirmation stays in the Domain App.</p>
-              </div>
-            </div>
-          </div>
-
-          <figcaption id="system-caption" class="term-footer">
-            A division of responsibility for operational and adjudicative work.
-          </figcaption>
-        </figure>
+        <HeroTopology />
       </div>
 
-      <div class="site-wrap hero-foot">
-        <span><span class="foot-mark" aria-hidden="true">01</span> Method guides action.</span>
-        <span><span class="foot-mark" aria-hidden="true">02</span> Judgment stays accountable.</span>
-        <span><span class="foot-mark" aria-hidden="true">03</span> Business invariants stay enforced.</span>
+      <nav class="site-wrap hero-foot" aria-label="Core argument">
+        <a href="#judgment-reuse"><span class="foot-mark">01</span> Goal: Judgment reuse</a>
+        <a href="#how-it-works"><span class="foot-mark">02</span> Method: Decision-centered OM</a>
+        <a href="#reflection"><span class="foot-mark">03</span> Evolution: Reflection on trajectories</a>
+        <a href="#reliability"><span class="foot-mark">04</span> Reliability: Domain app boundary</a>
+      </nav>
+    </section>
+
+    <!-- 01. THE GOAL: JUDGMENT REUSE -->
+    <section id="judgment-reuse" class="site-section">
+      <div class="site-wrap">
+        <div class="site-split">
+          <div>
+            <p class="site-meta">01 / the goal: judgment reuse</p>
+            <h2 class="site-heading mt-3">Let professional judgment compound across cases.</h2>
+          </div>
+          <div>
+            <p class="site-lead">
+              Checking every agent output one by one keeps human effort tied to task volume. Scaling human direction requires preserving professional judgment—with its reasons, material scope, and limits—so reviewed decisions guide the cases that follow.
+            </p>
+            <p class="site-copy mt-4">
+              Human institutions already prove this works. Common law courts turn reasoned opinions into precedents that govern matching material facts while distinguishing different ones; growing companies scale beyond a founder’s direct supervision by turning recurring decisions into principles, playbooks, and case stories. Airic Work brings that same compounding mechanism to operational agents.
+            </p>
+          </div>
+        </div>
+
+        <JudgmentReuseDiagram />
       </div>
     </section>
 
+    <!-- 02. THE METHOD: DECISION-CENTERED OPERATING MODEL -->
     <section id="how-it-works" class="site-section">
-      <div class="site-wrap site-split">
-        <div>
-          <h2 class="site-heading">Build the method around decisions.</h2>
-          <p class="site-copy mt-6">
-            Decisions are where professional work concentrates the most knowledge. Facts, standards, organizational priorities, and expert experience come together to determine what can be concluded or done next. A decision-centered Operating Model makes that knowledge reusable across many cases.
-          </p>
-          <p class="site-copy mt-4">
-            Even when surface cases vary endlessly—compliance reviews, customer exceptions, risk triage, or claims—whenever the underlying decision space is bounded and recurring, Decision Models let agents handle variation without brittle step-by-step workflows.
-          </p>
-          <p class="site-pullquote mt-8">
-            One judgment can guide many cases, when its reasons and scope travel with it.
-          </p>
-        </div>
-
-        <div class="spec-window site-sheet">
-          <div class="spec-chrome">
-            <span>om/decision-model.md</span>
-            <span class="spec-badge">pinned version</span>
+      <div class="site-wrap">
+        <div class="site-split">
+          <div>
+            <p class="site-meta">02 / the method: decision-centered operating model</p>
+            <h2 class="site-heading mt-3">Organize the operating model around decisions.</h2>
+            <p class="site-copy mt-5">
+              Decisions are the points of highest knowledge density in professional work. To decide whether evidence is sufficient, which exception applies, or whether a result is good enough, a worker has to connect case facts, domain standards, priorities, and expert experience at once.
+            </p>
+            <p class="site-copy mt-4">
+              Capable agents already know how to investigate, draft, and call tools. What they lack is the local professional basis for judging what the facts warrant. Organizing guidance around recurring Decisions gives agents that basis while leaving execution flexible within explicit boundaries.
+            </p>
           </div>
-          <dl class="model-list">
-            {decisions.map(([key, title, body]) => (
-              <div class="model-row">
-                <dt>
-                  <span class="model-key">{key}:</span>
-                  <span class="sr-only">{title}</span>
-                </dt>
-                <dd>{body}</dd>
-              </div>
-            ))}
-          </dl>
-          <p class="model-footer">
-            Versioned guidance. Relevant knowledge loaded for the work at hand.
-          </p>
+
+          <div class="spec-window site-sheet">
+            <div class="spec-chrome">
+              <span>om/decision-model.md</span>
+              <span class="spec-badge">unit of reuse</span>
+            </div>
+            <dl class="model-list">
+              {decisions.map(([key, title, body]) => (
+                <div class="model-row">
+                  <dt>
+                    <span class="model-key">{key}:</span>
+                    <span class="sr-only">{title}</span>
+                  </dt>
+                  <dd>{body}</dd>
+                </div>
+              ))}
+            </dl>
+            <p class="model-footer">
+              One Decision Model can guide planning, execution, and review across many surface variations.
+            </p>
+          </div>
         </div>
       </div>
     </section>
 
-    <section class="site-section">
+    <!-- 03. EVOLUTION: REFLECTION FROM PRACTICE -->
+    <section id="reflection" class="site-section">
+      <div class="site-wrap">
+        <div class="site-split">
+          <div>
+            <p class="site-meta">03 / evolution: reflection on trajectories</p>
+            <h2 class="site-heading mt-3">Knowledge comes from practice.</h2>
+            <p class="site-lead mt-5">
+              Written instructions only reflect what authors anticipated beforehand. Real operational work—errors, retries, tool quirks, and human corrections—is where tacit domain knowledge surfaces.
+            </p>
+            <p class="site-copy mt-4">
+              Most agent applications keep only the final deliverable and let execution trajectories go to waste. Airic Work preserves full trajectories and applies <strong>configurable reflection lenses</strong> (Reflective Bootstrapping) to examine what reality revealed—turning lived friction into scoped, evidence-grounded Operating Model revisions for human review.
+            </p>
+            <p id="decisions" class="site-copy mt-4">
+              Running workers stay pinned to a fixed OM version and never silently rewrite themselves. When a case hits an unresolved boundary, a lightweight Decision Request captures the human response in context so later reflection has exact evidence to build on.
+            </p>
+          </div>
+
+          <figure class="term-window lens-inspector" aria-labelledby="lens-caption">
+            <div class="term-chrome">
+              <div class="flex items-center gap-2.5">
+                <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span class="term-title">reflection — illustrative export task</span>
+              </div>
+              <span class="tui-green">4 lenses</span>
+            </div>
+
+            <div class="term-body">
+              <div class="deliverable-strip">
+                <span class="tui-muted">deliverable:</span>
+                <span class="deliv-file">report.csv</span>
+                <span class="deliv-note">(succeeds — hides what went wrong)</span>
+              </div>
+
+              <div class="trace-excerpt mt-3">
+                <p class="excerpt-head">what the trajectory actually recorded in practice</p>
+                <p><span class="tui-muted">1.</span> followed documented export steps <span class="tui-amber">-&gt; error</span></p>
+                <p><span class="tui-muted">2.</span> retried export <span class="tui-amber">-&gt; error again</span></p>
+                <p><span class="tui-muted">3.</span> human correction: <span class="tui-green">"select destination explicitly"</span></p>
+                <p><span class="tui-muted">4.</span> selected destination <span class="tui-green">-&gt; export succeeded</span></p>
+              </div>
+
+              <p class="lens-prompt mt-4">Inspect the same trajectory through different lenses:</p>
+              <div class="lens-bar mt-2" role="tablist" aria-label="Reflection lenses">
+                <button type="button" role="tab" class="lens-btn is-active" data-lens="workflow" aria-selected="true">
+                  <span class="keycap">1</span> workflow
+                </button>
+                <button type="button" role="tab" class="lens-btn" data-lens="context" aria-selected="false">
+                  <span class="keycap">2</span> context
+                </button>
+                <button type="button" role="tab" class="lens-btn" data-lens="capability" aria-selected="false">
+                  <span class="keycap">3</span> capability
+                </button>
+                <button type="button" role="tab" class="lens-btn" data-lens="authority" aria-selected="false">
+                  <span class="keycap">4</span> authority
+                </button>
+              </div>
+
+              <div class="lens-output mt-3" aria-live="polite">
+                <p class="lens-q"><span class="tui-green">asks:</span> <span id="lens-question">Was a required step missing from the documented procedure?</span></p>
+                <p class="lens-d mt-2"><span class="tui-amber">lesson:</span> <span id="lens-delta">The export procedure assumed a default target; destination must be selected first.</span></p>
+                <div class="diff-mini mt-3">
+                  <p class="diff-hunk" id="lens-file">@@ om/procedures/export.md @@</p>
+                  <p class="diff-del" id="lens-del">- Run export once the report is generated.</p>
+                  <p class="diff-add" id="lens-add">+ Select the export destination explicitly before running export.</p>
+                </div>
+              </div>
+            </div>
+
+            <figcaption id="lens-caption" class="term-footer">
+              Comparing lenses prevents premature patches—putting each practice-earned lesson in the exact part of the OM where it belongs.
+            </figcaption>
+          </figure>
+        </div>
+
+        <ol class="learning-loop mt-12">
+          {learningSteps.map((step, i) => (
+            <li>
+              <div class="loop-head">
+                <span class="seq-num">[{i + 1}]</span>
+                <span class="loop-flow" aria-hidden="true">{i < learningSteps.length - 1 ? '->' : '↺'}</span>
+              </div>
+              <p>{step}</p>
+            </li>
+          ))}
+        </ol>
+
+        <p class="site-caption mt-5">
+          Build and runtime stay cleanly separated: reflection, validation against independent cases, and Git review happen in the maintainer’s environment through OME, while active executions stay pinned to their fixed OM version.
+        </p>
+      </div>
+    </section>
+
+    <!-- 04. RELIABILITY: DIVISION WITH DOMAIN APPS -->
+    <section id="reliability" class="site-section">
       <div class="site-wrap">
         <div class="max-w-2xl">
-          <h2 class="site-heading">Bounded flexibility. Enforced invariants.</h2>
+          <p class="site-meta">04 / reliability: division with domain apps</p>
+          <h2 class="site-heading mt-3">Uncertain reasoning needs deterministic boundaries.</h2>
           <p class="site-lead mt-5">
-            An agent interprets uncertain situations within a method. A Domain App enforces the business invariants that must hold on every operation. Airic Work brings the two together.
+            Reusable judgment makes agent reasoning sharper, yet LLM reasoning remains probabilistic. High operational reliability comes from separating uncertain judgment from deterministic enforcement.
           </p>
         </div>
 
@@ -196,16 +232,16 @@ const omePrompt =
           <article class="resp-col site-sheet">
             <div class="resp-top">
               <span class="resp-owner">airic-work</span>
-              <span class="resp-role">execution plane</span>
+              <span class="resp-role">uncertain reasoning</span>
             </div>
             <div class="resp-body">
-              <h3 class="site-subheading">Move the work forward.</h3>
+              <h3 class="site-subheading">Interpret cases within the method.</h3>
               <p class="site-copy mt-4">
-                Run a fixed version of the operating model independently in the background. Gather facts through authorized tools, preserve execution trajectories, and escalate only when a case crosses defined judgment or authority boundaries.
+                Run a fixed Operating Model independently in the background. Gather facts through authorized tools, weigh evidence against Decision Models, preserve full trajectories, and escalate whenever judgment or authority boundaries are crossed.
               </p>
               <ul class="resp-list mt-6">
                 <li>Background execution</li>
-                <li>Decision Requests</li>
+                <li>Decision Models</li>
                 <li>Execution trajectories</li>
               </ul>
             </div>
@@ -222,16 +258,16 @@ const omePrompt =
           <article class="resp-col site-sheet">
             <div class="resp-top">
               <span class="resp-owner">domain-app</span>
-              <span class="resp-role">system of record</span>
+              <span class="resp-role">deterministic enforcement</span>
             </div>
             <div class="resp-body">
-              <h3 class="site-subheading">Guard the business truth.</h3>
+              <h3 class="site-subheading">Enforce invariants and own records.</h3>
               <p class="site-copy mt-4">
-                Own business invariants, access rights, versions, and transactions—not rigid step-by-step flows. Interfaces exposed to agents never bypass hard rules; agents gain flexibility strictly inside those boundaries.
+                Own business invariants, permissions, versions, transactions, and formal confirmation. Interfaces exposed to agents check hard rules deterministically on every call—so neither an agent conclusion nor an operating model can bypass business truth.
               </p>
               <ul class="resp-list mt-6">
                 <li>Business invariants</li>
-                <li>Permissions and versions</li>
+                <li>Permissions &amp; versions</li>
                 <li>Authoritative records</li>
               </ul>
             </div>
@@ -239,182 +275,22 @@ const omePrompt =
         </div>
 
         <p class="site-caption mt-9">
-          CertLab is one integration context: it owns certification records and formal confirmation while Airic Work supplies agent execution and decision support. Other domains connect their own applications and specialized tools—such as real-time risk or statistical systems that consume execution trajectories and return live signals as decision context. As high-frequency decision boundaries converge, the same operating model can also inform fast, specialized decision models alongside general reasoning agents.
+          Each domain connects its own authoritative applications and specialized tools—for example, core business systems that own formal records and confirmation, or real-time risk and statistical systems that consume execution trajectories and return live signals as decision context. As high-frequency decision boundaries converge, the same operating model can also inform fast, specialized decision models alongside general reasoning agents.
         </p>
       </div>
     </section>
 
-    <section id="decisions" class="site-section">
-      <div class="site-wrap site-split">
-        <div>
-          <h2 class="site-heading">A question worth your attention.</h2>
-          <p class="site-copy mt-6">
-            The agent advances the work it can. When a part depends on your judgment, it raises a Decision Request with the facts, sources, uncertainty, and options needed to answer.
-          </p>
-          <ol class="work-steps mt-8">
-            <li>
-              <span class="seq-num">[1]</span>
-              <div>
-                <h3>Delegate from the business system.</h3>
-                <p>The task keeps its business context and runs against a fixed version of the operating model.</p>
-              </div>
-            </li>
-            <li>
-              <span class="seq-num">[2]</span>
-              <div>
-                <h3>Answer a concrete question.</h3>
-                <p>Examine the context, give a judgment, add information, or ask for further investigation.</p>
-              </div>
-            </li>
-            <li>
-              <span class="seq-num">[3]</span>
-              <div>
-                <h3>Continue with the context intact.</h3>
-                <p>Your response returns to the relevant work. Other questions can remain open while independent work proceeds.</p>
-              </div>
-            </li>
-          </ol>
-        </div>
-
-        <figure class="term-window brief-tui" aria-labelledby="brief-caption">
-          <div class="term-chrome">
-            <div class="flex items-center gap-2.5">
-              <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span class="term-title">airic inbox — DR-042</span>
-            </div>
-            <span id="brief-status" class="tui-status">NEEDS JUDGMENT</span>
-          </div>
-
-          <div class="term-body">
-            <p class="brief-path">illustrative / certlab / evidence-review</p>
-            <h3 class="brief-question mt-3">
-              Does the supplied evidence cover this equipment configuration?
-            </h3>
-
-            <dl class="brief-facts mt-5">
-              <div>
-                <dt>known</dt>
-                <dd>A test report covers the earlier configuration.</dd>
-              </div>
-              <div>
-                <dt>uncertain</dt>
-                <dd>The current configuration includes a changed component.</dd>
-              </div>
-              <div>
-                <dt>why_ask</dt>
-                <dd>Technical equivalence needs an engineering judgment.</dd>
-              </div>
-            </dl>
-
-            <div class="brief-options mt-5" role="group" aria-label="Illustrative response options">
-              <button
-                type="button"
-                class="brief-option"
-                data-choice="1"
-                data-outcome="worker resumed under om@v1.4 with stated scope attached to DR-042; formal confirmation stays in CertLab"
-              >
-                <span class="flex items-center gap-3">
-                  <span class="keycap">1</span>
-                  <span class="opt-label">Accept within a stated scope</span>
-                </span>
-                <span class="option-cue">select</span>
-              </button>
-              <button
-                type="button"
-                class="brief-option"
-                data-choice="2"
-                data-outcome="verification request logged via authorized tool call; independent checks continue in background"
-              >
-                <span class="flex items-center gap-3">
-                  <span class="keycap">2</span>
-                  <span class="opt-label">Request additional verification</span>
-                </span>
-                <span class="option-cue">select</span>
-              </button>
-              <button
-                type="button"
-                class="brief-option"
-                data-choice="3"
-                data-outcome="worker dispatched to gather component records and update DR-042 when evidence arrives"
-              >
-                <span class="flex items-center gap-3">
-                  <span class="keycap">3</span>
-                  <span class="opt-label">Investigate the change further</span>
-                </span>
-                <span class="option-cue">select</span>
-              </button>
-            </div>
-
-            <div id="brief-feedback" class="brief-stdout mt-4" hidden aria-live="polite">
-              <p class="stdout-line"><span class="tui-green">$</span> <span id="brief-cmd"></span></p>
-              <p class="stdout-line"><span class="tui-green">[ok]</span> <span id="brief-feedback-text"></span></p>
-              <button type="button" id="brief-reset" class="brief-reset mt-2">reset example</button>
-            </div>
-          </div>
-
-          <figcaption id="brief-caption" class="term-footer">
-            Illustrative example. A response informs the next step; formal assessment confirmation stays in the business system.
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="site-section">
-      <div class="site-wrap">
-        <div class="site-split">
-          <div>
-            <h2 class="site-heading">Let experience improve the method.</h2>
-            <p class="site-lead mt-5">
-              Traditional systems record only the outcome of a human decision. Airic Work preserves trajectories and decision episodes—keeping reasons and applicability bounds intact.
-            </p>
-            <p class="site-copy mt-4">
-              Build and runtime stay cleanly separated. Running workers apply a fixed OM version without rewriting it; maintainers and experts inspect recorded experience, validate candidate changes, and promote adopted revisions through Git review.
-            </p>
-          </div>
-
-          <div class="term-window diff-preview" aria-label="Illustrative Operating Model revision diff">
-            <div class="term-chrome">
-              <span class="term-title">git diff om@v1.4..om@v1.5</span>
-              <span>reviewed via OME</span>
-            </div>
-            <div class="term-body diff-lines">
-              <p class="diff-hunk">@@ om/decisions/evidence-equivalence.md @@</p>
-              <p class="diff-ctx">  boundary: escalate when component revision diverges</p>
-              <p class="diff-del">- scope: accept prior test report if housing matches</p>
-              <p class="diff-add">+ scope: prior report covers unchanged sub-assemblies only</p>
-              <p class="diff-add">+ precedent: DR-042 (requires engineering equivalence note)</p>
-              <p class="diff-ctx mt-3 tui-muted"># active workers stay pinned to om@v1.4 until next task</p>
-            </div>
-          </div>
-        </div>
-
-        <ol class="learning-loop mt-12">
-          {learningSteps.map((step, i) => (
-            <li>
-              <div class="loop-head">
-                <span class="seq-num">[{i + 1}]</span>
-                <span class="loop-flow" aria-hidden="true">{i < learningSteps.length - 1 ? '->' : '↺'}</span>
-              </div>
-              <p>{step}</p>
-            </li>
-          ))}
-        </ol>
-
-        <p class="site-caption mt-6">
-          Airic Work separates method engineering (building and evolving the OM through OME) from independent execution (running a fixed OM version and escalating exceptions). Future tasks adopt reviewed versions while active executions remain pinned to their original method.
-        </p>
-      </div>
-    </section>
-
+    <!-- 05. PUT IT TO WORK: OME & WORKER SKILLS -->
     <section id="skills" class="site-section">
       <div class="site-wrap">
         <div class="site-split">
           <div>
-            <h2 class="site-heading">Two skills. Construct and run the OM.</h2>
+            <p class="site-meta">in practice / open skills</p>
+            <h2 class="site-heading mt-3">Two skills. Construct and run the OM.</h2>
           </div>
           <div>
             <p class="site-lead">
-              Airic Work’s methodology is packaged as two complementary skills: OME for building and evolving a decision-centered Operating Model, and Worker for applying a fixed version to delegated work.
+              Airic Work packages this division into two complementary skills: OME for building and evolving a decision-centered Operating Model through reflection, and Worker for applying a fixed version to delegated work.
             </p>
             <p class="site-copy mt-4">
               Both live in the Airic Work repository and can be used directly in your own workspace or adapted to another agent host.
@@ -473,11 +349,11 @@ const omePrompt =
                 <p>Load relevant Decisions, obtain current facts through authorized tools, and verify business effects while Domain Apps retain ownership of invariants and authoritative records.</p>
               </div>
               <div>
-                <h4>Ask for the judgment that matters</h4>
-                <p>When facts, professional judgment, or authorization are missing, raise one concrete Decision Request with full context, continue independent work, and resume when a response arrives.</p>
+                <h4>Escalate unresolved boundaries</h4>
+                <p>When facts, professional judgment, or authorization are missing, ask one concrete question with full context, continue independent work, and resume when a response arrives.</p>
               </div>
               <div>
-                <h4>Preserve the basis for learning</h4>
+                <h4>Preserve trajectories for reflection</h4>
                 <p>Keep actual responses, sources, scope, uncertainty, and outcomes intact. Worker never silently rewrites its fixed OM—maintainers bring evidence back to OME.</p>
               </div>
             </div>
@@ -501,7 +377,7 @@ const omePrompt =
               </p>
               <div class="site-actions mt-5">
                 <a class="ws-link" href={`${siteMeta.workGithubUrl}/archive/refs/heads/main.zip`}>Download repository ZIP</a>
-                <a class="ws-link" href="/research/judgment-reuse/">Read Judgment Reuse</a>
+                <a class="ws-link" href="/research/">Read the research</a>
               </div>
               <p class="ws-note mt-5">
                 Both skill sources are currently written in Chinese. The overview here is in English.
@@ -531,37 +407,13 @@ const omePrompt =
       </div>
     </section>
 
-    <section class="site-section">
-      <div class="site-wrap">
-        <div class="flex flex-wrap items-end justify-between gap-6">
-          <div class="max-w-2xl">
-            <h2 class="site-heading">Three lines of inquiry. A shared foundation.</h2>
-          </div>
-          <a class="site-link" href="/research/">All research</a>
-        </div>
-        <p class="site-copy mt-5">
-          Reflective Bootstrapping informs how methods evolve. The Attention Cycle informs how people protect their focus. Judgment Reuse explains why Decisions are the core of a reusable operating model. Airic Work combines these ideas with background execution and authoritative domain applications.
-        </p>
-        <div class="mt-10">
-          {research.map((item) => (
-            <article class="site-research-row">
-              <h3><a href={item.href}>{item.title}</a></h3>
-              <p class="site-copy">{item.contribution}</p>
-              <a class="site-link" href={item.href}>
-                Read overview<span class="sr-only"> of {item.title}</span>
-              </a>
-            </article>
-          ))}
-        </div>
-      </div>
-    </section>
-
+    <!-- CLOSING -->
     <section class="site-section no-border">
       <div class="site-wrap site-split">
         <div>
           <h2 class="site-heading">The first phase is built. The work continues.</h2>
           <p class="site-copy mt-5">
-            The core execution and decision collaboration are implemented, with a bounded live-agent integration exercised against CertLab. Broader deployment and domain validation are the next steps.
+            The core execution and decision collaboration are implemented, with a bounded live-agent integration exercised against an internal domain application. Broader deployment and domain validation are the next steps.
           </p>
           <a class="site-button mt-8" href="mailto:hello@airic.dev">Talk about your domain</a>
         </div>
@@ -586,101 +438,64 @@ const omePrompt =
 </MarketingLayout>
 
 <script>
-  const tabs = document.querySelectorAll<HTMLButtonElement>('[data-tab]');
-  const panelModel = document.querySelector<HTMLDivElement>('#panel-model');
-  const panelTrace = document.querySelector<HTMLDivElement>('#panel-trace');
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      const target = tab.dataset.tab;
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle('is-active', active);
-        t.setAttribute('aria-selected', String(active));
-      });
-      if (panelModel && panelTrace) {
-        panelModel.hidden = target !== 'model';
-        panelTrace.hidden = target !== 'trace';
-      }
-    });
-  });
-
-  const layerNotes: Record<string, { cmd: string; text: string }> = {
-    people: {
-      cmd: 'airic inspect --layer people',
-      text: 'Steps in at judgment and authority boundaries via Decision Briefs, and reviews candidate Operating Model revisions before adoption.',
+  const lensData: Record<
+    string,
+    { question: string; delta: string; file: string; del: string; add: string }
+  > = {
+    workflow: {
+      question: 'Was a required step missing from the documented procedure?',
+      delta: 'The export procedure assumed a default target; destination must be selected first.',
+      file: '@@ om/procedures/export.md @@',
+      del: '- Run export once the report is generated.',
+      add: '+ Select the export destination explicitly before running export.',
     },
-    work: {
-      cmd: 'airic inspect --layer work',
-      text: 'Executes against a fixed OM version, records trajectories, and escalates only when a case crosses judgment or authority boundaries.',
+    context: {
+      question: 'Did the right rule already exist, just never get loaded into context?',
+      delta: 'The destination rule lived in an unlinked note; fix routing instead of duplicating text.',
+      file: '@@ om/root.md @@',
+      del: '- export tasks -> load om/procedures/export.md',
+      add: '+ export tasks -> load om/procedures/export.md + om/notes/export-targets.md',
     },
-    domain: {
-      cmd: 'airic inspect --layer domain',
-      text: 'Remains the system of record—owning business invariants, permissions, versions, and formal confirmation behind authorized tool calls.',
+    capability: {
+      question: 'Did a tool constraint or unclear error message cause the retries?',
+      delta: 'The export tool failed with a generic error instead of naming the missing target field.',
+      file: '@@ feedback/domain-tools.md @@',
+      del: '- export_report(): returns generic 400 when target is omitted',
+      add: '+ request: validate target explicitly and return required destination list',
+    },
+    authority: {
+      question: 'Does choosing the destination cross an ownership or policy boundary?',
+      delta: 'External export destinations are not routine; confirm destination with the case owner.',
+      file: '@@ om/decisions/export-policy.md @@',
+      del: '- boundary: agent may export any completed report autonomously',
+      add: '+ boundary: confirm destination with owner before exporting outside workspace',
     },
   };
 
-  const layerButtons = document.querySelectorAll<HTMLButtonElement>('[data-layer]');
-  const layerCmd = document.querySelector<HTMLSpanElement>('#layer-cmd');
-  const layerDetail = document.querySelector<HTMLParagraphElement>('#layer-detail');
+  const lensBtns = document.querySelectorAll<HTMLButtonElement>('[data-lens]');
+  const lensQuestion = document.querySelector<HTMLSpanElement>('#lens-question');
+  const lensDelta = document.querySelector<HTMLSpanElement>('#lens-delta');
+  const lensFile = document.querySelector<HTMLParagraphElement>('#lens-file');
+  const lensDel = document.querySelector<HTMLParagraphElement>('#lens-del');
+  const lensAdd = document.querySelector<HTMLParagraphElement>('#lens-add');
 
-  layerButtons.forEach((btn) => {
+  lensBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      const key = btn.dataset.layer ?? 'work';
-      layerButtons.forEach((item) => {
-        const active = item === btn;
-        item.classList.toggle('is-selected', active);
-        item.setAttribute('aria-pressed', String(active));
+      const key = btn.dataset.lens ?? 'workflow';
+      lensBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
       });
-      const entry = layerNotes[key];
-      if (entry && layerCmd && layerDetail) {
-        layerCmd.textContent = entry.cmd;
-        layerDetail.textContent = entry.text;
+      const data = lensData[key];
+      if (data && lensQuestion && lensDelta && lensFile && lensDel && lensAdd) {
+        lensQuestion.textContent = data.question;
+        lensDelta.textContent = data.delta;
+        lensFile.textContent = data.file;
+        lensDel.textContent = data.del;
+        lensAdd.textContent = data.add;
       }
     });
-  });
-
-  const briefOptions = document.querySelectorAll<HTMLButtonElement>('.brief-option');
-  const briefStatus = document.querySelector<HTMLSpanElement>('#brief-status');
-  const briefFeedback = document.querySelector<HTMLDivElement>('#brief-feedback');
-  const briefCmd = document.querySelector<HTMLSpanElement>('#brief-cmd');
-  const briefFeedbackText = document.querySelector<HTMLSpanElement>('#brief-feedback-text');
-  const briefReset = document.querySelector<HTMLButtonElement>('#brief-reset');
-
-  briefOptions.forEach((opt) => {
-    opt.addEventListener('click', () => {
-      const choice = opt.dataset.choice ?? '1';
-      briefOptions.forEach((item) => {
-        const chosen = item === opt;
-        item.classList.toggle('is-chosen', chosen);
-        const cue = item.querySelector('.option-cue');
-        if (cue) cue.textContent = chosen ? 'selected' : 'select';
-      });
-      if (briefStatus) {
-        briefStatus.textContent = 'RECORDED';
-        briefStatus.classList.add('is-recorded');
-      }
-      if (briefFeedback && briefCmd && briefFeedbackText) {
-        briefCmd.textContent = `airic respond DR-042 --choice ${choice}`;
-        briefFeedbackText.textContent = opt.dataset.outcome ?? '';
-        briefFeedback.hidden = false;
-      }
-    });
-  });
-
-  briefReset?.addEventListener('click', () => {
-    briefOptions.forEach((item) => {
-      item.classList.remove('is-chosen');
-      const cue = item.querySelector('.option-cue');
-      if (cue) cue.textContent = 'select';
-    });
-    if (briefStatus) {
-      briefStatus.textContent = 'NEEDS JUDGMENT';
-      briefStatus.classList.remove('is-recorded');
-    }
-    if (briefFeedback) {
-      briefFeedback.hidden = true;
-    }
   });
 
   document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((btn) => {
@@ -719,180 +534,29 @@ const omePrompt =
   }
 
   .hero-foot {
-    display: flex;
-    justify-content: space-between;
-    gap: 1.5rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
     margin-top: clamp(3rem, 5.5vw, 4.5rem);
     padding-block: 1.2rem;
     border-top: 1px solid var(--color-border-strong);
     background: var(--color-background);
     font-family: var(--font-mono);
-    font-size: 0.78rem;
+    font-size: 0.76rem;
+  }
+
+  .hero-foot a {
     color: var(--color-muted-foreground);
+    transition: color 0.14s ease;
+  }
+
+  .hero-foot a:hover {
+    color: var(--color-accent);
   }
 
   .foot-mark {
     color: var(--color-accent);
-    margin-right: 0.4rem;
-  }
-
-  /* Hero Terminal */
-  .term-tabs {
-    display: inline-flex;
-    gap: 0.25rem;
-  }
-
-  .term-tab {
-    padding: 0.2rem 0.55rem;
-    border: 1px solid transparent;
-    border-radius: 3px;
-    background: transparent;
-    color: var(--color-terminal-muted);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    cursor: pointer;
-    transition: color 0.14s ease, border-color 0.14s ease, background-color 0.14s ease;
-  }
-
-  .term-tab:hover {
-    color: var(--color-terminal-text);
-  }
-
-  .term-tab.is-active {
-    border-color: var(--color-terminal-border);
-    background: var(--color-terminal);
-    color: var(--color-terminal-green);
-  }
-
-  .tui-stack {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .tui-layer {
-    width: 100%;
-    text-align: left;
-    padding: 0.85rem 1rem;
-    border: 1px solid var(--color-terminal-border);
-    border-radius: 5px;
-    background: rgba(255, 255, 255, 0.025);
-    color: var(--color-terminal-text);
-    cursor: pointer;
-    transition: border-color 0.14s ease, background-color 0.14s ease;
-  }
-
-  .tui-layer:hover {
-    border-color: var(--color-terminal-green);
-  }
-
-  .tui-layer.is-selected {
-    border-color: var(--color-terminal-green);
-    background: rgba(69, 208, 158, 0.09);
-  }
-
-  .tui-layer-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-  }
-
-  .tui-name {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    font-family: var(--font-sans);
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: #ffffff;
-  }
-
-  .tui-tag {
-    font-size: 0.7rem;
-    color: var(--color-terminal-muted);
-  }
-
-  .tui-tag-live {
-    color: var(--color-terminal-green);
-    border: 1px solid rgba(69, 208, 158, 0.35);
-    padding: 0.1rem 0.4rem;
-    border-radius: 3px;
-  }
-
-  .tui-desc {
-    margin-top: 0.35rem;
-    font-family: var(--font-sans);
-    font-size: 0.8rem;
-    line-height: 1.45;
-    color: var(--color-terminal-muted);
-  }
-
-  .tui-om-line {
-    margin-top: 0.6rem;
-    padding-top: 0.55rem;
-    border-top: 1px dashed var(--color-terminal-border);
-    font-size: 0.74rem;
-    color: var(--color-terminal-text);
-  }
-
-  .tui-pipe {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 0.65rem;
-    padding-block: 0.45rem;
-    font-size: 0.7rem;
-    color: var(--color-terminal-muted);
-  }
-
-  .tui-pipe span:first-child {
-    text-align: right;
-  }
-
-  .tui-arrows {
-    color: var(--color-terminal-green);
-    font-weight: 600;
-  }
-
-  .tui-stdout {
-    padding: 0.8rem 0.9rem;
-    border: 1px solid var(--color-terminal-border);
-    border-radius: 4px;
-    background: #0d1210;
-    font-size: 0.75rem;
-    line-height: 1.6;
-  }
-
-  .stdout-cmd {
-    color: var(--color-terminal-text);
-  }
-
-  .stdout-text {
-    margin-top: 0.3rem;
-    font-family: var(--font-sans);
-    font-size: 0.8125rem;
-    color: var(--color-terminal-muted);
-  }
-
-  .trace-log {
-    font-size: 0.76rem;
-    line-height: 1.8;
-    color: var(--color-terminal-text);
-    min-height: 19rem;
-  }
-
-  .trace-line {
-    margin-top: 0.25rem;
-    white-space: pre-wrap;
-    overflow-wrap: anywhere;
-  }
-
-  .trace-note {
-    padding-top: 0.85rem;
-    border-top: 1px solid var(--color-terminal-border);
-    font-family: var(--font-sans);
-    font-size: 0.78rem;
-    color: var(--color-terminal-muted);
+    margin-right: 0.35rem;
   }
 
   .tui-green {
@@ -915,7 +579,7 @@ const omePrompt =
     color: var(--color-terminal-muted);
   }
 
-  /* Spec sheets */
+  /* 02. Spec sheets & comparison */
   .spec-window {
     overflow: hidden;
   }
@@ -966,7 +630,160 @@ const omePrompt =
     color: var(--color-muted-foreground);
   }
 
-  /* Responsibilities */
+  /* 03. Multi-lens Trajectory Reflection Inspector */
+  .deliverable-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.45rem;
+    padding: 0.55rem 0.85rem;
+    border: 1px dashed var(--color-terminal-border);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 0.74rem;
+  }
+
+  .deliv-file {
+    color: #ffffff;
+    font-weight: 600;
+  }
+
+  .deliv-note {
+    font-family: var(--font-sans);
+    font-size: 0.76rem;
+    color: var(--color-terminal-muted);
+  }
+
+  .lens-prompt {
+    font-family: var(--font-sans);
+    font-size: 0.78rem;
+    color: var(--color-terminal-muted);
+  }
+
+  .trace-excerpt {
+    padding: 0.85rem 0.95rem;
+    border: 1px solid var(--color-terminal-border);
+    border-radius: 4px;
+    background: #0d1210;
+    font-size: 0.74rem;
+    line-height: 1.75;
+  }
+
+  .excerpt-head {
+    color: var(--color-terminal-muted);
+    margin-bottom: 0.3rem;
+    padding-bottom: 0.3rem;
+    border-bottom: 1px dashed var(--color-terminal-border);
+  }
+
+  .lens-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+  }
+
+  .lens-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.36rem 0.65rem;
+    border: 1px solid var(--color-terminal-border);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--color-terminal-muted);
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    cursor: pointer;
+    transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+  }
+
+  .lens-btn:hover {
+    border-color: var(--color-terminal-green);
+    color: #ffffff;
+  }
+
+  .lens-btn.is-active {
+    border-color: var(--color-terminal-green);
+    background: rgba(69, 208, 158, 0.12);
+    color: #ffffff;
+  }
+
+  .lens-output {
+    padding: 0.95rem;
+    border: 1px solid var(--color-terminal-border);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 0.78rem;
+    line-height: 1.65;
+  }
+
+  .lens-q,
+  .lens-d {
+    color: var(--color-terminal-text);
+  }
+
+  .diff-mini {
+    padding: 0.75rem 0.85rem;
+    border-radius: 4px;
+    background: #0d1210;
+    border: 1px solid var(--color-terminal-border);
+    font-size: 0.74rem;
+    line-height: 1.75;
+    overflow-x: auto;
+  }
+
+  .diff-hunk {
+    color: var(--color-terminal-amber);
+    margin-bottom: 0.25rem;
+  }
+
+  .diff-del {
+    color: var(--color-terminal-red);
+    background: rgba(240, 123, 123, 0.1);
+    padding-inline: 0.3rem;
+    border-radius: 2px;
+  }
+
+  .diff-add {
+    color: var(--color-terminal-green);
+    background: rgba(69, 208, 158, 0.1);
+    padding-inline: 0.3rem;
+    border-radius: 2px;
+  }
+
+  .learning-loop {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding-block: 1.4rem;
+    border-block: 1px solid var(--color-border-strong);
+  }
+
+  .loop-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .loop-flow {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--color-border-strong);
+  }
+
+  .learning-loop li:last-child .loop-flow {
+    color: var(--color-accent);
+  }
+
+  .learning-loop p {
+    margin-top: 0.65rem;
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--color-foreground);
+  }
+
+  /* 04. Responsibilities */
   .responsibilities {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
@@ -1052,223 +869,7 @@ const omePrompt =
     margin-bottom: 0.15rem;
   }
 
-  /* Human collaboration steps & TUI Decision Brief */
-  .work-steps {
-    display: grid;
-    gap: 1.4rem;
-  }
-
-  .work-steps li {
-    display: grid;
-    grid-template-columns: 2.2rem 1fr;
-    gap: 0.75rem;
-    align-items: baseline;
-  }
-
-  .work-steps h3 {
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: var(--color-foreground);
-  }
-
-  .work-steps p {
-    margin-top: 0.25rem;
-    font-size: 0.9rem;
-    line-height: 1.65;
-    color: var(--color-muted-foreground);
-    max-width: 50ch;
-  }
-
-  .tui-status {
-    padding: 0.14rem 0.5rem;
-    border: 1px solid rgba(240, 185, 77, 0.45);
-    border-radius: 3px;
-    color: var(--color-terminal-amber);
-    font-size: 0.68rem;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-  }
-
-  .tui-status.is-recorded {
-    border-color: rgba(69, 208, 158, 0.5);
-    color: var(--color-terminal-green);
-  }
-
-  .brief-path {
-    font-size: 0.74rem;
-    color: var(--color-terminal-muted);
-  }
-
-  .brief-question {
-    font-family: var(--font-sans);
-    font-size: 1.3rem;
-    line-height: 1.3;
-    letter-spacing: -0.02em;
-    font-weight: 600;
-    color: #ffffff;
-  }
-
-  .brief-facts {
-    display: grid;
-    gap: 0.65rem;
-    padding-block: 0.95rem;
-    border-block: 1px dashed var(--color-terminal-border);
-  }
-
-  .brief-facts > div {
-    display: grid;
-    grid-template-columns: 5.5rem 1fr;
-    gap: 0.75rem;
-    align-items: baseline;
-  }
-
-  .brief-facts dt {
-    font-size: 0.74rem;
-    color: var(--color-terminal-green);
-  }
-
-  .brief-facts dd {
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    line-height: 1.5;
-    color: var(--color-terminal-text);
-  }
-
-  .brief-options {
-    display: grid;
-    gap: 0.5rem;
-  }
-
-  .brief-option {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    padding: 0.65rem 0.8rem;
-    border: 1px solid var(--color-terminal-border);
-    border-radius: 4px;
-    background: rgba(255, 255, 255, 0.025);
-    color: var(--color-terminal-text);
-    text-align: left;
-    cursor: pointer;
-    transition: border-color 0.14s ease, background-color 0.14s ease;
-  }
-
-  .brief-option:hover {
-    border-color: var(--color-terminal-green);
-    background: rgba(69, 208, 158, 0.07);
-  }
-
-  .brief-option.is-chosen {
-    border-color: var(--color-terminal-green);
-    background: rgba(69, 208, 158, 0.14);
-  }
-
-  .opt-label {
-    font-family: var(--font-sans);
-    font-size: 0.86rem;
-    font-weight: 500;
-  }
-
-  .option-cue {
-    font-size: 0.72rem;
-    color: var(--color-terminal-green);
-    flex-shrink: 0;
-  }
-
-  .brief-stdout {
-    padding: 0.8rem 0.9rem;
-    border: 1px solid var(--color-terminal-border);
-    border-radius: 4px;
-    background: #0d1210;
-    font-size: 0.75rem;
-    line-height: 1.65;
-  }
-
-  .stdout-line {
-    overflow-wrap: anywhere;
-  }
-
-  .brief-reset {
-    padding: 0;
-    border: 0;
-    background: transparent;
-    color: var(--color-terminal-muted);
-    font-family: var(--font-mono);
-    font-size: 0.72rem;
-    text-decoration: underline;
-    text-underline-offset: 0.22rem;
-    cursor: pointer;
-  }
-
-  .brief-reset:hover {
-    color: #ffffff;
-  }
-
-  /* Git diff block & Learning loop */
-  .diff-lines {
-    font-size: 0.77rem;
-    line-height: 1.8;
-    overflow-x: auto;
-  }
-
-  .diff-hunk {
-    color: var(--color-terminal-amber);
-    margin-bottom: 0.35rem;
-  }
-
-  .diff-ctx {
-    color: var(--color-terminal-muted);
-  }
-
-  .diff-del {
-    color: var(--color-terminal-red);
-    background: rgba(240, 123, 123, 0.1);
-    padding-inline: 0.35rem;
-    border-radius: 2px;
-  }
-
-  .diff-add {
-    color: var(--color-terminal-green);
-    background: rgba(69, 208, 158, 0.1);
-    padding-inline: 0.35rem;
-    border-radius: 2px;
-  }
-
-  .learning-loop {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.25rem;
-    padding-block: 1.5rem;
-    border-block: 1px solid var(--color-border-strong);
-  }
-
-  .loop-head {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .loop-flow {
-    font-family: var(--font-mono);
-    font-size: 0.82rem;
-    color: var(--color-border-strong);
-  }
-
-  .learning-loop li:last-child .loop-flow {
-    color: var(--color-accent);
-  }
-
-  .learning-loop p {
-    margin-top: 0.65rem;
-    font-size: 0.94rem;
-    font-weight: 600;
-    line-height: 1.4;
-    color: var(--color-foreground);
-  }
-
-  /* Skills */
+  /* 05. Skills */
   .skills-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1428,7 +1029,11 @@ const omePrompt =
   @media (max-width: 1023px) {
     .hero-grid {
       grid-template-columns: 1fr;
-      gap: 2.75rem;
+      gap: 2.25rem;
+    }
+
+    .hero-foot {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .responsibilities {
@@ -1449,9 +1054,10 @@ const omePrompt =
   }
 
   @media (max-width: 767px) {
-    .hero-foot {
-      flex-direction: column;
-      gap: 0.5rem;
+    .hero-foot,
+    .skills-grid,
+    .workspace-grid {
+      grid-template-columns: 1fr;
     }
 
     .model-row {
@@ -1483,11 +1089,6 @@ const omePrompt =
 
     .learning-loop p {
       margin-top: 0;
-    }
-
-    .skills-grid,
-    .workspace-grid {
-      grid-template-columns: 1fr;
     }
 
     .workspace-grid {
