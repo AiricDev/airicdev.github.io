@@ -3,27 +3,27 @@ import Logo from '@/components/Logo.astro';
 import { siteMeta } from '@/data/landing';
 const year = new Date().getFullYear();
 ---
-<footer class="border-t border-border bg-background">
-  <div class="site-wrap py-14">
-    <div class="flex flex-col justify-between gap-10 sm:flex-row sm:items-start">
+<footer class="border-t border-foreground/15 bg-background">
+  <div class="site-wrap py-12">
+    <div class="flex flex-col justify-between gap-8 sm:flex-row sm:items-start">
       <div>
         <Logo size="sm" />
-        <p class="mt-3.5 max-w-xs text-sm leading-relaxed text-muted-foreground">
+        <p class="mt-3 max-w-xs text-sm leading-relaxed text-muted-foreground">
           Methods for operational judgment and exploratory knowledge work.
         </p>
       </div>
-      <nav aria-label="Footer navigation" class="flex flex-wrap content-start gap-x-7 gap-y-3 text-sm">
-        <a href="/" class="text-muted-foreground transition-colors hover:text-foreground">Airic Work</a>
-        <a href="/skills/" class="text-muted-foreground transition-colors hover:text-foreground">Airic Skills</a>
-        <a href="/research/" class="text-muted-foreground transition-colors hover:text-foreground">Research</a>
-        <a href={siteMeta.workGithubUrl} class="text-muted-foreground transition-colors hover:text-foreground">Airic Work on GitHub</a>
-        <a href={siteMeta.skillsGithubUrl} class="text-muted-foreground transition-colors hover:text-foreground">Airic Skills on GitHub</a>
-        <a href="mailto:hello@airic.dev" class="text-muted-foreground transition-colors hover:text-foreground">Contact</a>
+      <nav aria-label="Footer navigation" class="flex flex-wrap content-start gap-x-6 gap-y-3 font-mono text-xs">
+        <a href="/" class="text-muted-foreground transition-colors hover:text-accent">Airic Work</a>
+        <a href="/skills/" class="text-muted-foreground transition-colors hover:text-accent">Airic Skills</a>
+        <a href="/research/" class="text-muted-foreground transition-colors hover:text-accent">Research</a>
+        <a href={siteMeta.workGithubUrl} class="text-muted-foreground transition-colors hover:text-accent">airic-work</a>
+        <a href={siteMeta.skillsGithubUrl} class="text-muted-foreground transition-colors hover:text-accent">skills</a>
+        <a href="mailto:hello@airic.dev" class="text-muted-foreground transition-colors hover:text-accent">hello@airic.dev</a>
       </nav>
     </div>
-    <div class="mt-12 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 text-xs text-muted-foreground">
+    <div class="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6 font-mono text-xs text-muted-foreground">
       <p>© {year} Airic</p>
-      <p>Methods evolve through practice.</p>
+      <p>status: methods evolve through practice</p>
     </div>
   </div>
 </footer>

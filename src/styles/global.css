@@ -4,14 +4,14 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-display: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-display: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 10px;
-  --radius-xl: 14px;
+  --radius-sm: 3px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+  --radius-xl: 10px;
 
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -29,6 +29,14 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-deep: var(--accent-deep);
   --color-accent-soft: var(--accent-soft);
+  --color-terminal: var(--terminal);
+  --color-terminal-bar: var(--terminal-bar);
+  --color-terminal-border: var(--terminal-border);
+  --color-terminal-text: var(--terminal-text);
+  --color-terminal-muted: var(--terminal-muted);
+  --color-terminal-green: var(--terminal-green);
+  --color-terminal-amber: var(--terminal-amber);
+  --color-terminal-red: var(--terminal-red);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
   --color-border: var(--border);
@@ -38,30 +46,40 @@
 }
 
 :root {
-  /* Core palette: Mineral Paper & Archival Pine */
-  --ground: #f8f9f7;
-  --surface: #ffffff;
-  --surface-subtle: #eef1ee;
-  --ink: #121614;
-  --ink-muted: #525d57;
-  --pine: #185443;
-  --pine-deep: #103429;
-  --pine-soft: #e7f0ec;
-  --rule: #dce1dd;
-  --rule-strong: #b8c3bc;
+  /* Core palette: Engineering Bench & Dark TUI Instruments */
+  --bench: #f2f4f0;
+  --sheet: #ffffff;
+  --recess: #e7ebe5;
+  --ink: #131917;
+  --ink-muted: #4c5852;
+  --pine: #176b52;
+  --pine-deep: #0f3f31;
+  --pine-soft: #dff0e9;
+  --rule: #d3dad3;
+  --rule-strong: #9aa79f;
 
-  --background: var(--ground);
+  /* Authentic dark terminal palette */
+  --terminal: #131917;
+  --terminal-bar: #1c2421;
+  --terminal-border: #2c3833;
+  --terminal-text: #e8efea;
+  --terminal-muted: #8fa197;
+  --terminal-green: #45d09e;
+  --terminal-amber: #f0b94d;
+  --terminal-red: #f07b7b;
+
+  --background: var(--bench);
   --foreground: var(--ink);
-  --card: var(--surface);
+  --card: var(--sheet);
   --card-foreground: var(--ink);
-  --popover: var(--surface);
+  --popover: var(--sheet);
   --popover-foreground: var(--ink);
 
   --primary: var(--ink);
   --primary-foreground: #ffffff;
-  --secondary: var(--surface-subtle);
+  --secondary: var(--recess);
   --secondary-foreground: var(--ink);
-  --muted: var(--surface-subtle);
+  --muted: var(--recess);
   --muted-foreground: var(--ink-muted);
 
   --accent: var(--pine);
@@ -100,6 +118,7 @@
 
   code,
   pre,
+  kbd,
   .font-mono {
     font-family: var(--font-mono);
   }

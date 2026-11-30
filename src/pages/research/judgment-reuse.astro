@@ -4,11 +4,11 @@ import Nav from '@/components/landing/Nav.astro';
 import Footer from '@/components/landing/Footer.astro';
 
 const deposit = [
-  ['Decision and reasons', 'What was decided, and which considerations made that decision appropriate?'],
-  ['Material facts and scope', 'Which facts define the class of cases this judgment can govern?'],
-  ['Supporting evidence', 'Which sources allow someone to examine the decision again?'],
-  ['Accountable owner', 'Who has the standing to decide, and who answers for this guidance?'],
-  ['Revisit conditions', 'What would call for narrowing, replacing, or withdrawing the judgment?'],
+  ['decision', 'Decision and reasons', 'What was decided, and which considerations made that decision appropriate?'],
+  ['scope', 'Material facts and scope', 'Which facts define the class of cases this judgment can govern?'],
+  ['evidence', 'Supporting evidence', 'Which sources allow someone to examine the decision again?'],
+  ['owner', 'Accountable owner', 'Who has the standing to decide, and who answers for this guidance?'],
+  ['revisit', 'Revisit conditions', 'What would call for narrowing, replacing, or withdrawing the judgment?'],
 ];
 
 const requirements = [
@@ -44,10 +44,10 @@ const cycleSteps = [
   <Nav />
   <main id="main-content" class="site-page">
     <article>
-      <header class="site-section">
+      <header class="site-section research-hero">
         <div class="site-wrap">
           <a class="site-link" href="/research/">All research</a>
-          <p class="site-meta mt-8">Research overview, position paper, draft</p>
+          <p class="site-meta mt-7">./research/judgment-reuse (position paper, draft)</p>
           <h1 class="site-title mt-4">Judgment Reuse</h1>
           <p class="site-lead mt-5">Make professional judgment available to future work.</p>
           <p class="site-copy mt-4">
@@ -59,7 +59,7 @@ const cycleSteps = [
 
       <section class="site-section">
         <div class="site-wrap site-essay-grid">
-          <p class="site-essay-label">The central idea</p>
+          <p class="site-essay-label">central idea</p>
           <div>
             <h2 class="site-heading">Decisions are where knowledge concentrates.</h2>
             <p class="site-copy mt-5">
@@ -72,7 +72,7 @@ const cycleSteps = [
               A Decision Model organizes the criteria, reasoning, context dependencies, precedents, and limits for a recurring judgment problem. The same model can guide planning, execution, and review, even when an agent changes how it produces a result.
             </p>
             <aside class="case-example mt-8">
-              <p class="site-meta">Illustrative writing case from the paper</p>
+              <p class="site-meta">illustrative writing case from the paper</p>
               <p class="site-copy mt-3">
                 An internal brief compares two suppliers. One delivers faster, but its performance evidence comes from its own tests; a cost item is missing for the other. Judging what recommendation the brief can support brings together source quality, cost uncertainty, the reader’s purpose, and acceptable risk. A useful next-investigation brief may still be insufficient for a purchase commitment.
               </p>
@@ -83,7 +83,7 @@ const cycleSteps = [
 
       <section class="site-section">
         <div class="site-wrap site-essay-grid">
-          <p class="site-essay-label">Discovering Decisions</p>
+          <p class="site-essay-label">discovery</p>
           <div>
             <h2 class="site-heading">Ask how the work would be judged.</h2>
             <p class="site-copy mt-5">
@@ -104,8 +104,7 @@ const cycleSteps = [
 
       <section id="reuse-cycle" class="site-section" aria-labelledby="cycle-heading">
         <div class="site-wrap">
-          <p class="site-meta">The proposed mechanism</p>
-          <h2 id="cycle-heading" class="site-heading mt-4">From a concrete case to reusable direction.</h2>
+          <h2 id="cycle-heading" class="site-heading">From a concrete case to reusable direction.</h2>
           <p class="site-lead mt-5">
             Practice and expert input reveal judgment knowledge. Validation and accountable adoption establish what later work may inherit.
           </p>
@@ -114,16 +113,8 @@ const cycleSteps = [
             {cycleSteps.map((step, i) => (
               <li>
                 <div class="cycle-top">
-                  <span class="seq-num">{i + 1}</span>
-                  {i < cycleSteps.length - 1 ? (
-                    <svg class="cycle-icon" viewBox="0 0 20 12" fill="none" aria-hidden="true">
-                      <path d="M1 6H18M18 6L13.5 1.5M18 6L13.5 10.5" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  ) : (
-                    <svg class="cycle-icon cycle-return" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                      <path d="M14.5 9A5.5 5.5 0 1 1 12.9 5.1M13 2.5V5.5H10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-                    </svg>
-                  )}
+                  <span class="seq-num">[{i + 1}]</span>
+                  <span class="cycle-flow" aria-hidden="true">{i < cycleSteps.length - 1 ? '->' : '↺'}</span>
                 </div>
                 <p>{step}</p>
               </li>
@@ -137,25 +128,32 @@ const cycleSteps = [
                 A <em>judgment deposit</em> preserves the accountable adoption or revision of reusable guidance. The Decision Model organizes the maintained knowledge; a case record preserves what happened, and a precedent interprets it for a stated judgment purpose. A response to one case can advance the work without becoming a rule for future cases.
               </p>
             </div>
-            <dl class="deposit-fields site-sheet">
-              {deposit.map(([term, body]) => (
-                <div>
-                  <dt>{term}</dt>
-                  <dd>{body}</dd>
-                </div>
-              ))}
-            </dl>
+            <div class="deposit-window site-sheet">
+              <div class="spec-chrome">
+                <span>judgment-deposit.yaml</span>
+                <span class="spec-badge">5 fields</span>
+              </div>
+              <dl class="deposit-fields">
+                {deposit.map(([key, term, body]) => (
+                  <div>
+                    <dt>
+                      <span class="deposit-key">{key}:</span> {term}
+                    </dt>
+                    <dd>{body}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </div>
         </div>
       </section>
 
       <section class="site-section">
         <div class="site-wrap">
-          <p class="site-meta">What makes reuse work</p>
-          <h2 class="site-heading mt-4">Scope, reach, and room to revise.</h2>
+          <h2 class="site-heading">Scope, reach, and room to revise.</h2>
           <div class="requirements mt-10">
             {requirements.map(([title, body]) => (
-              <section>
+              <section class="site-sheet p-6">
                 <h3 class="site-subheading">{title}</h3>
                 <p class="site-copy mt-3">{body}</p>
               </section>
@@ -169,7 +167,7 @@ const cycleSteps = [
 
       <section class="site-section">
         <div class="site-wrap site-essay-grid">
-          <p class="site-essay-label">Contribution to Airic Work</p>
+          <p class="site-essay-label">airic-work</p>
           <div>
             <h2 class="site-heading">Let judgment travel through the method.</h2>
             <p class="site-lead mt-5">
@@ -188,7 +186,7 @@ const cycleSteps = [
 
       <section class="site-section no-border">
         <div class="site-wrap site-essay-grid">
-          <p class="site-essay-label">Research status</p>
+          <p class="site-essay-label">status</p>
           <div>
             <h2 class="site-heading">An initial draft. Testable hypotheses.</h2>
             <p class="site-copy mt-5">
@@ -207,16 +205,22 @@ const cycleSteps = [
 </MarketingLayout>
 
 <style>
+  .research-hero {
+    padding-block: clamp(3rem, 5.5vw, 5rem);
+    background-image: radial-gradient(rgba(19, 25, 23, 0.11) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
   .case-example {
-    border-left: 2px solid var(--color-accent);
-    padding: 0.25rem 0 0.25rem 1.5rem;
+    border-left: 3px solid var(--color-accent);
+    padding: 0.25rem 0 0.25rem 1.4rem;
   }
 
   .reuse-cycle {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 1.5rem;
-    padding-block: 1.75rem;
+    gap: 1.25rem;
+    padding-block: 1.5rem;
     border-block: 1px solid var(--color-border-strong);
   }
 
@@ -226,32 +230,45 @@ const cycleSteps = [
     justify-content: space-between;
   }
 
-  .cycle-icon {
-    width: 18px;
-    height: 12px;
+  .cycle-flow {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
     color: var(--color-border-strong);
   }
 
-  .cycle-return {
-    width: 16px;
-    height: 16px;
+  .reuse-cycle li:last-child .cycle-flow {
     color: var(--color-accent);
   }
 
   .reuse-cycle p {
-    margin-top: 0.75rem;
-    font-size: 0.95rem;
-    font-weight: 500;
-    line-height: 1.45;
+    margin-top: 0.65rem;
+    font-size: 0.94rem;
+    font-weight: 600;
+    line-height: 1.4;
     color: var(--color-foreground);
   }
 
-  .deposit-fields {
+  .deposit-window {
     overflow: hidden;
   }
 
+  .spec-chrome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.65rem 1.25rem;
+    background: var(--color-terminal);
+    color: var(--color-terminal-text);
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+  }
+
+  .spec-badge {
+    color: var(--color-terminal-green);
+  }
+
   .deposit-fields > div {
-    padding: 1.1rem 1.4rem;
+    padding: 1rem 1.25rem;
     border-bottom: 1px solid var(--color-border);
   }
 
@@ -260,27 +277,28 @@ const cycleSteps = [
   }
 
   .deposit-fields dt {
-    font-size: 0.9375rem;
+    font-size: 0.9rem;
     font-weight: 600;
     color: var(--color-foreground);
   }
 
+  .deposit-key {
+    font-family: var(--font-mono);
+    color: var(--color-accent);
+    margin-right: 0.25rem;
+  }
+
   .deposit-fields dd {
-    font-size: 0.875rem;
+    font-size: 0.86rem;
     line-height: 1.6;
-    margin-top: 0.35rem;
+    margin-top: 0.3rem;
     color: var(--color-muted-foreground);
   }
 
   .requirements {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.25rem;
-  }
-
-  .requirements > section {
-    border-top: 1px solid var(--color-border-strong);
-    padding-top: 1.4rem;
+    gap: 1.5rem;
   }
 
   @media (max-width: 900px) {
@@ -299,8 +317,8 @@ const cycleSteps = [
     .reuse-cycle li {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      padding-block: 1rem;
+      gap: 0.9rem;
+      padding-block: 0.9rem;
       border-bottom: 1px solid var(--color-border);
     }
 
@@ -308,7 +326,7 @@ const cycleSteps = [
       border-bottom: 0;
     }
 
-    .cycle-icon {
+    .cycle-flow {
       display: none;
     }
 

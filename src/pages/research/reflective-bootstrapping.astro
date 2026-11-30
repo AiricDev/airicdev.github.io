@@ -48,12 +48,12 @@ const mechanisms = [
   <Nav />
   <main id="main-content" class="site-page">
     <article>
-      <header class="site-section">
+      <header class="site-section research-hero">
         <div class="site-wrap">
           <a class="site-link" href="/research/">All research</a>
-          <div class="mt-8 grid gap-10 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">
+          <div class="mt-7 grid gap-10 lg:grid-cols-[1.28fr_0.72fr] lg:items-end">
             <div>
-              <p class="site-meta">Airic Research, October 2026, design proposal</p>
+              <p class="site-meta">./research/reflective-bootstrapping (October 2026, design proposal)</p>
               <h1 class="site-title mt-4">Reflective Bootstrapping</h1>
               <p class="site-lead mt-5">How agents turn practice into institutional knowledge.</p>
               <div class="site-actions mt-7">
@@ -61,12 +61,16 @@ const mechanisms = [
                 <a class="site-button secondary" href="#rb-skill">Get the RB skill</a>
               </div>
             </div>
-            <aside class="site-sheet p-6">
-              <p class="site-meta">The research question</p>
-              <p class="question-copy mt-3">What can an organization inherit from the work its agents already do?</p>
-              <p class="site-caption mt-4">
-                A finished task is a deliverable. Its trajectory can also be the beginning of a better way to work.
-              </p>
+            <aside class="term-window">
+              <div class="term-chrome">
+                <span class="term-title">research question</span>
+              </div>
+              <div class="term-body">
+                <p class="question-copy">What can an organization inherit from the work its agents already do?</p>
+                <p class="question-note mt-4">
+                  A finished task is a deliverable. Its trajectory can also be the beginning of a better way to work.
+                </p>
+              </div>
             </aside>
           </div>
         </div>
@@ -74,7 +78,7 @@ const mechanisms = [
 
       <section class="site-section" aria-labelledby="work-connection">
         <div class="site-wrap site-essay-grid">
-          <p class="site-essay-label">Contribution to Airic Work</p>
+          <p class="site-essay-label">airic-work</p>
           <div>
             <h2 id="work-connection" class="site-heading">Experience can deepen the operating model.</h2>
             <p class="site-lead mt-5">
@@ -93,7 +97,7 @@ const mechanisms = [
 
       <section class="site-section" aria-labelledby="practice-heading">
         <div class="site-wrap site-essay-grid">
-          <p class="site-essay-label">The intuition</p>
+          <p class="site-essay-label">intuition</p>
           <div>
             <h2 id="practice-heading" class="site-heading">Practice produces knowledge.</h2>
             <p class="site-lead mt-5">We learn by doing. That familiar relationship continues when agents do the work.</p>
@@ -112,8 +116,7 @@ const mechanisms = [
 
       <section id="reflective-bootstrapping" class="site-section" aria-labelledby="loop-heading">
         <div class="site-wrap">
-          <p class="site-meta">The mechanism</p>
-          <h2 id="loop-heading" class="site-heading mt-4 max-w-3xl">A learning loop grounded in real work.</h2>
+          <h2 id="loop-heading" class="site-heading max-w-3xl">A learning loop grounded in real work.</h2>
           <p id="core-model" class="site-lead mt-5">
             Reflective Bootstrapping is a governed process in which agents turn experience from practice into lasting improvements to their behavior, including improvements to how they learn.
           </p>
@@ -123,18 +126,10 @@ const mechanisms = [
               {stages.map((stage, i) => (
                 <li class="site-sheet p-5">
                   <div class="stage-top">
-                    <span class="seq-num">{i + 1}</span>
-                    {i < stages.length - 1 ? (
-                      <svg class="stage-arrow" viewBox="0 0 18 12" fill="none" aria-hidden="true">
-                        <path d="M1 6H16M16 6L12 2M16 6L12 10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    ) : (
-                      <svg class="stage-arrow stage-return" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                        <path d="M14.5 9A5.5 5.5 0 1 1 12.9 5.1M13 2.5V5.5H10" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" />
-                      </svg>
-                    )}
+                    <span class="seq-num">[{i + 1}]</span>
+                    <span class="stage-flow" aria-hidden="true">{i < stages.length - 1 ? '->' : '↺'}</span>
                   </div>
-                  <h3 class="mt-4 text-base font-semibold text-foreground">{stage.name}</h3>
+                  <h3 class="mt-3.5 text-base font-semibold text-foreground">{stage.name}</h3>
                   <p class="mt-2 text-sm leading-relaxed text-muted-foreground">{stage.body}</p>
                 </li>
               ))}
@@ -163,8 +158,7 @@ const mechanisms = [
 
       <section id="reflection" class="site-section" aria-labelledby="reflection-heading">
         <div class="site-wrap">
-          <p class="site-meta">Reflection</p>
-          <h2 id="reflection-heading" class="site-heading mt-4 max-w-3xl">From an informative episode to a reviewable change.</h2>
+          <h2 id="reflection-heading" class="site-heading max-w-3xl">From an informative episode to a reviewable change.</h2>
           <p class="site-lead mt-5">
             Reflection lenses supply the questions. Evidence grounds the interpretation. Attribution identifies where a lesson belongs.
           </p>
@@ -172,7 +166,7 @@ const mechanisms = [
           <ol class="mechanisms-grid mt-10">
             {mechanisms.map((item, i) => (
               <li class="mechanism-item">
-                <span class="seq-num">{i + 1}</span>
+                <span class="seq-num">[{i + 1}]</span>
                 <h3 class="mt-3 text-base font-semibold text-foreground">{item.title}</h3>
                 <p class="mt-2.5 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
               </li>
@@ -190,7 +184,7 @@ const mechanisms = [
 
       <section id="human-review" class="review-band" aria-labelledby="review-heading">
         <div class="site-wrap">
-          <p class="review-meta">Human review</p>
+          <p class="review-meta"><span class="tui-green">$</span> review --govern learning</p>
           <h2 id="review-heading" class="review-heading mt-4 max-w-3xl">
             Review governs learning. It also brings knowledge back to people.
           </h2>
@@ -219,7 +213,7 @@ const mechanisms = [
 
       <section id="rb-skill" class="site-section no-border" aria-labelledby="skill-heading">
         <div class="site-wrap site-essay-grid">
-          <p class="site-essay-label">Put it to work</p>
+          <p class="site-essay-label">rb-skill</p>
           <div>
             <h2 id="skill-heading" class="site-heading">Give your agent an RB skill.</h2>
             <p class="site-lead mt-5">
@@ -228,19 +222,21 @@ const mechanisms = [
             <p class="site-copy mt-4">
               The skill guides the agent through Observe, Reflect, Attribute, Propose, Synchronize, and Revisit. It produces evidence-grounded lessons and scoped changes for you to review.
             </p>
-            <a class="site-button mt-6" href="/research/rb-skill.md" download="SKILL.md">Download the RB skill</a>
+            <a class="site-button mt-6" href="/research/rb-skill.md" download="SKILL.md">Download SKILL.md</a>
 
-            <div class="site-sheet mt-8 p-6">
-              <h3 class="text-base font-semibold text-foreground">Start with the work you just did.</h3>
-              <p class="mt-2.5 text-sm leading-relaxed text-muted-foreground">
-                Give the skill to an agent with access to the task context, then ask:
-              </p>
-              <blockquote class="prompt-quote mt-4">
-                Use Reflective Bootstrapping to reflect on this task. Identify what we learned and prepare improvement proposals for my review.
-              </blockquote>
-              <p class="mt-4 text-sm leading-relaxed text-muted-foreground">
-                Review the evidence, interpretation, and scope before accepting persistent changes. Later work tests the lesson and can improve the reflection method itself.
-              </p>
+            <div class="term-window mt-8">
+              <div class="term-chrome">
+                <span class="term-title">start with the work you just did</span>
+              </div>
+              <div class="term-body">
+                <p class="term-help">Give the skill to an agent with access to the task context, then ask:</p>
+                <blockquote class="term-quote mt-3">
+                  <span class="tui-green">&gt;</span> Use Reflective Bootstrapping to reflect on this task. Identify what we learned and prepare improvement proposals for my review.
+                </blockquote>
+                <p class="term-help mt-4">
+                  Review the evidence, interpretation, and scope before accepting persistent changes. Later work tests the lesson and can improve the reflection method itself.
+                </p>
+              </div>
             </div>
 
             <p class="site-caption mt-5">
@@ -255,17 +251,31 @@ const mechanisms = [
 </MarketingLayout>
 
 <style>
+  .research-hero {
+    padding-block: clamp(3rem, 5.5vw, 5rem);
+    background-image: radial-gradient(rgba(19, 25, 23, 0.11) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
   .question-copy {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    line-height: 1.35;
-    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: 1.15rem;
+    font-weight: 600;
+    line-height: 1.4;
+    color: #ffffff;
+  }
+
+  .question-note {
+    font-family: var(--font-sans);
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--color-terminal-muted);
   }
 
   .stages-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1rem;
+    gap: 1.15rem;
   }
 
   .stage-top {
@@ -274,95 +284,104 @@ const mechanisms = [
     justify-content: space-between;
   }
 
-  .stage-arrow {
-    width: 16px;
-    height: 12px;
+  .stage-flow {
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
     color: var(--color-border-strong);
   }
 
-  .stage-return {
-    width: 16px;
-    height: 16px;
+  .stages-grid li:last-child .stage-flow {
     color: var(--color-accent);
   }
 
   .mechanisms-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 2.25rem;
+    gap: 2rem;
   }
 
   .mechanism-item {
     border-top: 1px solid var(--color-border-strong);
-    padding-top: 1.35rem;
+    padding-top: 1.3rem;
   }
 
   .review-band {
-    background: var(--color-accent-deep);
-    color: #ffffff;
-    padding-block: clamp(4.5rem, 8vw, 6.5rem);
+    background: var(--color-terminal);
+    color: var(--color-terminal-text);
+    padding-block: clamp(4.5rem, 8vw, 6.25rem);
+    border-block: 1px solid var(--color-terminal-border);
   }
 
   .review-meta {
-    font-size: 0.875rem;
-    font-weight: 500;
-    color: #a9d5c5;
+    font-family: var(--font-mono);
+    font-size: 0.82rem;
+    color: var(--color-terminal-muted);
+  }
+
+  .tui-green {
+    color: var(--color-terminal-green);
   }
 
   .review-heading {
-    font-family: var(--font-display);
-    font-size: clamp(1.95rem, 3.4vw, 2.8rem);
-    line-height: 1.15;
-    letter-spacing: -0.02em;
-    font-weight: 400;
+    font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+    line-height: 1.14;
+    letter-spacing: -0.03em;
+    font-weight: 600;
     color: #ffffff;
   }
 
   .review-col {
-    border-top: 1px solid rgba(255, 255, 255, 0.22);
-    padding-top: 1.4rem;
+    border-top: 1px solid var(--color-terminal-border);
+    padding-top: 1.35rem;
   }
 
   .review-col h3 {
-    font-family: var(--font-display);
-    font-size: 1.35rem;
-    font-weight: 500;
+    font-size: 1.2rem;
+    font-weight: 600;
     color: #ffffff;
   }
 
   .review-col p {
-    font-size: 0.95rem;
-    line-height: 1.75;
-    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.94rem;
+    line-height: 1.72;
+    color: var(--color-terminal-muted);
     max-width: 56ch;
   }
 
   .review-quote {
-    font-family: var(--font-display);
-    font-style: italic;
-    font-size: 1.25rem;
+    font-size: 1.125rem;
+    font-weight: 500;
     line-height: 1.55;
-    border-left: 2px solid #a9d5c5;
-    padding-left: 1.25rem;
+    border-left: 3px solid var(--color-terminal-green);
+    padding-left: 1.2rem;
     max-width: 52ch;
     color: #ffffff;
   }
 
   .review-note {
-    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
     line-height: 1.65;
-    color: rgba(255, 255, 255, 0.62);
-    max-width: 60ch;
+    color: var(--color-terminal-muted);
+    max-width: 64ch;
   }
 
-  .prompt-quote {
-    border-left: 2px solid var(--color-accent);
-    padding: 0.8rem 1rem;
-    background: var(--color-secondary);
-    border-radius: 0 6px 6px 0;
-    font-size: 0.925rem;
+  .term-help {
+    font-family: var(--font-sans);
+    font-size: 0.86rem;
+    line-height: 1.6;
+    color: var(--color-terminal-muted);
+  }
+
+  .term-quote {
+    padding: 0.85rem 1rem;
+    border: 1px solid var(--color-terminal-border);
+    border-left: 3px solid var(--color-terminal-green);
+    border-radius: 4px;
+    background: #0d1210;
+    font-size: 0.82rem;
     line-height: 1.65;
-    color: var(--color-foreground);
+    color: var(--color-terminal-text);
   }
 
   @media (max-width: 900px) {
